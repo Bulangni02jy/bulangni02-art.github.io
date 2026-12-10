@@ -4551,3 +4551,7 @@ a.module-card { color: inherit; text-decoration: none; }
     animation-duration: calc(var(--light-duration) * 1.8);
   }
 }
+
+/* Faint room preview remains under the decoded lighting layers. */
+.scene-background.scene-background-preview { opacity: 1; }
+

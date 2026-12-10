@@ -33,7 +33,7 @@ let sceneImagesWaitStarted = null;
 let lastDecodedTextScene = 'morning';
 const sceneTimeOrder = ['morning', 'noon', 'afternoon', 'evening', 'night'];
 const sceneBackgrounds = {
-  morning: { label: '上午', visualTime: '08:45', cupLevel: 'current', light: 'assets/images/backgrounds/layered/desk-light-morning-0845-v01.webp', cup: '' },
+  morning: { label: '上午', visualTime: '08:45', cupLevel: 'current', light: 'assets/images/backgrounds/layered/desk-light-morning-0845-web-v02.webp', cup: '', flattened: true },
   noon: { label: '中午', visualTime: '12:00', cupLevel: 'current', light: 'assets/images/backgrounds/layered/desk-light-noon-1200-v01.webp', cup: '' },
   afternoon: { label: '下午', visualTime: '15:30', cupLevel: 'lower', light: 'assets/images/backgrounds/layered/desk-light-afternoon-1530-v01.webp', cup: 'assets/images/interactions/cup/cup-lower-afternoon-v02.webp' },
   evening: { label: '黄昏', visualTime: '18:30', cupLevel: 'lower', light: 'assets/images/backgrounds/layered/desk-light-dusk-1830-v01.webp', cup: 'assets/images/interactions/cup/cup-lower-dusk-v02.webp' },
@@ -361,13 +361,19 @@ function renderText() {
   if (!state.openingComplete && !state.briefingDismissed) return renderOpeningBriefing();
   if (state.storyStep === 'final') return renderFinalAnalysis();
   const entry = getEntry();
-  if (state.openingComplete) warmTextScene(sceneTimeOrder[sceneTimeOrder.indexOf(state.sceneTime) + 1]);
+  if (state.openingComplete) {
+    warmTextScene(sceneTimeOrder[sceneTimeOrder.indexOf(state.sceneTime) + 1]);
+    if (state.storyStep === 'result') {
+      const next = STORY_CONTENT.entryStates[getResult()?.nextEntry];
+      if (next) warmTextScene(entryScene(getResult().nextEntry));
+    }
+  }
   const visuals = sceneVisuals();
   const sceneBackgroundHtml = sceneLayersForRender().map(key => {
     const scene = sceneBackgrounds[key];
     const visual = visuals[key] || { opacity: 0, zIndex: 0 };
     return `<div class="scene-background" data-scene-time="${key}" style="opacity:${visual.opacity};z-index:${visual.zIndex}" aria-hidden="true">
-      <img src="${sceneBaseImage}" alt=""><img src="${scene.light}" alt="">${scene.cup ? `<img src="${scene.cup}" alt="">` : ''}${scene.atmosphere ? `<img class="night-atmosphere" src="${scene.atmosphere}" alt="">` : ''}
+      ${scene.flattened ? '' : `<img src="${sceneBaseImage}" alt="">`}<img src="${scene.light}" alt="">${scene.cup ? `<img src="${scene.cup}" alt="">` : ''}${scene.atmosphere ? `<img class="night-atmosphere" src="${scene.atmosphere}" alt="">` : ''}
     </div>`;
   }).join('');
   const computerLightHtml = `<img class="computer-screen-effect computer-screen-glow" src="assets/images/interactions/computer/computer-screen-glow-v03.png?v=20260922b" alt="" aria-hidden="true"><img class="computer-screen-effect computer-screen-core" src="assets/images/interactions/computer/computer-screen-core-v03.png?v=20260922b" alt="" aria-hidden="true">`;
@@ -384,7 +390,7 @@ function renderText() {
       <h1 class="visually-hidden">文本线 · ${entry.title}</h1>
       <div class="experience-shell"><div class="story-layout"><div class="story-canvas">
         <div class="scene-window is-${state.storyStep} ${!state.openingComplete ? 'is-opening' : ''} ${state.activeObject ? 'has-object-plane' : ''} ${state.hotspotHintVisible ? 'show-hotspot-hint' : ''} ${state.paused ? 'is-paused' : ''}" data-scene-time="${state.sceneTime}" data-cup-level="${sceneBackgrounds[state.sceneTime].cupLevel}" data-transition-mode="${state.fadeMode}" data-night-holding="${state.nightHolding}" role="group" aria-label="${state.backgroundTransitioning ? `${sceneBackgrounds[state.previousSceneTime].label}逐渐过渡至` : ''}${sceneBackgrounds[state.sceneTime].label}的写作空间">
-          ${sceneBackgroundHtml}${computerLightHtml}${timeIntroHtml}${hotspotsHtml}${MASCOT_SYSTEM.render(getMascotContext())}${renderObjectPlane()}
+          <div class="scene-background scene-background-preview" aria-hidden="true"><img src="assets/images/backgrounds/layered/desk-morning-preview-v01.webp" alt=""></div>${sceneBackgroundHtml}${computerLightHtml}${timeIntroHtml}${hotspotsHtml}${MASCOT_SYSTEM.render(getMascotContext())}${renderObjectPlane()}
           <img class="blind-layer blind-layer--open" src="assets/images/ui/window-blinds/layers/WB-03_open-stacked-slats-web-v2.webp" alt="" aria-hidden="true">
           <div class="pause-shutter ${!state.openingComplete || state.paused ? 'is-active' : ''} ${state.paused ? 'is-paused-state' : 'is-entry-state'}" aria-hidden="${!state.openingComplete || state.paused ? 'false' : 'true'}">
             <img src="assets/images/ui/window-blinds/layers/WB-02_closed-slats-body-web-v2.webp" alt="">
@@ -2717,3 +2723,4 @@ function currentSurfaceSubtitle(base = '') {
   }
   return base;
 }
+

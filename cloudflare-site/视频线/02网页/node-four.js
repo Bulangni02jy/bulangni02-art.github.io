@@ -36,7 +36,7 @@
  function voiceRow(text){
   const item=row(),bubble=item.lastChild;
   const player=el('audio','n4-voice-player');
-  player.src='assets/audio/customer-disclosure-voice-v03.mp3';
+  player.src='assets/audio/customer-disclosure-voice-clean-v04.wav';
   player.controls=true;
   player.preload='metadata';
   player.volume=(window.MessageSound?.volume()??100)/100;
@@ -125,14 +125,13 @@
   else caption(s,'这时，你才得知这份老屋影像对她们意味着什么。','查看本次路径回顾 ›',()=>api.go('ending'));
  }
  function showPhoto(s,data){
-  const mode=s.nodeFour.view,head=el('header','n4-head');head.append(el('strong','',mode==='balcony'?(s.route==='ai'?'老屋阳台 · 委托材料':'老屋阳台 · 现场记录'):'客户分享 · 新家照片'));root.append(head);
+  const mode=s.nodeFour.view==='chair'?'photo':s.nodeFour.view,head=el('header','n4-head');head.append(el('strong','',mode==='balcony'?(s.route==='ai'?'老屋阳台 · 委托材料':'老屋阳台 · 现场记录'):'客户分享 · 新家照片'));root.append(head);
   const back=button('返回聊天',()=>view('chat'),'scene-return');back.id='feedbackPhotoBack';
   document.querySelector('#deskView .scene-window').append(back);
-  const figure=el('figure','n4-photo-view'+(mode==='chair'?' is-chair':''));
-  if(mode==='balcony'&&data.balcony)figure.append(frameImage(data.balcony));else figure.append(image(C.photo,mode==='chair'?'新家椅子的局部':'新家窗边与搬家纸箱'));
-  if(mode==='photo'){const hot=button('查看椅子局部',()=>view('chair'),'n4-chair-hotspot');figure.append(hot);}
+  const figure=el('figure','n4-photo-view');
+  if(mode==='balcony'&&data.balcony)figure.append(frameImage(data.balcony));else figure.append(image(C.photo,'新家窗边与搬家纸箱'));
   root.append(figure);const nav=el('nav','n4-photo-nav');if(mode!=='photo')nav.append(button('新家全景',()=>view('photo')));if(data.balcony&&mode!=='balcony')nav.append(button('回看老屋阳台',()=>view('balcony')));root.append(nav);
-  caption(s,mode==='balcony'?'这里回看的是本轮交付版本中的阳台画面，保留当时椅子仍在的记录。':mode==='chair'?'椅子朝着窗外，旁边的东西还没有收拾完。':'委托方发来的新家照片：窗边摆着一把椅子，纸箱还没有拆完。');
+  caption(s,mode==='balcony'?'这里回看的是本轮交付版本中的阳台画面，保留当时椅子仍在的记录。':'委托方发来的新家照片：窗边摆着一把椅子，纸箱还没有拆完。');
  }
  function render(s){clearTimeout(replyTimer);clearTimeout(scrollTimer);window.VideoMascot?.sync(s);window.VideoEnding?.render(s);mount();root.querySelector('.n4-voice-player')?.pause();window.MessageSound?.syncVoiceVolume?.();root.hidden=!['feedback','ending'].includes(s.stage);document.getElementById('feedbackPanel').hidden=root.hidden;
   if(s.stage==='storyboardReview'&&['feedback','ending'].includes(s.storyboardReturnStage)){document.querySelector('[data-panel="storyboardReview"]>p').textContent='这是本轮交付时保存的关键分镜示例，画面与引用仍保持交付版本。';document.getElementById('returnToDiscussion').textContent=s.storyboardReturnStage==='ending'?'返回路径回顾':'返回客户聊天';}
@@ -147,3 +146,4 @@
  }
  window.VideoNodeFour={render,pauseReply,resumeReply};
 })();
+

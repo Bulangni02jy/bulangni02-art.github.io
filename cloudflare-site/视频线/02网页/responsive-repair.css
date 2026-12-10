@@ -44,7 +44,7 @@
  .n4-chat{max-height:420px;min-height:180px;flex:initial;overflow:auto}
  .n4-bubble p,.n4-composer p{font-size:14px;line-height:1.8}.n4-bubble small,.n4-composer small{font-size:11px}
  .n4-composer{position:relative;min-height:100px;padding:12px;grid-template-columns:minmax(0,1fr) auto}.n4-composer p{max-height:none;overflow:visible}.n4-send{min-width:52px;min-height:38px;font-size:13px}
- .n4-photo-view{flex:initial;height:360px}.n4-photo-view.is-chair{height:360px}.n4-photo-nav{font-size:12px}.n4-link{font-size:12px}
+ .n4-photo-view{flex:initial;height:360px}.n4-photo-nav{font-size:12px}.n4-link{font-size:12px}
  .monitor-display .delivery-mail{position:relative;inset:auto;min-height:510px;padding:24px 20px;overflow:visible}.delivery-mail-copy{max-width:none}.delivery-mail p{font-size:14px}.delivery-mail small{font-size:11px}.delivery-attachment{flex-wrap:wrap;font-size:13px}.delivery-sent{flex-wrap:wrap;font-size:14px}
  .studio-taskbar{height:48px;margin:0}.monitor-display .studio-desktop{position:relative;inset:auto;min-height:450px}
  body:has(#workstationMonitor:not([hidden])) #deskView .blind-layer--frame{height:200px;object-fit:fill}
@@ -56,7 +56,7 @@
  .monitor-display #processWorkbench,.monitor-display #storyboardWorkbench{padding:16px!important}
  #processWorkbench .pw-track{grid-template-columns:28px repeat(3,minmax(0,1fr));gap:4px}
  #processWorkbench .pw-voice{padding:6px}#processWorkbench .pw-voice small{font-size:10px}#processWorkbench .pw-voice p{font-size:11px}
- .n4-photo-view,.n4-photo-view.is-chair{height:260px}
+ .n4-photo-view{height:260px}
 }
 @media(max-width:1000px){
  body:has(#workstationMonitor:not([hidden])) #deskView .scene-window{display:flex;flex-direction:column;border:0;background:transparent;padding:0}
@@ -96,3 +96,4 @@
  #processWorkbench .pw-cut{transform:rotate(90deg);align-self:center}
  #processWorkbench .pw-clip-title{font-size:12px}
 }
+

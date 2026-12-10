@@ -32,6 +32,9 @@
   function applyVolume() {
     const fieldVoice = window.VideoFieldVoice?.getPlayer();
     const customerVoice = document.querySelector('.n4-voice-player');
+    for (const voice of [fieldVoice, customerVoice]) {
+      if (voice) voice.volume = volume / 100;
+    }
     const speaking = [fieldVoice, customerVoice].some(voice => voice && !voice.paused && !voice.ended);
     music.setVolume((speaking ? 0.34 : 0.65) * volume / 100);
     audio.volume = customerSend.volume = deliverySent.volume = volume / 100;
@@ -51,8 +54,6 @@
     if (!slider) return;
     volume = Number(slider.value);
     applyVolume();
-    const voice = document.querySelector('.n4-voice-player');
-    if (voice) voice.volume = volume / 100;
     syncVolume(slider);
     try { localStorage.setItem(volumeKey, String(volume)); } catch {}
   });
@@ -204,3 +205,4 @@
   };
   syncMusic();
 })();
+

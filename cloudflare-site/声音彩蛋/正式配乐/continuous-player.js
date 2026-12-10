@@ -119,7 +119,9 @@
       source.buffer = cueBuffer;
       source.playbackRate.value = 2 ** (transposition / 12);
       const gain = context.createGain();
-      gain.gain.value = .91;
+      const start = scoreStarted + next * eighthNote;
+      gain.gain.setValueAtTime(0, start);
+      gain.gain.linearRampToValueAtTime(.91, start + .025);
       source.connect(gain).connect(master);
       cue = { source, gain };
       source.onended = () => {
@@ -127,7 +129,7 @@
         source.disconnect();
         gain.disconnect();
       };
-      source.start(scoreStarted + next * eighthNote);
+      source.start(start);
     }
 
     function useFallback() {
@@ -188,7 +190,11 @@
       source.buffer = buffer;
       source.loop = true;
       const channel = context.createGain();
-      channel.gain.value = level;
+      channel.gain.value = 0;
+      if (level) {
+        channel.gain.setValueAtTime(0, start);
+        channel.gain.linearRampToValueAtTime(level, start + .09);
+      }
       source.connect(channel).connect(master);
       source.start(start, offset);
       return channel;
@@ -290,3 +296,4 @@
     };
   };
 })();
+

@@ -44,7 +44,8 @@
  if(!['A','B'].includes(state.nodeFour.choice))state.nodeFour.choice=null;
  if(!['A','B'].includes(state.nodeFour.draft))state.nodeFour.draft=null;
  state.nodeFour.revealed=Math.max(1,Math.floor(Number(state.nodeFour.revealed)||1));
- if(!['desktop','chat','photo','chair','balcony'].includes(state.nodeFour.view))state.nodeFour.view='desktop';
+ if(state.nodeFour.view==='chair')state.nodeFour.view='photo';
+ if(!['desktop','chat','photo','balcony'].includes(state.nodeFour.view))state.nodeFour.view='desktop';
  if(state.stage==='ending'&&!state.nodeFour.choice)state.stage='feedback';
  if((['feedback','ending'].includes(state.stage)||(state.stage==='storyboardReview'&&['feedback','ending'].includes(state.storyboardReturnStage)))&&state.nodeThree.deliverySent===false){state.stage='delivery';state.resumeStage='delivery';state.deliveryRecovery=true;}
  if(state.stage!=='desk'||state.route||state.resumeStage)state.deskOpened=true;
@@ -286,5 +287,6 @@
   $('deskCord').disabled=false;
  }};
 })();
+
 
 
