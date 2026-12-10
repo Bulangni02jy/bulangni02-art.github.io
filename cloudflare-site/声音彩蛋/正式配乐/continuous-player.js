@@ -60,18 +60,17 @@
   }
 
   function smoothLoop(buffer) {
-    // Codec padding is removed in the bundle, but the first and final
-    // samples can still shift slightly during decoding or resampling.
-    const length = Math.round(buffer.sampleRate * .006);
+    // Bring both edges to the same value with a flat slope. Matching just
+    // the endpoint step leaves a click when the adjacent slopes differ.
+    const length = Math.round(buffer.sampleRate * .016);
     for (let index = 0; index < buffer.numberOfChannels; index++) {
       const data = buffer.getChannelData(index);
       const last = data.length - 1;
-      const step = (data[1] - data[0] + data[last] - data[last - 1]) / 2;
-      const correction = (data[last] + step - data[0]) / 2;
+      const midpoint = (data[0] + data[last]) / 2;
       for (let offset = 0; offset < length; offset++) {
-        const weight = .5 + .5 * Math.cos(Math.PI * offset / length);
-        data[offset] += correction * weight;
-        data[last - offset] -= correction * weight;
+        const weight = .5 - .5 * Math.cos(Math.PI * offset / (length - 1));
+        data[offset] = midpoint + (data[offset] - midpoint) * weight;
+        data[last - offset] = midpoint + (data[last - offset] - midpoint) * weight;
       }
     }
     return buffer;

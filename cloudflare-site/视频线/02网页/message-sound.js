@@ -13,7 +13,7 @@
   const blindClose = new Audio(new URL('assets/audio/blind-close.wav', document.currentScript.src));
   blindOpen.preload = blindClose.preload = enabled ? 'auto' : 'none';
   const music = window.createStoryMusic(new URL('assets/audio/window-theme-loop.wav', document.currentScript.src), syncButtons);
-  const oldHouse = new Audio(new URL('assets/audio/old-house-ambience.mp3?v=window-breeze-soft', document.currentScript.src));
+  const oldHouse = new Audio(new URL('assets/audio/old-house-ambience-declick-v02.wav', document.currentScript.src));
   oldHouse.loop = true;
   oldHouse.preload = 'none';
   let oldHouseActive = false;
