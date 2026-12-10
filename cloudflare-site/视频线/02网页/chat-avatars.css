@@ -1,0 +1,15 @@
+/* Keep identity labels for source material separate from conversational avatars. */
+.n4-avatar{
+ background:#e9e5ef url('assets/ui/avatars/client-v1.webp') center/cover no-repeat;
+ border-radius:2px;
+}
+.n4-message.is-self .n4-avatar{
+ background:#e9e5ef url('assets/ui/avatars/mascot-fresh-bust-v3.webp') center/cover no-repeat;
+}
+.video-thread-avatar--self,.video-thread-comment[data-author="我"]>.video-thread-avatar{
+ width:32px;height:32px;min-width:32px;flex:0 0 32px;font-size:0;border-radius:2px;
+ background:#e9e5ef url('assets/ui/avatars/mascot-fresh-bust-v3.webp') center/cover no-repeat;
+}
+.topic-my-response .speaker-icon{
+ content:url('assets/ui/avatars/mascot-fresh-bust-v3.webp');object-fit:cover;border-radius:2px;
+}

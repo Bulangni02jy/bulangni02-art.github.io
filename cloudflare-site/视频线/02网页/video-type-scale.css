@@ -1,0 +1,13 @@
+/* Final type scale follows the text-line hierarchy; keep overrides in one place. */
+:root{--video-choice-font:clamp(12px,.78vw,15px);--video-caption-font:clamp(14px,1.15vw,22px);--video-prompt-font:clamp(13px,.9vw,17px);--video-help-font:clamp(10px,.7vw,13px);--video-screen-font:clamp(12px,.85vw,17px)}
+.story-panel p,.story-panel li,#deskPanel [data-panel]>p,#topicPanel>p,#explorePanel>#intro,#readingPanel #softText p,#explorePanel #narrator p,#materialReading #materialReadingText{font-size:var(--video-caption-font);line-height:1.7}
+#deskPanel [data-panel=choice]>.prompt,#deskPanel [data-panel=storyboardChoice]>.prompt{font-size:var(--video-prompt-font);line-height:1.7}
+.story-panel .route-options .choice-label,#topicChoices .route-options .choice-label{font-size:var(--video-choice-font);line-height:1.6}
+.story-panel .route-options .choice-key,#topicChoices .route-options .choice-key{font-size:calc(var(--video-choice-font) * .88)}
+.story-panel .route-options .choice-label small,#topicChoices .route-options .choice-label small{font-size:calc(var(--video-choice-font) * .78)}
+.story-panel .chapter-header h1,#readingPanel #softText small,#materialReading #materialReadingTitle,#materialReading #materialReadingSource,.topic-caption-guidance,.story-panel #explorationGuidance{font-size:var(--video-help-font);line-height:1.6}
+.monitor-display .topic-reader h2,.monitor-display .production-note h2{font-size:clamp(16px,1.1vw,21px);line-height:1.5}
+.monitor-display .topic-reader p,.monitor-display .topic-reading-layout .topic-comment p,.monitor-display .production-note p{font-size:var(--video-screen-font);line-height:1.8}
+.monitor-display .topic-reader small,.topic-frame-details,.topic-frame-preview span{font-size:var(--video-help-font);line-height:1.6}
+.monitor-display .topic-reader .topic-own-work p{font-size:var(--video-help-font);line-height:1.7}
+

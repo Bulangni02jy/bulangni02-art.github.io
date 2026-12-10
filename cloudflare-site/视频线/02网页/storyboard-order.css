@@ -1,0 +1,66 @@
+#storyboardWorkbench .sbw-order {
+ padding: 10px 12px;
+ margin-bottom: 12px;
+ border: 1px solid #ddd2e5;
+ border-radius: 5px;
+ background: #fbf7fb;
+}
+#storyboardWorkbench .sbw-order h4 { margin: 0 0 6px; font-size: clamp(14px,1.1vw,18px); font-weight: 600; color:#59486a; }
+#storyboardWorkbench .sbw-order p { margin: 0 0 7px; font-size: clamp(12px,.88vw,15px); line-height:1.5; }
+#storyboardWorkbench .sbw-order-readout { color:#5b466b; font-weight:600; }
+#storyboardWorkbench .sbw-order-guide { color:#6e607c; }
+.sbw-order-choices,.sbw-order-actions { display:grid; gap:7px; border-radius:4px; }
+.sbw-order-choices { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.sbw-order-actions { grid-template-columns:repeat(2,minmax(0,1fr)) auto; align-items:start; }
+#storyboardWorkbench .sbw-order button {
+ min-height:34px; padding:4px 6px; border:1px solid #cfc2db; border-radius:4px;
+ background:#fffafd; color:#604c71; font-size:clamp(12px,.85vw,15px);
+}
+#storyboardWorkbench .sbw-order button:hover { background:#eae0f1; }
+#storyboardWorkbench .sbw-order [data-order-action=confirm] { background:#eee5f5; border-color:#bfaacc; color:#51415f; }
+#storyboardWorkbench .sbw-order [data-order-action=back] { border-color:transparent; background:transparent; }
+#storyboardWorkbench .sbw-order-saved { padding:0; border:0; background:transparent; margin:0; }
+#storyboardWorkbench .sbw-order-saved button { border:0; border-bottom:1px solid #c3b8cc; border-radius:0; padding:1px 0; min-height:0; background:transparent; }
+#storyboardWorkbench .sbw-compact-balcony .sbw-copy:has([data-sbw=picture]),
+#storyboardWorkbench .sbw-shot-actions .sbw-balcony-confirmed > small { display:none; }
+#storyboardWorkbench .sbw-compact-balcony h3 { margin-block:8px 20px; }
+#storyboardWorkbench .sbw-compact-balcony .sbw-copy:has([data-sbw=line]) { margin-bottom:17px; }
+#storyboardWorkbench .sbw-shot-actions { display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 16px; }
+#storyboardWorkbench .sbw-shot-actions .sbw-balcony-decision { border:0; margin:0; padding:0; }
+#storyboardWorkbench .sbw-shot-actions [data-sbw=balcony-adjust],
+#storyboardWorkbench .sbw-shot-actions [data-sbw=details] {
+ font-size:clamp(12px,.84vw,14px); line-height:1.55; font-weight:400;
+ color:#745981; padding:3px 0; border-bottom:1px solid #c3b8cc;
+}
+.balcony-method-menu {
+ justify-content:safe center; gap:clamp(12px,1.5vw,24px); overflow:auto;
+ background:linear-gradient(135deg,#faf7f8,#eee8f3);
+}
+.balcony-method-menu .balcony-picker-head { align-items:center; }
+.balcony-method-menu .balcony-picker-head h2 { margin:0; }
+.balcony-method-sequence {
+ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin:0; padding:0; list-style:none;
+}
+.balcony-method-sequence li { min-width:0; border:1px solid #d9cde2; background:#fffbf8; }
+.balcony-method-sequence svg,.balcony-method-pending { display:block; width:100%; aspect-ratio:16/9; }
+.balcony-method-sequence li > span:last-child { display:block; padding:5px 7px; font-size:clamp(11px,.9vw,15px); }
+.balcony-method-sequence li[aria-current=step] { border-color:#b7a1c7; background:#f4edf8; }
+.balcony-method-pending { display:grid; place-items:center; background:#eae1f1; color:#6d5780; font-size:clamp(12px,.95vw,15px); }
+.balcony-method-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.balcony-method-options button {
+ display:grid; align-content:center; gap:5px; min-height:clamp(60px,5.6vw,90px);
+ padding:10px 13px; border:1px solid #c9bbd5; border-radius:7px; background:#fbf9fd; color:#594968; text-align:left;
+}
+.balcony-method-options button:hover { background:#eee7f4; border-color:#a98fbd; }
+.balcony-method-options strong { font-size:clamp(14px,1.12vw,18px); font-weight:600; }
+.balcony-method-options small { color:#6f6280; font-size:clamp(12px,.93vw,15px); line-height:1.5; }
+@media(max-width:1000px){
+ .monitor-display.balcony-host #storyboardStage { display:none; }
+ .monitor-display .balcony-shot-picker { position:relative; inset:auto; min-height:510px; }
+ .balcony-visual { aspect-ratio:16/9; }
+}
+@media(max-width:650px){
+ .balcony-method-sequence { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .balcony-method-options { gap:8px; }
+ #storyboardWorkbench .sbw-order button { min-height:40px; }
+}

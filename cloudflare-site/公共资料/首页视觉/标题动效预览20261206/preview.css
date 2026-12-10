@@ -1,0 +1,111 @@
+.home-title-preview {
+  position: absolute;
+  z-index: 6;
+  top: 8.85%;
+  left: 50%;
+  width: 38%;
+  margin: 0;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.home-title-preview[hidden],
+.scene:not(.opened) .home-title-preview {
+  display: none;
+}
+
+.home-title-preview svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.scene.opened .home-title-preview svg {
+  animation: home-title-arrive 850ms ease-out both;
+}
+
+.scene.opened .title-subtitle {
+  animation: home-subtitle-arrive 620ms ease-out 1080ms both;
+}
+
+.scene.opened .title-screen-word {
+  animation: home-screen-word-arrive 790ms ease-in-out 1080ms both;
+}
+
+.scene.opened .title-life-word {
+  animation: home-life-word-arrive 710ms ease-in-out 1160ms both;
+}
+
+.title-spark-overlay .title-spark {
+  fill: #ffe36d;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.title-spark-overlay .title-star-left {
+  animation: home-title-star-cue 420ms ease-in-out 850ms,
+    home-title-shimmer 2.3s ease-in-out 2.05s infinite;
+}
+
+.title-spark-overlay .title-star-right {
+  animation: home-title-star-cue 420ms ease-in-out 1080ms,
+    home-title-shimmer 2.75s ease-in-out 1.7s infinite;
+}
+
+.title-spark-overlay .title-dots {
+  animation: home-title-shimmer 2.55s ease-in-out 2.35s infinite;
+}
+
+.scene.paused .home-title-preview :is(svg, .title-spark, .title-subtitle, .title-subtitle-word),
+.home-title-preview.title-backgrounded :is(svg, .title-spark, .title-subtitle, .title-subtitle-word) {
+  animation-play-state: paused;
+}
+
+@keyframes home-title-arrive {
+  from { opacity: 0; transform: translateY(3%); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes home-subtitle-arrive {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes home-screen-word-arrive {
+  0% { opacity: 0; }
+  16% { opacity: .83; }
+  32% { opacity: .19; }
+  58% { opacity: .91; }
+  72% { opacity: .43; }
+  100% { opacity: 1; }
+}
+
+@keyframes home-life-word-arrive {
+  0% { opacity: 0; }
+  25% { opacity: .58; }
+  39% { opacity: .14; }
+  55% { opacity: .86; }
+  75% { opacity: .36; }
+  100% { opacity: 1; }
+}
+
+@keyframes home-title-star-cue {
+  0%, 100% { fill: #ffe36d; transform: scale(1); }
+  38%, 55% { fill: #fff; transform: scale(1.12); }
+}
+
+@keyframes home-title-shimmer {
+  0%, 22%, 100% { fill: #ffe36d; transform: scale(.98); }
+  35%, 53% { fill: #fff; transform: scale(1.055); }
+  76% { fill: #ffe36d; transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene.opened .home-title-preview svg,
+  .scene.opened .title-subtitle,
+  .scene.opened .title-subtitle-word,
+  .title-spark-overlay .title-spark {
+    animation: none;
+  }
+}

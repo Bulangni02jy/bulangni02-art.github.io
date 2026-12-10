@@ -1,0 +1,41 @@
+/* UI zoning: scene exploration / narrative captions / global tools / materials drawer. */
+.scene-tool--materials{position:relative;width:auto;min-width:48px;aspect-ratio:auto;min-height:32px;border-radius:999px;padding:4px 9px;white-space:nowrap}
+.scene-tool--materials small{position:absolute;top:50%;right:calc(100% + 7px);transform:translateY(-50%);font-size:10px;color:#84788e;white-space:nowrap;font-weight:400}
+.scene-hint-control{position:absolute;right:14px;bottom:12px;z-index:4;border:1px solid #ffffff80;border-radius:999px;background:#f6f3f7b8;color:#716881;padding:6px 12px;font-size:12px;backdrop-filter:blur(5px)}
+.scene>.source{right:auto;left:12px;max-width:65%;pointer-events:none}
+#explorePanel{justify-content:center}
+#explorePanel:has(#readingPanel:not([hidden])){justify-content:center}
+#explorePanel>#intro{margin:0;font-size:clamp(14px,1.15vw,22px);line-height:1.7}
+#readingPanel{margin:0;padding:0}
+#readingPanel .soft-caption{position:relative;inset:auto;display:flex;flex-direction:column;margin:0;padding:0;background:none;border:0}
+#readingPanel #softText{max-width:none;width:100%;min-height:0;text-align:left;line-height:1.7}
+#readingPanel #softText small{color:#7e7891;font-size:clamp(10px,.7vw,13px);letter-spacing:.12em}
+#readingPanel #softText p{font-size:clamp(14px,1.15vw,22px);line-height:1.7;margin:7px 0 0;max-width:88%}
+#readingPanel .soft-actions{width:100%;max-width:none;min-height:0;margin:12px 0 0;gap:18px;justify-content:flex-end}
+#readingPanel .soft-actions button{font-size:clamp(11px,.75vw,14px);padding:4px 0;color:#77728c;border-bottom:0}
+#readingPanel .is-awaiting .soft-actions{display:none}
+.scene-window .soft-top{padding-top:8px}
+.scene-window .soft-top h2{display:none}
+.scene-window .soft-top p{position:absolute;top:58px;left:18px;font-size:10px}
+.scene-window .soft-top-actions{margin-left:auto}
+#timeCard{max-width:78%}
+
+.materials-drawer{position:fixed;inset:0 0 0 auto;margin:0;width:min(420px,92vw);height:100dvh;max-height:100dvh;max-width:92vw;border:0;border-left:1px solid #c9bfda;border-radius:0;padding:24px;background:linear-gradient(135deg,#edf2f7f7,#f2eaf5fa);color:#45465d;box-shadow:-12px 0 45px #48405b26;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.materials-drawer::backdrop{background:#34304230;backdrop-filter:blur(2px)}
+.materials-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;border-bottom:1px solid #cec5d87a;padding-bottom:14px}
+.materials-head h2{font-size:20px;margin:0 0 8px}.materials-head p{font-size:12px;line-height:1.6;margin:0;color:#867a90}
+.materials-head button{font-size:12px;padding:6px 10px;border-radius:999px;background:#ffffff60;flex-shrink:0}
+.materials-drawer #missingItems{font-size:13px!important;line-height:1.8;margin:18px 0;color:#766882}
+.material-pending{font-size:13px;padding:12px 14px;border:1px dashed #bdb1cb88;border-radius:8px;color:#8b8092}
+.materials-drawer .record{padding:16px 0;border-top:1px solid #cfc5d880}
+.materials-drawer .record h3{font-size:15px;margin:0 0 8px}.materials-drawer .record p{font-size:13px;line-height:1.9;margin:0 0 10px}.materials-drawer .material-review{font-size:12px;padding:5px 0;border:0;border-radius:0;border-bottom:1px solid #a391b3;background:transparent}
+.materials-drawer #empty,.materials-drawer #complete{font-size:13px;line-height:1.8;color:#86768f}
+.materials-footer{padding-top:16px}.materials-footer button{width:100%;font-size:14px;padding:10px 14px}
+@media(max-width:1000px){.scene-tool--materials{min-width:44px;width:auto}.scene-tool--materials small{top:calc(100% + 4px);left:50%;right:auto;transform:translateX(-50%);font-size:9px}}
+@media(max-width:650px){.scene-hint-control{bottom:7px;right:9px;padding:4px 9px;font-size:10px}.scene-window .soft-top p{top:64px;left:9px;font-size:9px;max-width:70%}.scene-window .soft-top-actions{max-width:95%;padding-right:8px}.materials-drawer{padding:20px 18px}#readingPanel #softText p{font-size:14px;max-width:100%}#readingPanel .soft-actions{margin-top:12px}}
+/* Keep local controls below the stacked slats; no stale hint labels in closeups. */
+.scene-window .soft-top{padding:32px 15px 0;background:none}
+.scene-window .soft-top p{display:none}
+.scene.observing>.hotspot,.scene.observing>.hotspot *{visibility:hidden!important}
+@media(max-width:650px){.scene-window .soft-top{padding:14px 9px 0}.scene-window .soft-top-actions{padding-right:0}}
+@media(max-width:650px){.scene-window .soft-top{padding-top:30px}#timeCard{max-width:70%}}

@@ -1,0 +1,19 @@
+/* Independent study: only the page surround changes. */
+body { background: #b7b9d5; }
+body::before {
+  inset: -100px;
+  opacity: 1;
+  mix-blend-mode: normal;
+  background: var(--home-ambient-image, url('小花海_构图草案_v19.png')) center / cover no-repeat;
+  filter: blur(65px) saturate(.72) brightness(.88);
+}
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: #c3c4df26;
+}
+main::before { display: none; }
+main { filter: drop-shadow(0 3px 12px #4b557b26); }

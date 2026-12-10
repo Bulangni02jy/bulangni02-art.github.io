@@ -1,0 +1,42 @@
+/* The ambient compositor belongs behind all photos, tools and the blind frame. */
+.workspace-lighting{position:absolute;inset:0;overflow:hidden;pointer-events:none;user-select:none;isolation:isolate}
+.workspace-lighting>img,.workspace-time-layer,.workspace-time-layer>img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:fill}
+.workspace-time-layer{will-change:opacity;pointer-events:none}.workspace-time-layer>img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block}
+.workspace-lighting[hidden]{display:none!important}
+#deskView .scene:has(>.workspace-lighting.is-ready)>#deskImage{visibility:hidden}
+#deskView .scene>.workspace-lighting{z-index:0}
+body:is([data-stage=storyboardChoice],[data-stage=storyboardProcess],[data-stage=storyboardResult]) #deskView .scene>.workspace-lighting{filter:blur(6px) brightness(.9) saturate(.94);transform:scale(1.025)}
+body[data-route=ai] .explore-stage::before{display:none}
+.explore-stage>.workspace-lighting{display:none}
+body[data-route=ai] .explore-stage>.workspace-lighting{display:block;z-index:0;inset:-10px;filter:blur(4px) brightness(.86) saturate(.94)}
+.material-board::before{display:none}
+.material-board>.workspace-lighting{z-index:-1;inset:-12px;filter:blur(5px) saturate(.86)}
+.material-board>.workspace-lighting::after{content:"";position:absolute;inset:0;background:linear-gradient(#e9e5f24a,#dbe1ef65)}
+body[data-stage=storyboardProcess] #timeCard{top:8%;left:10%;padding:3px 9px}
+body[data-stage=storyboardProcess] #timeCard #chapterClock{font-size:clamp(9px,.65vw,12px)}
+@media(prefers-reduced-motion:reduce){.workspace-time-layer{will-change:auto}}
+
+/* Field states are separate from fixed AI photographs and keep the clue overlay above them. */
+.photo-sheet>.scene>.field-lighting{display:none;z-index:0;isolation:isolate}
+body[data-route=onsite] .photo-sheet>.scene>.field-lighting{display:block}
+body[data-route=onsite] .photo-sheet>.scene:has(>.field-lighting.is-ready)>#background{visibility:hidden}
+body[data-route=ai] .photo-sheet>.scene>.field-lighting{display:none}
+
+.scene-asset-status {
+  position: absolute;
+  z-index: 30;
+  left: 50%;
+  top: 8%;
+  translate: -50% 0;
+  width: max-content;
+  max-width: 90%;
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: 12px;
+  background: #fffaf4f5;
+  color: #504761;
+  font-size: 14px;
+  text-align: center;
+  pointer-events: none;
+}
+

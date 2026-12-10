@@ -1,0 +1,25 @@
+/* 新页独立排布，不改动原有采访笔记的位置。 */
+.object-plane--notebook:has([data-action^="photo-notebook-"]) { width: min(82%, 960px); }
+.object-plane--notebook:has([data-action^="photo-notebook-"]) .object-plane-art-wrap--notebook { width: 100%; height: auto; }
+.photo-notebook-page { pointer-events: auto; }
+.notebook-photo { position: absolute; width: 23%; margin: 0; padding: .55%; background: #fffdf5; box-shadow: 2px 5px 12px rgba(69, 68, 94, .16); }
+.notebook-photo::before { content: ''; position: absolute; top: -4%; left: 31%; width: 36%; height: 9%; background: rgba(188, 176, 206, .55); transform: rotate(-5deg); }
+.notebook-photo img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+.photo-scene { left: 11%; top: 32%; transform: rotate(-4deg); }
+.photo-bottle { left: 59%; top: 27%; transform: rotate(3deg); }
+.photo-scribble { position: absolute; font-size: .73em; line-height: 1.7; color: rgba(76, 80, 126, .78); transform: rotate(-2deg); }
+.photo-scribble.p01 { left: 10%; top: 18%; }
+.photo-scribble.p02 { left: 23%; top: 25%; transform: rotate(2deg); }
+.photo-scribble.p03 { left: 35.5%; top: 42%; font-size: .65em; transform: rotate(3deg); }
+.photo-scribble.p04 { left: 10%; top: 65%; }
+.photo-scribble.p05 { left: 17%; top: 73%; transform: rotate(2deg); text-decoration: underline; text-decoration-color: rgba(113, 99, 151, .45); text-underline-offset: .4em; }
+.photo-scribble.p06 { left: 29%; top: 81%; font-size: .65em; }
+.photo-scribble.p07 { left: 57%; top: 18%; transform: rotate(2deg); }
+.photo-scribble.p08 { left: 83%; top: 39%; font-size: .64em; }
+.photo-scribble.p09 { left: 56%; top: 64%; }
+.photo-scribble.p10 { left: 68%; top: 69%; transform: rotate(3deg); }
+.photo-scribble.p11 { left: 56%; top: 77%; font-size: .66em; }
+.photo-scribble.p12 { left: 73%; top: 84%; font-size: .64em; }
+.discarded-phrase { left: 59%; top: 59%; font-size: .62em; color: rgba(108, 91, 133, .65); }
+.photo-scribble.p01::after { content: ''; position: absolute; inset: -12% -5%; border: 1px solid rgba(118, 104, 154, .38); border-radius: 50%; transform: rotate(4deg); }
+.photo-notebook-page .notebook-pagination { z-index: 4; }

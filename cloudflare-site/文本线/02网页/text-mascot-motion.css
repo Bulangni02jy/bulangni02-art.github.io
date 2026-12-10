@@ -1,0 +1,80 @@
+.text-state-mouth{position:absolute;inset:0;width:100%;height:100%;z-index:4;overflow:visible}.text-state-motion .vm-mouth{display:none}.text-state-motion .vm-lights{opacity:1!important}.text-state-motion .vm-ear,.text-state-motion .vm-breath,.text-state-motion .vm-eyes,.text-state-motion .vm-lights i,.text-state-motion .pc-posture,.text-state-motion .vm-gaze{animation:none!important}
+
+.node-two-result-document.is-detail-lead-stage { overflow: auto; overscroll-behavior: contain; }
+.draft-driver-text p { margin-block: .4em; }
+.result-evidence-list .detail-lead-row { justify-content: space-between; flex-wrap: wrap; gap: .4em .65em; padding-right: .8em; font-size: clamp(11px, .8vw, 14px); }
+.detail-lead-row > span { display: grid; gap: .2em; min-width: 0; }
+.detail-lead-row .result-source { margin-inline-start: 0; }
+.detail-lead-row button { border: 1px solid #c9c4d6; border-radius: 4px; padding: .35em .55em; background: #faf9fc; color: #524967; font: 500 1em/1.45 'Microsoft YaHei', sans-serif; cursor: pointer; }
+.detail-lead-row button[aria-pressed="true"] { border-color: #827494; background: #ede7f1; }
+.detail-lead-row button:focus-visible { outline: 2px solid #76668e; outline-offset: 2px; }
+.detail-lead-row > .detail-lead-actions {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  max-width: 100%;
+  gap: .65em;
+  margin-inline-start: auto;
+}
+.detail-lead-row button.detail-lead-adopt {
+  border-color: #b5a4ce;
+  background: #eee8f7;
+  color: #51416e;
+}
+.detail-lead-row button.detail-lead-adopt[aria-pressed="true"] {
+  background: #62527f;
+  border-color: #62527f;
+  color: white;
+}
+.result-evidence-list.detail-lead-list { padding-top: .7em; }
+
+.computer-outline-document .outline-order-label {
+  margin-inline-end: .7em;
+  color: #535d79;
+  font-size: .92em;
+}
+.computer-outline-document li.has-order-tag {
+  grid-template-columns: 7% minmax(0, 1fr) auto;
+  column-gap: .55em;
+}
+.outline-order-tag {
+  justify-self: end;
+  border: 0;
+  border-radius: 1px;
+  padding: .24em .65em;
+  transform: rotate(-2deg);
+  background: #efdae1;
+  color: #884757;
+  white-space: nowrap;
+  font: 650 clamp(11px, .75em, 16px)/1.5 'Microsoft YaHei', sans-serif;
+  cursor: pointer;
+}
+.outline-order-tag.is-confirmed { background: #e9e6ef; color: #5f5772; }
+.outline-order-tag:hover { background: #e9cbd5; }
+.computer-outline-document.outline-order-panel { overflow: auto; overscroll-behavior: contain; }
+.outline-order-header {
+  display: flex; flex-wrap: wrap; gap: .5em; align-items: center; justify-content: space-between;
+  padding-bottom: .65em; margin-bottom: 1em; border-bottom: 1px solid #d7d8e2;
+}
+.outline-order-header h3 { margin: 0; color: #434a68; font-size: 1.02em; }
+.outline-order-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 1.15em; }
+.outline-order-columns h4 { margin: 0 0 .55em; color: #424b69; font-size: 1em; }
+.outline-order-columns p { margin: 0 0 .7em; color: #555f7b; line-height: 1.55; }
+.outline-order-recommendation { padding: .8em; background: #efedf4; border-radius: 5px; }
+.outline-order-personal { padding: .8em 0 .8em 1em; border-left: 1px solid #d9d6e2; }
+.outline-order-notes { font-size: .9em; }
+.outline-order-notes p { margin-bottom: .28em; }
+.outline-order-choices { display: grid; gap: .4em; margin-top: .7em; }
+.outline-order-panel button {
+  border: 1px solid #c4c5d7; border-radius: 5px; padding: .42em .62em;
+  background: #faf9fc; color: #424b69; font: inherit; text-align: left; cursor: pointer;
+}
+.outline-order-panel .outline-order-back { border-color: transparent; background: transparent; font-size: .85em; }
+.outline-order-panel button:hover, .outline-order-panel button[aria-pressed="true"] { background: #e5dfee; border-color: #766b93; }
+.outline-order-tag:focus-visible, .outline-order-panel button:focus-visible { outline: 2px solid #76668e; outline-offset: 2px; }
+@media (max-width: 759px) {
+  .outline-order-columns { grid-template-columns: minmax(0, 1fr); gap: .65em; }
+  .outline-order-personal { padding: .65em 0; border-left: 0; border-top: 1px solid #d9d6e2; }
+}

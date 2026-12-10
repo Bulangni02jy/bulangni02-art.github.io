@@ -1,0 +1,86 @@
+/* The materials live inside the original blind aperture. No page-side drawer. */
+#materialsDrawer.material-board{position:absolute;inset:auto;top:6.9479%;left:3.5952%;width:92.8096%;height:89.206%;z-index:6;margin:0;padding:0;border:0;border-radius:0;overflow:hidden;isolation:isolate;background:#dce0ed;color:#59536d;container-type:size;box-shadow:none;max-width:none;max-height:none}
+.material-board::before{content:"";position:absolute;inset:-12px;z-index:-1;background:linear-gradient(#e9e5f2a3,#dbe1efbd),url("../03素材与提示词/影像/场景光照V04/studio_morning_v04.webp") center/cover;filter:blur(5px) saturate(.65)}
+.material-board .materials-head{position:absolute;top:7%;left:4%;right:4%;display:flex;justify-content:space-between;align-items:start;padding:0;border:0;background:none;gap:12px}
+.materials-head h2{font-weight:400;font-size:clamp(12px,1.25vw,21px);letter-spacing:.12em;margin:0 0 5px}.materials-head p{font-size:clamp(9px,.75vw,12px);margin:0;color:#8a7e98}
+.material-board button{font:inherit;font-size:clamp(10px,.85vw,14px);color:#746583;border:1px solid #fff9;background:#faf7fdba;border-radius:999px;padding:7px 13px}
+.material-board button:hover{background:#fffc}.material-board button:focus-visible{outline:2px solid #947ca7;outline-offset:4px}
+.material-board #missingItems{position:absolute;bottom:4%;left:4%;margin:0;max-width:43%;font-size:clamp(9px,.8vw,12px)!important;color:#857a92}
+.material-board #records,.material-board #materialsChecklist{display:contents}
+.material-board #empty,.material-board #complete{display:none!important}
+.material-board .record,.material-board .material-pending{position:absolute;width:22%;margin:0;padding:0;border:0;background:none;transition:left .5s,top .5s,width .5s,opacity .4s;transform:none}
+.material-board [data-clue=bottle]{left:13%;top:24%;rotate:-5deg}.material-board [data-clue=marks]{left:40%;top:49%;rotate:3deg}.material-board [data-clue=wear]{left:69%;top:27%;rotate:5deg}
+.material-board .material-photo{width:100%;display:block;padding:8px 8px 11px;background:#fbfaf7d9;border:1px solid #fff8;border-radius:34% 27% 31% 25% / 25% 31% 25% 32%;box-shadow:0 9px 25px #51446517;transition:transform .3s;overflow:hidden}
+.material-photo img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:30% 25% 26% 24% / 23% 28% 26% 30%;display:block}.material-photo span{display:block;font-size:clamp(9px,.9vw,14px);margin-top:7px}.material-photo:hover{transform:translateY(-4px)}
+.material-board .material-pending{aspect-ratio:1.3;display:grid;place-items:center;padding:18px;text-align:center;border:1px dashed #a496b26b;border-radius:40% 30% 35% 30%;background:#f6f2f644;color:#9989a5;font-size:clamp(9px,.9vw,14px)}
+.material-board.has-selection .record{width:13%;left:8%;opacity:.64}.material-board.has-selection [data-clue=bottle]{top:26%}.material-board.has-selection [data-clue=marks]{top:53%}.material-board.has-selection [data-clue=wear]{top:72%}
+.material-board.has-selection .material-pending{width:13%;left:8%;opacity:.45;padding:5px}
+.material-board.has-selection .record.selected{left:29%;top:28%;width:29%;opacity:1;rotate:-2deg}
+#materialBubbles button{position:absolute;left:63%;width:29%;height:20%;padding:12px 14px;text-align:left;box-shadow:0 4px 18px #5a47640c;border-radius:31% 28% 35% 27% / 35% 40% 34% 39%}
+#materialKnown{top:25%;background:#f9f5efd9}#materialUnknown{top:51%;background:#e7dceebd!important}
+#materialBubbles small{display:block;font-size:clamp(10px,1vw,16px);margin-bottom:5px}#materialBubbles span{font-size:clamp(9px,.8vw,12px);color:#9884a6}
+#materialBubbles [aria-pressed=true]{outline:1px solid #ac96bd;background:#f9f5efd9;color:#695677}
+.board-actions{position:absolute;bottom:4%;right:4%;display:flex;gap:8px;max-width:52%;justify-content:flex-end;flex-wrap:wrap}.board-actions .primary{color:#fff;background:#897499d9;border-color:#89749940}
+body.materials-open .explore-stage,body.materials-open #deskView .scene,body.materials-open #timeCard,body.materials-open .blind-cord-control{visibility:hidden!important}
+body.materials-open .story-panel>*:not(#materialReading){display:none!important}
+#materialReading{width:100%;line-height:1.8}#materialReadingTitle{font-size:clamp(10px,.8vw,13px);color:#897692;letter-spacing:.08em}#materialReadingText{margin:6px 0!important;font-size:clamp(14px,1.15vw,22px)!important}#materialReadingSource{font-size:clamp(9px,.7vw,12px);color:#9a8c9f}
+body.materials-open .story-panel{height:auto;min-height:clamp(150px,10.94vw,210px);overflow:visible}
+@media(max-width:650px){.material-board .materials-head{top:14%;left:4%;right:4%}.materials-head p{display:none}.material-board button{font-size:9px;padding:4px 7px}.material-board .material-photo{padding:4px 4px 6px}.material-photo span{font-size:8px;margin-top:3px}.material-board .record,.material-board .material-pending{width:25%}.material-board [data-clue=bottle]{left:7%;top:32%}.material-board [data-clue=marks]{left:37%;top:49%}.material-board [data-clue=wear]{left:68%;top:32%}.material-board #missingItems{display:none}.board-actions{bottom:3%;max-width:92%;gap:4px}.material-board.has-selection .record.selected{left:28%;top:36%;width:30%}.material-board.has-selection .record,.material-board.has-selection .material-pending{width:14%;left:7%}.material-board.has-selection [data-clue=bottle]{top:35%}.material-board.has-selection [data-clue=marks]{top:56%}.material-board.has-selection [data-clue=wear]{top:73%}#materialBubbles button{left:64%;width:31%;height:23%;padding:5px 9px}#materialKnown{top:31%}#materialUnknown{top:57%}#materialBubbles small{font-size:9px;margin:0}#materialBubbles span{font-size:8px}#materialReadingSource{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.material-board .record,.material-board .material-pending,.material-photo{transition:none!important}}
+
+body.materials-open .explore-stage *{visibility:hidden!important}
+@media(max-width:650px){.material-board .materials-head{top:20%}.material-board.has-selection .record:not(.selected) .material-photo span{display:none}}
+
+/* Contact-sheet work surface, replacing the earlier bubble treatment. */
+.material-board::after{content:"";position:absolute;inset:20% 5% 10%;z-index:-1;border:1px solid #fffa;border-radius:3px;background:linear-gradient(120deg,#fff5,#f3edf72b);box-shadow:0 12px 32px #5144650c;pointer-events:none}
+.material-board .record,.material-board .material-pending{width:24%;rotate:0deg;top:32%}
+.material-board [data-clue=bottle]{left:9%;top:30%;rotate:-2deg}.material-board [data-clue=marks]{left:38%;top:34%;rotate:1deg}.material-board [data-clue=wear]{left:67%;top:30%;rotate:2deg}
+.material-board .material-photo{position:relative;padding:7px 7px 9px;border:1px solid #fff;border-radius:2px;background:#fcfbf8;aspect-ratio:1.22;display:grid;grid-template-rows:minmax(0,1fr) auto auto;gap:0;box-shadow:0 7px 18px #5144651c}
+.material-photo img{display:block;min-height:0;height:100%;width:100%;aspect-ratio:auto;object-fit:contain;border-radius:0;background:#e5e4ed}
+.material-photo span{font-size:clamp(9px,.9vw,14px);margin-top:5px;letter-spacing:.03em}.material-photo .photo-origin{font-size:clamp(7px,.6vw,10px);color:#9a8b9f;line-height:1.4;margin-top:2px;font-weight:400}
+.photo-index{position:absolute;top:11px;left:11px;background:#fcfaf4e6;color:#82718f;font:400 clamp(8px,.7vw,11px)/1.2 monospace;padding:3px 5px;border-radius:1px;border:1px solid #fff8}
+.material-board .material-pending{aspect-ratio:1.22;border:1px dashed #b0a4bd80;border-radius:2px;background:#f5f2f55c;box-shadow:none;padding:20px;font-size:clamp(9px,.9vw,14px)}
+.material-pending::before{content:attr(data-number);position:absolute;top:9px;left:10px;font:11px monospace;color:#9c8ca6}
+.material-board.has-selection .record,.material-board.has-selection .material-pending{left:9%;width:13%;rotate:0deg;opacity:.68}
+.material-board.has-selection [data-clue=bottle]{top:25%}.material-board.has-selection [data-clue=marks]{top:49%}.material-board.has-selection [data-clue=wear]{top:71%}
+.material-board.has-selection .record.selected{left:32%;top:19%;width:36%;rotate:0deg;opacity:1}
+.material-board.has-selection .record:not(.selected) .photo-origin{display:none}
+.material-board.has-selection .record:not(.selected) .material-photo{padding:4px 4px 6px;aspect-ratio:1.35}
+.material-board.has-selection .record:not(.selected) .material-photo span{font-size:clamp(8px,.65vw,11px)}
+#materialBubbles{position:absolute;top:80%;left:32%;width:36%;display:flex;gap:0;border-bottom:1px solid #b3a4c270}
+#materialBubbles button{position:static;width:50%;height:auto;border-radius:3px 3px 0 0;border:1px solid #d9cedf;border-bottom:0;padding:8px 7px;text-align:center;box-shadow:none;background:#f9f6f0d9!important;color:#95869f}
+#materialBubbles small{font-size:clamp(9px,.8vw,13px);margin:0;display:block}
+#materialBubbles [aria-pressed=true]{outline:0;border-color:#b5a3c2;background:#e5d9efd9!important;color:#665275;box-shadow:inset 0 -2px #9b84ad}
+.board-actions button{border-radius:3px}.board-actions .primary{border-radius:3px;background:#887497d9}.material-board .materials-head>button{border-radius:3px}
+@media(max-width:650px){.material-board::after{inset:31% 4% 12%}.materials-head h2{font-size:11px}.material-board .record,.material-board .material-pending{width:26%;top:37%}.material-board [data-clue=bottle]{left:6%;top:36%}.material-board [data-clue=marks]{left:37%;top:40%}.material-board [data-clue=wear]{left:68%;top:36%}.material-board .material-photo{padding:3px 3px 4px;aspect-ratio:1.12}.material-photo span{font-size:8px;margin-top:3px}.material-photo .photo-origin{font-size:7px;margin-top:0}.photo-index{top:5px;left:5px;font-size:7px;padding:1px 3px}.material-board .material-pending{font-size:8px;padding:12px 4px}.material-pending::before{font-size:8px;top:4px;left:5px}.material-board.has-selection .record,.material-board.has-selection .material-pending{width:13%;left:7%;padding:0}.material-board.has-selection [data-clue=bottle]{top:36%}.material-board.has-selection [data-clue=marks]{top:58%}.material-board.has-selection [data-clue=wear]{top:74%}.material-board.has-selection .record.selected{width:34%;left:33%;top:32%}.material-board.has-selection .record:not(.selected) .material-photo{padding:2px;aspect-ratio:1.4}.material-board.has-selection .record:not(.selected) .material-photo span,.material-board.has-selection .record:not(.selected) .photo-index{display:none}#materialBubbles{top:81%;left:33%;width:34%}#materialBubbles button{padding:3px 1px;width:50%;height:auto}#materialBubbles small{font-size:8px}.board-actions{bottom:2%;gap:4px}.board-actions button{font-size:8px;padding:3px 5px}}
+
+#materialBubbles{top:76%}
+@media(max-width:650px){.material-board.has-selection .record.selected .material-photo{aspect-ratio:1.35}#materialBubbles{top:81%}.material-board.has-selection .board-actions{right:4%;bottom:5%;width:23%;max-width:23%;flex-direction:column;gap:4px}.material-board.has-selection .board-actions button{font-size:8px;line-height:1.4;padding:3px 2px}}
+
+/* Classified notes sit beside the reference image; subtitles carry instructions only. */
+.material-board.has-selection .record.selected{left:25%;top:23%;width:33%}
+.material-board.has-selection .record:not(.selected),.material-board.has-selection .material-pending{left:7%;width:12%}
+#materialDetails{position:absolute;top:24%;left:63%;width:30%;max-height:61%;overflow:auto;padding:0 3px 2px;scrollbar-width:thin}
+#materialDetails section{margin:0 0 16px;padding:0 0 0 12px;border-left:2px solid #bcb0c980}
+#materialDetails h3{font-size:clamp(11px,.95vw,16px);font-weight:500;letter-spacing:.08em;margin:0 0 6px;color:#756480}
+#materialDetails p{font-size:clamp(11px,.9vw,15px);line-height:1.85;margin:0;color:#5e586c;overflow-wrap:anywhere}
+#materialDetails .detail-unknown{border-left-color:#c7b6d5}#materialDetails .detail-unknown p{color:#887492}
+#materialDetailSource{display:block;margin:0 0 0 12px;font-size:clamp(9px,.65vw,11px);line-height:1.7;color:#998ba1}
+@media(max-width:650px){.material-board.has-selection .record.selected{left:7%;top:34%;width:35%}.material-board.has-selection .record:not(.selected){left:7%;top:76%;width:11%}.material-board.has-selection .record:not(.selected)[data-clue=marks]{left:22%}.material-board.has-selection .record:not(.selected)[data-clue=wear]{left:37%}.material-board.has-selection .record:not(.selected) .material-photo{aspect-ratio:1.4}#materialDetails{left:48%;top:31%;width:47%;max-height:54%;padding-right:3px}#materialDetails section{padding-left:5px;margin-bottom:6px}#materialDetails h3{font-size:9px;margin-bottom:2px}#materialDetails p{font-size:9px;line-height:1.45}#materialDetailSource{font-size:7px;line-height:1.4;margin-left:5px}.material-board.has-selection .board-actions{bottom:2%;right:4%;width:auto;max-width:92%;flex-direction:row;gap:4px}.material-board.has-selection .board-actions button{font-size:8px;padding:3px 4px}}
+
+@media(max-width:650px){.material-board.has-selection .record.selected{top:31%}.material-board.has-selection .record.selected .material-photo{aspect-ratio:1.65}.material-board.has-selection .record.selected .photo-origin{display:none}.material-board.has-selection .record:not(.selected){top:72%}.material-board.has-selection .board-actions{bottom:0}}
+
+/* Readable material notes and a permanent clear area for the foreground mascot. */
+#materialsDrawer.material-board{color:#45445d;background:#eef0f7}
+.material-board::before{background:linear-gradient(#edf0f7ed,#e9e7f3f2),url("../03素材与提示词/影像/场景光照V04/studio_morning_v04.webp") center/cover}
+.material-board .materials-head h2{color:#44435e}.material-board .materials-head p,.material-board #missingItems{color:#625971}
+#materialDetails{background:#fffdf8f5;border:1px solid #dcd6e6;border-radius:5px;padding:14px 16px;max-height:56%;box-sizing:border-box}
+#materialDetails h3{color:#574a6b}#materialDetails p,#materialDetails .detail-unknown p{color:#49445a}
+#materialDetailSource{color:#655d76}.material-board.has-selection .record:not(.selected){opacity:1}
+.material-board button{color:#55465f;background:#fffdf9;border-color:#cfc6db}.material-board .photo-origin{color:#655c73}
+.material-board .board-actions,.material-board.has-selection .board-actions{right:20%;left:auto;bottom:3%;width:auto;max-width:72%;gap:10px;flex-direction:row}
+.material-board .board-actions .primary{background:#766087;color:#fff;border-color:#766087}
+@media(max-width:650px){#materialDetails{padding:7px;max-height:49%}.material-board .board-actions,.material-board.has-selection .board-actions{right:22%;bottom:2%;max-width:72%;gap:4px}.material-board .board-actions button{font-size:8px;padding:4px 5px}}
+
+.material-board .board-actions,.material-board.has-selection .board-actions{right:14.5%}
+@media(max-width:650px){.material-board .board-actions,.material-board.has-selection .board-actions{right:20%}}

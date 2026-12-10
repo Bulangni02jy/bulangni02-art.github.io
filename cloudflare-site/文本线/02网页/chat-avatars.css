@@ -1,0 +1,15 @@
+/* Approved nonhuman illustrated identities, shared by each character's chat entries. */
+.editor-chat-avatar{
+ background:#e9e5ef url('assets/images/avatars/editor-v1.webp') center/cover no-repeat;
+ border-radius:2px;
+}
+.editor-chat-avatar.is-self{
+ background:#e9e5ef url('assets/images/avatars/mascot-fresh-bust-v3.webp') center/cover no-repeat;
+}
+.editor-chat-avatar[aria-label="朋友的头像"],.rw-friend-chat .editor-chat-avatar:not(.is-self){
+ background:#e9e5ef url('assets/images/avatars/friend-v1.webp') center/cover no-repeat;
+}
+.hot-topic-thread .social-avatar--self{
+ width:32px;height:32px;min-width:32px;flex:0 0 32px;font-size:0;border-radius:2px;
+ background:#e9e5ef url('assets/images/avatars/mascot-fresh-bust-v3.webp') center/cover no-repeat;
+}

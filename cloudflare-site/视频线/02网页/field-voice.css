@@ -1,0 +1,6 @@
+#softText .field-voice{margin:14px 0 8px;text-align:left}
+#softText .field-voice>small{display:block;letter-spacing:0;margin-bottom:6px}
+.field-voice audio{display:block;width:340px;max-width:100%;height:40px}
+.field-voice details{margin-top:8px;font-size:var(--story-caption-meta,13px);line-height:1.7;color:var(--story-caption-meta-color,#615a75)}
+.field-voice summary{cursor:pointer;width:fit-content}
+#readingPanel #softText .field-voice details p{font-size:var(--story-caption-context,15px);margin:6px 0}

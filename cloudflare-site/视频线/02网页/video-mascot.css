@@ -1,0 +1,21 @@
+/* Match the text-line scene-relative anchor, not the browser viewport. */
+.v-mascot{position:absolute;right:7.25%;bottom:1.55%;z-index:5;width:clamp(70px,8.6%,132px);aspect-ratio:543/837;pointer-events:none;isolation:isolate;--vm-breathe:5.6s;--vm-left:10.8s;--vm-right:12.6s;--vm-blink:7.4s}
+.v-mascot[hidden]{display:none!important}
+.v-mascot .vm-breath,.v-mascot .vm-part,.v-mascot .vm-gaze,.v-mascot .vm-lights{position:absolute;inset:0;width:100%;height:100%}
+.vm-part{object-fit:contain;user-select:none}.vm-body{z-index:1}.vm-ear{z-index:2}.vm-joints{z-index:3}.vm-gaze,.vm-mouth{z-index:4}.vm-lights{z-index:5}
+.vm-breath{transform-origin:50% 92%;animation:vm-breathe var(--vm-breathe) ease-in-out infinite}
+.vm-ear-left{transform-origin:51.2% 23.9%;animation:vm-left var(--vm-left) ease-in-out infinite}
+.vm-ear-right{transform-origin:60.4% 24.6%;animation:vm-right var(--vm-right) ease-in-out -3.1s infinite}
+.vm-gaze{transform:translate(0,0);transition:transform .22s ease}
+.vm-eyes{transform-origin:50% 43.7%;animation:vm-blink var(--vm-blink) ease-in-out infinite}
+.vm-lights i{position:absolute;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fffff9ee 0 13%,#fff9e7a6 29%,#fff9e033 54%,transparent 76%);opacity:.45;animation:vm-light var(--vm-duration) ease-in-out var(--vm-delay) infinite}
+.v-mascot[data-state=responsive]{--vm-breathe:5.1s;--vm-left:7.6s;--vm-right:8.8s;--vm-blink:6.2s}
+.v-mascot[data-state=responsive] .vm-gaze{transform:translate(-1.6px,-.6px)}
+.v-mascot[data-paused=true] *{animation-play-state:paused!important;transition:none!important}
+@keyframes vm-breathe{0%,100%{transform:scaleX(.998) scaleY(.997)}50%{transform:scaleX(1.003) scaleY(1.008)}}
+@keyframes vm-left{0%,100%{transform:rotate(-.7deg)}52%{transform:rotate(1.1deg)}}
+@keyframes vm-right{0%,100%{transform:rotate(.8deg)}47%{transform:rotate(-1deg)}}
+@keyframes vm-blink{0%,46%,50%,100%{transform:scaleY(1)}47.2%,48.8%{transform:scaleY(.5)}48%{transform:scaleY(.06)}}
+@keyframes vm-light{0%,100%{opacity:.38;transform:translate(-50%,-50%) scale(.86)}43%{opacity:.85;transform:translate(-50%,-50%) scale(1.08)}71%{opacity:.6;transform:translate(-50%,-50%) scale(.96)}}
+@media(max-width:700px){.v-mascot{right:6.4%;bottom:1.7%;width:clamp(54px,10%,72px)}}
+@media(prefers-reduced-motion:reduce){.v-mascot *{animation:none!important;transition:none!important}.vm-lights i{opacity:.5;transform:translate(-50%,-50%)}}

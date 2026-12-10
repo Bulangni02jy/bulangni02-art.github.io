@@ -1,0 +1,17 @@
+.field-detail-hotspot{position:absolute;z-index:2;min-width:24px;min-height:24px;padding:0;border:1px solid #fff8;background:#fff1;border-radius:50%;box-shadow:0 0 16px #fff5}
+.field-detail-hotspot:hover,.field-detail-hotspot:focus-visible{outline:1px solid #faf4e7cc;outline-offset:1px;background:#fff1}
+#fieldInspectDate{border:1px solid #fff9;border-radius:50%;box-shadow:0 0 12px #fff5;background:#fff1}
+#fieldInspectDate::after{content:'观察瓶身小字';position:absolute;top:110%;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:11px;color:#605073;text-shadow:0 0 5px #fff}
+.soft-image.field-date-zoom{overflow:hidden}
+.soft-image.field-date-zoom>img{transform:translate(-15%,-84%) scale(3);transform-origin:center;mask-image:none}
+.soft-image.field-flowers-close>img{mask-image:none}
+.field-detail-hotspot.is-observed,#softTrace.is-observed{opacity:.45}
+.field-detail-hotspot.is-observed:hover,#softTrace.is-observed:hover{opacity:1}
+@media(max-width:650px){.field-detail-hotspot{min-width:24px;min-height:24px}}
+@media(max-width:650px){
+ #fieldInspectFlowers{margin-left:24px}
+ #fieldInspectFlowers::after{
+  content:'观察贴纸';position:absolute;top:110%;left:50%;transform:translateX(-50%);
+  white-space:nowrap;font-size:11px;color:#605073;text-shadow:0 0 5px #fff;pointer-events:none
+ }
+}

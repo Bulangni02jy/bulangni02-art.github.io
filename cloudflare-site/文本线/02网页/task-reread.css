@@ -1,0 +1,14 @@
+.interaction-panel .task-reread{position:relative;z-index:2;display:block;width:fit-content;margin-top:16px;padding:3px 0;border:0;border-bottom:1px solid #c8bdd2;background:transparent;border-radius:0;color:var(--story-caption-meta-color,#615a75);font:inherit;font-size:var(--story-caption-meta,13px);cursor:pointer}
+.interaction-panel span.task-reread { visibility: hidden; }
+.writing-task-review {
+  width: min(580px, 92vw);
+  max-height: 90svh;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #626580;
+  box-shadow: 0 24px 80px #35344a30;
+}
+.writing-task-review::backdrop { background: #35344a66; }
+.writing-task-review .briefing-assignment { width: 100%; margin: 0; }
+.writing-task-review footer { justify-content: space-between; }

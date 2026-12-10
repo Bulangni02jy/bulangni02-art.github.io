@@ -1,0 +1,11 @@
+/* Match formal text-line shell and caption geometry; retain intrinsic height for choices. */
+#deskView,#exploreView,#summaryView{width:min(78.23vw,1502px)}
+:is(#deskPanel,#explorePanel).story-panel{box-sizing:border-box;height:auto;min-height:clamp(150px,10.94vw,210px);margin-top:clamp(12px,1.05vw,20px);padding:clamp(22px,1.8vw,34px) clamp(36px,3.9vw,75px)}
+#deskPanel.story-panel:has([data-panel="desk"]:not([hidden])){padding-left:clamp(36px,3.9vw,75px);padding-bottom:54px}
+#deskPanel [data-panel="desk"] .commission-reread{display:block;width:fit-content;margin-top:16px;padding:3px 0;font-size:var(--caption-status,13px);line-height:1.6}
+@media(max-width:1500px){#deskView,#exploreView,#summaryView{width:min(78.23vw,calc(100vw - 190px))}}
+@media(max-width:1000px){#deskView,#exploreView,#summaryView{width:100%}:is(#deskPanel,#explorePanel).story-panel{padding:22px 28px}#deskPanel.story-panel:has([data-panel="desk"]:not([hidden])){padding-left:28px;padding-bottom:54px}}
+@media(max-width:700px){:is(#deskPanel,#explorePanel).story-panel{min-height:138px}}
+
+#deskPanel [data-panel=desk] .commission-reread{line-height:normal}
+

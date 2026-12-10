@@ -1,0 +1,37 @@
+.gameplay-comic img[role="button"] { cursor: zoom-in; }
+.gameplay-comic img[role="button"]:focus-visible {
+  outline: 3px solid #72549b;
+  outline-offset: -4px;
+}
+.gameplay-comic .gameplay-rewind-arrow { pointer-events: none; }
+.gameplay-zoom-hint { margin: 8px 0 0; color: #635674; font: 13px/1.4 'Microsoft YaHei', sans-serif; }
+
+.gameplay-image-viewer {
+  box-sizing: border-box;
+  width: min(92vw, 1100px);
+  max-height: 92dvh;
+  padding: 12px clamp(12px, 3vw, 26px) 16px;
+  border: 1px solid #d3c8e3;
+  border-radius: 14px;
+  background: #fbf8fd;
+  color: #4e445d;
+}
+.gameplay-image-viewer::backdrop { background: #302943bd; }
+.gameplay-image-viewer figure { display: grid; justify-items: center; gap: 9px; margin: 0; }
+.gameplay-image-close {
+  justify-self: end;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #d4c7e0;
+  border-radius: 50%;
+  background: #fff;
+  color: inherit;
+  font: 24px/1 sans-serif;
+  cursor: pointer;
+}
+.gameplay-image-art {
+  position: relative;
+  width: min(100%, calc(min(65dvh, 92dvh - 115px) * var(--image-ratio, 1.6)));
+}
+.gameplay-image-art img { display: block; width: 100%; height: auto; }
+.gameplay-image-viewer figcaption { font: 14px/1.45 'Microsoft YaHei', sans-serif; text-align: center; }

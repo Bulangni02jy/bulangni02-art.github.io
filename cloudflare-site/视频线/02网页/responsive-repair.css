@@ -1,0 +1,98 @@
+/* Unimplemented controls stay out of the experience. */
+.scene-tools button[aria-label*="后续接入"]{display:none}
+#deliveryRecovery{max-width:1000px;margin:8px auto;padding:12px 20px;color:#8a7399;background:#f5eff8;border:1px solid #d8cbe3;font-size:13px;line-height:1.8}
+.ve-record-warning,.sbw-record-notice{font-size:12px;line-height:1.8;color:#987f91;background:#f8f0f3;padding:8px 12px;margin:8px 0}
+.sbw-record-notice[hidden],.ve-record-warning[hidden],.sbw-current[hidden],.sbw-browse[hidden],.sbw-segments[hidden]{display:none!important}
+/* On narrow screens the application unfolds below the scene instead of
+   shrinking its reading area to the monitor's photographed proportions. */
+@media(max-width:1000px){
+ body:has(#workstationMonitor:not([hidden])) #deskView .scene-window{overflow:visible;height:auto!important;aspect-ratio:auto!important}
+ .workstation-monitor:not([hidden]){position:relative;inset:auto;width:100%;height:auto;min-height:520px;margin-top:12px;clip-path:none;container-type:normal}
+ .workstation-monitor .monitor-bezel{position:relative;inset:auto;border-width:6px;border-radius:8px;min-height:520px;padding:0;background:#66708b}
+ .workstation-monitor .monitor-display{position:relative;inset:auto;width:100%;height:auto;min-height:510px;overflow:visible;border-radius:3px;background:#f6f4f9}
+ .workstation-monitor .monitor-support,.workstation-monitor .monitor-mark,.workstation-monitor .monitor-power,.workstation-monitor .monitor-display:after{display:none}
+ .monitor-display #storyboardStage{position:relative;inset:auto;width:100%;height:auto;min-height:510px;overflow:visible}
+ .monitor-display #processWorkbench{position:relative;inset:auto;padding:22px!important;display:flex;flex-direction:column;gap:18px;height:auto;min-height:510px;overflow:visible}
+ #processWorkbench .pw-head{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+ #processWorkbench .pw-flow{flex-wrap:wrap;font-size:12px;gap:10px;margin:0;padding:0;justify-content:flex-start}
+ #processWorkbench .pw-body{display:flex;flex-direction:column;gap:18px;min-height:0;overflow:visible}
+ #processWorkbench .pw-timeline{min-height:0;overflow:visible}
+ #processWorkbench .pw-track{grid-template-columns:38px repeat(3,minmax(0,1fr));gap:7px}
+ #processWorkbench .pw-strip{height:auto;min-height:60px}
+ #processWorkbench .pw-strip svg{min-height:60px}
+ #processWorkbench .pw-clip-title{font-size:11px}
+ #processWorkbench .pw-voice{padding:8px;font-size:12px;overflow:visible}
+ #processWorkbench .pw-voice p{font-size:12px;line-height:1.8}
+ #processWorkbench .pw-inspector{border-left:0;border-top:1px solid #ded5e6;padding:16px 0 0;overflow:visible}
+ #processWorkbench .pw-foot{position:static;display:block;font-size:12px;line-height:1.8}
+ #processWorkbench .pw-foot .pw-status{display:block;margin-top:8px}
+ #processWorkbench h2{font-size:20px}#processWorkbench h3{font-size:17px}#processWorkbench p{font-size:13px;line-height:1.85}
+ .monitor-display #storyboardWorkbench{position:relative;inset:auto;display:flex;flex-direction:column;gap:16px;padding:22px!important;height:auto;min-height:510px;overflow:visible}
+ #storyboardWorkbench .sbw-current{display:grid;grid-template-columns:1fr;gap:18px;min-height:0}
+ #storyboardWorkbench .sbw-current figure{margin:0}#storyboardWorkbench .sbw-image svg{width:100%;height:auto;aspect-ratio:16/9}
+ #storyboardWorkbench .sbw-notes{overflow:visible;max-height:none}#storyboardWorkbench .sbw-head h2{font-size:20px}
+ #storyboardWorkbench .sbw-copy p,#storyboardWorkbench dd{font-size:14px;line-height:1.85}#storyboardWorkbench h4,#storyboardWorkbench small,#storyboardWorkbench [data-sbw=details],#storyboardWorkbench [data-sbw=material]{font-size:12px}
+ #storyboardWorkbench .sbw-segments{gap:7px;overflow:auto;min-height:70px}#storyboardWorkbench .sbw-segments button{display:flex;flex-direction:column;padding:7px;min-width:0}#storyboardWorkbench .sbw-thumb{width:100%;height:50px}#storyboardWorkbench .sbw-segments button>span:last-child{font-size:12px}
+ #storyboardWorkbench .sbw-browse{font-size:13px;min-height:35px}
+ .monitor-display #topicSurface{position:relative;inset:auto;width:100%;height:auto;min-height:510px;padding-bottom:58px;overflow:visible}
+ .monitor-display .topic-reader,.monitor-display .topic-surface:has(.studio-taskbar) .topic-reader{position:relative;inset:auto;bottom:auto;margin:0;padding:22px;min-height:450px;height:auto;overflow:visible;gap:20px}
+ .topic-reader h2{font-size:20px}.topic-reader p,.topic-reader .topic-comment p{font-size:14px;line-height:1.85}.topic-reader small{font-size:12px}
+ .topic-reading-layout{display:flex;flex-direction:column;overflow:visible;gap:20px}.topic-reader-body{overflow:visible;min-height:0}.topic-comments{display:flex;flex-direction:column;gap:16px}.topic-reader .topic-comment{padding:18px 15px 18px 42px}
+ .topic-reader .topic-own-work{border-left:0;border-top:1px solid #d5ccdf;padding:16px 0}.topic-frame-preview{max-width:350px}
+ .monitor-display #nodeFourSurface{position:relative;inset:auto;width:100%;height:auto;min-height:510px;overflow:visible;padding:20px 18px 65px!important;gap:16px}
+ .n4-head{font-size:15px}.n4-head small{font-size:11px}
+ .n4-chat{max-height:420px;min-height:180px;flex:initial;overflow:auto}
+ .n4-bubble p,.n4-composer p{font-size:14px;line-height:1.8}.n4-bubble small,.n4-composer small{font-size:11px}
+ .n4-composer{position:relative;min-height:100px;padding:12px;grid-template-columns:minmax(0,1fr) auto}.n4-composer p{max-height:none;overflow:visible}.n4-send{min-width:52px;min-height:38px;font-size:13px}
+ .n4-photo-view{flex:initial;height:360px}.n4-photo-view.is-chair{height:360px}.n4-photo-nav{font-size:12px}.n4-link{font-size:12px}
+ .monitor-display .delivery-mail{position:relative;inset:auto;min-height:510px;padding:24px 20px;overflow:visible}.delivery-mail-copy{max-width:none}.delivery-mail p{font-size:14px}.delivery-mail small{font-size:11px}.delivery-attachment{flex-wrap:wrap;font-size:13px}.delivery-sent{flex-wrap:wrap;font-size:14px}
+ .studio-taskbar{height:48px;margin:0}.monitor-display .studio-desktop{position:relative;inset:auto;min-height:450px}
+ body:has(#workstationMonitor:not([hidden])) #deskView .blind-layer--frame{height:200px;object-fit:fill}
+ body:has(#workstationMonitor:not([hidden])) #deskCord{top:10px!important;bottom:auto!important;height:150px!important}
+ body:has(#workstationMonitor:not([hidden])) #timeCard{top:15px;left:16px}
+ .scene-tools{z-index:30}
+}
+@media(max-width:480px){
+ .monitor-display #processWorkbench,.monitor-display #storyboardWorkbench{padding:16px!important}
+ #processWorkbench .pw-track{grid-template-columns:28px repeat(3,minmax(0,1fr));gap:4px}
+ #processWorkbench .pw-voice{padding:6px}#processWorkbench .pw-voice small{font-size:10px}#processWorkbench .pw-voice p{font-size:11px}
+ .n4-photo-view,.n4-photo-view.is-chair{height:260px}
+}
+@media(max-width:1000px){
+ body:has(#workstationMonitor:not([hidden])) #deskView .scene-window{display:flex;flex-direction:column;border:0;background:transparent;padding:0}
+ body:has(#workstationMonitor:not([hidden])) #deskView .scene-window>.scene,
+ body:has(#workstationMonitor:not([hidden])) #deskView .blind-layer,
+ body:has(#workstationMonitor:not([hidden])) #deskView .blind-cord-control,
+ body:has(#workstationMonitor:not([hidden])) #deskView .pause-shutter{display:none!important}
+ body:has(#workstationMonitor:not([hidden])) #timeCard{position:relative!important;inset:auto!important;order:-1;align-self:flex-start;margin:0 0 8px;opacity:1!important;transform:none!important}
+ .workstation-monitor:not([hidden]){margin-top:0}
+ .monitor-display #processWorkbench,.monitor-display #storyboardStage,.monitor-display #topicSurface{container-type:inline-size}
+ #processWorkbench .pw-timeline{display:flex;flex-direction:column;gap:14px}
+ #processWorkbench .pw-ruler{min-height:28px}
+ #processWorkbench .pw-foot>span:first-child{max-width:none}
+ #processWorkbench .pw-status{display:block}
+ #storyboardWorkbench .sbw-image{width:100%;height:auto;aspect-ratio:16/9}
+ #storyboardWorkbench figure{height:auto}
+ #storyboardWorkbench .sbw-notes h3{font-size:20px}
+ #storyboardWorkbench .sbw-head>span,#storyboardWorkbench .sbw-notes>[data-sbw=number]{font-size:12px}
+}
+@media(max-width:480px){
+ #processWorkbench .pw-voices{grid-template-columns:1fr;gap:10px}
+ #processWorkbench .pw-voices .pw-track-label{align-self:start;white-space:normal}
+ #processWorkbench .pw-voice{padding:12px}
+ #processWorkbench .pw-voice:before{content:attr(data-segment-label);display:block;font-size:13px;color:#8c799a;margin-bottom:8px}
+ #processWorkbench .pw-voice p{font-size:14px;line-height:1.85}
+ #processWorkbench .pw-voice small{font-size:12px}
+}
+@media(max-width:650px){
+ #processWorkbench .pw-timeline{display:flex;flex-direction:column;gap:14px}
+ #processWorkbench .pw-pictures{display:flex;flex-direction:column;gap:14px}
+ #processWorkbench .pw-pictures>.pw-track-label{align-self:flex-start}
+ #processWorkbench .pw-clip{flex:none;display:flex;flex-direction:column;min-height:0}
+ #processWorkbench .pw-strip{display:flex;flex-direction:column;min-height:0;overflow:visible}
+ #processWorkbench .pw-single-shot{flex:none;width:100%;min-height:0}
+ #processWorkbench .pw-single-shot svg{flex:none;height:auto;aspect-ratio:16/9}
+ #processWorkbench .pw-shot-number{font-size:12px;padding:5px 7px}
+ #processWorkbench .pw-cut{transform:rotate(90deg);align-self:center}
+ #processWorkbench .pw-clip-title{font-size:12px}
+}

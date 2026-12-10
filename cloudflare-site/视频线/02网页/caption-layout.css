@@ -1,0 +1,242 @@
+/* Subtitle roles mirror the formal text line. Keep stage and monitor styling separate. */
+:is(#deskPanel, #explorePanel).story-panel {
+  --caption-body: var(--story-caption-body, 18px);
+  --caption-reading: var(--caption-body);
+  --caption-label: var(--story-caption-meta, 13px);
+  --caption-status: var(--caption-label);
+  --video-caption-font: var(--caption-body);
+  --video-prompt-font: var(--story-caption-prompt, 17px);
+  --video-choice-font: var(--story-caption-option, 16px);
+  --video-help-font: var(--caption-status);
+  --caption-action-font: clamp(16px, 0.95vw, 18px);
+  --caption-right: clamp(20px, 2vw, 38px);
+  --caption-bottom: 18px;
+  height: auto;
+  min-height: clamp(150px, 10.94vw, 210px);
+  padding: clamp(22px, 1.8vw, 34px) clamp(36px, 3.9vw, 75px);
+  justify-content: center;
+  gap: 0;
+  overflow: visible;
+}
+
+:is(#deskPanel, #explorePanel) .chapter-header { margin: 0; }
+#deskPanel.story-panel .chapter-header:not([hidden]),
+#explorePanel.story-panel .chapter-header:not([hidden]) { display: block; }
+
+:is(#deskPanel, #explorePanel) .chapter-header h1,
+#deskOpening .desk-opening-kicker,
+#deskPanel #routeHeading,
+#readingPanel #softText small,
+#explorePanel #narratorSpeaker {
+  display: block;
+  margin: 0 0 7px;
+  color: var(--story-caption-meta-color, #7e7891);
+  font-size: var(--caption-label);
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: .12em;
+}
+#deskOpening { width: 100%; text-align: left; }
+#deskPanel.story-panel:has([data-panel="desk"]:not([hidden])){padding-left:clamp(44px,5.2vw,100px)}
+#deskOpening .desk-opening-kicker { line-height: normal; }
+
+#deskPanel :is([data-panel], #feedbackPanel, #deskOpening) > p:not(.prompt, .desk-opening-kicker, .desk-opening-instruction, .exploration-guidance),
+#explorePanel > #intro {
+  margin: 0;
+  max-width: 100%;
+  color: #45465d;
+  font-size: var(--caption-body);
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+#deskPanel.story-panel:has([data-caption-advance]:not([hidden]):not([hidden] *)),
+#explorePanel.story-panel:has([data-caption-advance]:not([hidden])),
+#explorePanel.story-panel:has(#readingPanel:not([hidden])) {
+  padding-bottom: 54px;
+}
+#deskPanel:has([data-caption-advance]:not([hidden]):not([hidden] *)) :is([data-panel], #feedbackPanel) > p:not(.prompt, .exploration-guidance),
+#readingPanel #softText p,
+#explorePanel #narrator #narratorText {
+  max-width: 100%;
+  margin: 0;
+  color: #45465d;
+  font-size: var(--caption-reading);
+  line-height: 1.65;
+}
+
+#deskPanel [data-panel] > .prompt,
+#deskPanel #topicPanel:has(.choice-button) > #topicCaption,
+#deskPanel #feedbackPanel:has(.choice-button) > #feedbackCaption {
+  margin: 0 0 10px;
+  max-width: 100%;
+  color: #46465c;
+  font-size: var(--video-prompt-font);
+  font-weight: 500;
+  line-height: 1.5;
+}
+#deskPanel .choice-list.route-options {
+  margin: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 1vw, 18px);
+}
+#deskPanel .choice-list .choice-button {
+  min-height: clamp(46px, 3.4vw, 64px);
+  padding: 10px 16px;
+  border-color: rgba(116,119,157,.3);
+  background: rgba(255,255,255,.42);
+  color: #4d4d65;
+  font-size: var(--video-choice-font);
+}
+#deskPanel .choice-list .choice-button:hover:not(:disabled),
+#deskPanel .choice-list .choice-button:focus-visible {
+  border-color: rgba(105,114,168,.58);
+  background: rgba(255,255,255,.74);
+}
+#deskPanel .choice-list .choice-label { font-size: inherit; line-height: 1.55; }
+
+#deskPanel #reviewProcessRecord,
+#deskPanel .caption-secondary,
+#deskPanel .commission-reread,
+:is(#deskPanel, #explorePanel) #explorationGuidance,
+#deskPanel .topic-caption-guidance {
+  margin: 8px 0 0;
+  color: var(--story-caption-meta-color, #7c7890);
+  font-size: var(--caption-status);
+  font-weight: 400;
+  line-height: 1.6;
+}
+#deskPanel :is(.caption-secondary, .commission-reread) {
+  display: inline-block;
+  position: static;
+  padding: 2px 0;
+  border: 0;
+  border-bottom: 1px solid #c8bdd2;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+#deskPanel #reviewProcessRecord { display: block; }
+:is(#deskPanel, #explorePanel) #explorationGuidance span { font: inherit; }
+:is(#deskPanel, #explorePanel) #explorationGuidance { display: block; }
+#explorePanel #explorationGuidance .exploration-actions {
+  display: inline-flex;
+  margin: 0 0 0 1em;
+  vertical-align: baseline;
+}
+#explorePanel #explorationGuidance .exploration-actions button:not(#finishFieldVisit, [data-caption-advance]) {
+  color: #77728c;
+  font: inherit;
+}
+
+:is(#deskPanel, #explorePanel) button[data-caption-advance] {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 33.3333%;
+  min-width: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 0 var(--caption-right) var(--caption-bottom) 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #77728c;
+  font: inherit;
+  font-size: var(--caption-action-font);
+  line-height: 1.5;
+  text-align: right;
+  touch-action: manipulation;
+}
+:is(#deskPanel, #explorePanel) button[data-caption-advance]:hover:not(:disabled) {
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.16));
+  color: #514d70;
+}
+:is(#deskPanel, #explorePanel) button[data-caption-advance]:focus-visible {
+  outline: 2px solid rgba(112,101,157,.5);
+  outline-offset: -4px;
+}
+:is(#deskPanel, #explorePanel) button[data-caption-advance]:disabled { opacity: .35; cursor: default; }
+
+.delivery-paused .is-sending .delivery-envelope { animation-play-state: paused; }
+#deskOpening .desk-opening-instruction {
+  position: absolute;
+  right: clamp(28px, 3.2vw, 62px);
+  bottom: clamp(18px, 1.55vw, 30px);
+  margin: 0;
+  color: #756f8d;
+  font-size: var(--caption-action-font);
+  letter-spacing: .03em;
+  line-height: normal;
+}
+
+#explorePanel #readingPanel { position: static; margin: 0; padding: 0; }
+#readingPanel .soft-caption { position: static; display: block; margin: 0; padding: 0; }
+#readingPanel #softText { margin: 0; min-height: 0; max-width: none; text-align: left; }
+#explorePanel #readingPanel .soft-actions {
+  position: absolute;
+  bottom: var(--caption-bottom);
+  right: var(--caption-right);
+  width: auto;
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin: 0;
+  min-height: 0;
+}
+#explorePanel #readingPanel .is-awaiting .soft-actions { display: none; }
+#explorePanel #readingPanel .soft-actions button {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #77728c;
+  font-size: var(--caption-action-font);
+  line-height: 1.5;
+}
+#explorePanel #readingPanel .soft-actions button:hover { color: #514d70; }
+#explorePanel #readingPanel .soft-actions #softNext:not([hidden]) {
+  color: #504565;
+  font-weight: 400;
+  text-decoration: underline;
+  text-decoration-color: #a397b6;
+  text-underline-offset: 4px;
+}
+
+#explorePanel.story-panel:has(#finishFieldVisit:not([hidden])) { padding-bottom: 72px; }
+#explorePanel #finishFieldVisit:not([hidden]) {
+  position: absolute;
+  right: clamp(30px, 3.4vw, 66px);
+  bottom: clamp(22px, 1.7vw, 32px);
+  min-height: 42px;
+  padding: .72em 1.18em;
+  border: 1px solid rgba(111,105,151,.24);
+  border-radius: 999px;
+  color: rgba(69,68,102,.86);
+  background: rgba(241,239,247,.8);
+  box-shadow: 0 5px 16px rgba(87,82,127,.08);
+  font-size: var(--caption-action-font);
+}
+#explorePanel #finishFieldVisit:not([hidden]):hover,
+#explorePanel #finishFieldVisit:not([hidden]):focus-visible { background: rgba(250,249,253,.94); }
+
+@media (max-width: 1000px) {
+  :is(#deskPanel, #explorePanel).story-panel { padding: 22px 28px; }
+}
+@media (max-width: 700px) {
+  :is(#deskPanel, #explorePanel).story-panel { min-height: 138px; }
+  #deskPanel.story-panel:has(#deskOpening:not([hidden])) { padding-bottom: 64px; }
+  #explorePanel #readingPanel .soft-actions { left: var(--caption-right); width: auto; }
+  #deskPanel .choice-list.route-options { grid-template-columns: 1fr; }
+  :is(#deskPanel, #explorePanel) button[data-caption-advance] {
+    inset: auto 0 0;
+    width: 100%;
+    min-height: 44px;
+  }
+  #explorePanel #finishFieldVisit:not([hidden]) { right: var(--caption-right); }
+}
+
+#deskPanel [data-panel=desk] .commission-reread{margin-left:0}
+@media(max-width:650px){#deskPanel.story-panel:has([data-panel=desk]:not([hidden])){padding-left:28px}}

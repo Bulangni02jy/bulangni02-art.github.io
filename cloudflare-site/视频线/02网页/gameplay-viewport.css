@@ -1,0 +1,19 @@
+body>main{padding-bottom:0;overflow-anchor:none}
+
+#deskPanel.story-panel:has(#deskOpening:not([hidden])) { padding-bottom: 54px; }
+#deskOpening .desk-opening-kicker { line-height: 1.5; }
+#deskPanel #deskOpening > p.desk-opening-copy {
+  max-width: 100%;
+  font-size: var(--caption-reading);
+  line-height: 1.65;
+}
+#deskOpening .commission-reread-space {
+  display: block;
+  width: fit-content;
+  margin-top: 16px;
+  padding: 3px 0;
+  border-bottom: 1px solid transparent;
+  font-size: var(--caption-status, 13px);
+  line-height: normal;
+  visibility: hidden;
+}

@@ -1,0 +1,53 @@
+/* Fit the complete box to the available window before artwork loads. */
+html { height: 100%; overflow: hidden; }
+body {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 18% 12%, #eee8f080, transparent 65%),
+    linear-gradient(115deg, #cbc6d7, #bab9ce 62%, #b0b3c9);
+}
+/* Fine, static plaster grain; no additional scene objects or motion. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .14;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23858099' filter='url(%23grain)' d='M0 0h180v180H0z'/%3E%3C/svg%3E");
+}
+main {
+  isolation: isolate;
+  min-width: 0;
+}
+/* Narrow recessed joint follows the same silhouette as the artwork. */
+main::before {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 2.8% / 4.474%;
+  background: linear-gradient(#77778e, #9898b0 44%, #a4a6bd);
+  border: 1px solid #a6a3b9;
+  box-shadow:
+    0 -1px 1px #f5eef4a6,
+    0 2px 2px #eeeaf2a6,
+    0 1px 7px #5859722e,
+    inset 0 3px 5px #56566e66;
+}
+.scene {
+  container-type: inline-size;
+  /* Follow the artwork's outer rounded silhouette, removing its square corners. */
+  clip-path: inset(0 round 2.8% / 4.474%);
+}
+.opening-controls { display: none; }
+/* Keep code proportional when the window height limits the scene width. */
+.code-cluster { font-size: clamp(6px, .88cqw, 14px); }

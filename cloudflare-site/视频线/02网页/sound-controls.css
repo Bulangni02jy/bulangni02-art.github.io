@@ -1,0 +1,35 @@
+/* Keep system controls above the scene's frame, shutter and mascot layers. */
+main > .scene-tools { z-index: 200; }
+.scene-volume { position: relative; }
+.scene-volume[open] { z-index: 1; }
+.scene-volume > summary { cursor: pointer; list-style: none; }
+.scene-volume > summary::-webkit-details-marker { display: none; }
+.scene-volume-panel {
+  box-sizing: border-box;
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: calc(100% + 8px);
+  width: 150px;
+  padding: 10px 12px;
+  border: 1px solid #d9d3e6;
+  border-radius: 10px;
+  background: #fbf9fd;
+  color: #5d5574;
+  box-shadow: 0 6px 18px #45395818;
+  font: 13px/1.5 system-ui, sans-serif;
+}
+.scene-volume-panel > span { display: flex; justify-content: space-between; }
+.scene-volume-panel input { display: block; width: 100%; margin: 8px 0 0; accent-color: #796592; }
+@media (max-width: 1000px) {
+  .scene-volume-panel { top: calc(100% + 8px); right: -40px; }
+}
+body[data-stage="ending"] .scene-tools {
+  display: flex !important;
+  position: fixed;
+  inset: auto 20px 20px auto;
+  flex-direction: row;
+  gap: 8px;
+}
+body[data-stage="ending"] .scene-tools > :not([data-message-sound], [data-scene-volume]) { display: none; }
+body[data-stage="ending"] .scene-volume-panel { top: auto; bottom: calc(100% + 8px); right: 0; }

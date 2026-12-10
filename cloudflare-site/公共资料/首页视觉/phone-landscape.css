@@ -1,0 +1,300 @@
+.phone-rotation-dialog:not([open]) {
+  display: none;
+}
+
+.phone-rotation-dialog {
+  position: fixed;
+  inset: 0;
+  width: min(340px, calc(100% - 36px));
+  margin: auto;
+  padding: 36px 24px;
+  border: 1px solid #ccc7de;
+  border-radius: 24px;
+  background: #f9f5fb;
+  color: #514a68;
+  box-sizing: border-box;
+  font-family: system-ui, sans-serif;
+  text-align: center;
+  overflow: auto;
+}
+
+.phone-rotation-dialog::backdrop {
+  background: radial-gradient(ellipse at 40% 28%, #e4ddec, #c5bfd6);
+}
+
+.phone-rotation-icon {
+  width: 58px;
+  height: 32px;
+  margin: 0 auto 22px;
+  border: 2px solid #71658b;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 4px #f9f5fb;
+  background: #e5dff0;
+}
+
+.phone-rotation-dialog h1 {
+  margin: 0 0 10px;
+  font-size: 22px;
+  line-height: 1.4;
+}
+
+.phone-rotation-dialog p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+@media (orientation: landscape) and (hover: none) and (pointer: coarse) and (max-height: 600px) {
+  .centered-scene-frame {
+    width: min(calc(100vw - 28px), calc((100dvh - 16px) * 1585 / 992));
+    height: auto;
+    aspect-ratio: 1585 / 992;
+  }
+
+  .commission-page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 1fr);
+    grid-template-rows: auto 1fr;
+    align-items: center;
+    column-gap: 12px;
+    padding: 6px max(18px, env(safe-area-inset-right)) 8px max(18px, env(safe-area-inset-left));
+    overflow-x: clip;
+  }
+
+  .commission-page .commission-nav {
+    grid-column: 1 / -1;
+  }
+
+  .commission-page .commission-heading {
+    margin: 0;
+    font-size: 14px;
+  }
+
+  .commission-page .commission-heading .opening-kicker {
+    margin-bottom: 12px;
+  }
+
+  .commission-page .folder-area {
+    min-width: 0;
+    margin: 0;
+  }
+
+  .commission-page .folder-scene {
+    transform: scale(.78);
+    margin: -28px 0 -28px;
+  }
+
+  :root {
+    --phone-story-left: max(12px, env(safe-area-inset-left));
+    --phone-story-right: max(12px, env(safe-area-inset-right));
+    --phone-story-bottom: max(10px, env(safe-area-inset-bottom));
+    --phone-story-scene: min(62%, calc((100dvh - var(--phone-story-bottom) - 24px) * 1502 / 806));
+  }
+
+  .experience-page,
+  main:has(:is(#deskView, #exploreView):not([hidden])) {
+    padding: 8px var(--phone-story-right) var(--phone-story-bottom) var(--phone-story-left);
+  }
+
+  .experience-page .experience-shell,
+  main > :is(#deskView, #exploreView, #summaryView) {
+    width: 100%;
+  }
+
+  .experience-page .story-layout,
+  main > :is(#deskView, #exploreView):not([hidden]):not(:has(#workstationMonitor:not([hidden]))) {
+    display: grid;
+    grid-template-columns: var(--phone-story-scene) minmax(0, 1fr);
+    align-items: start;
+    gap: 12px;
+  }
+
+  :is(#deskView, #exploreView) > .scene-window { grid-column: 1; }
+
+  .experience-page .interaction-panel,
+  :is(#deskPanel, #explorePanel).story-panel {
+    box-sizing: border-box;
+    grid-column: 2;
+    align-self: start;
+    justify-content: flex-start;
+    min-height: 0;
+    max-height: calc(100dvh - var(--phone-story-bottom) - 62px);
+    margin: 44px 0 0;
+    padding: 12px 14px;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+
+  #deskPanel.story-panel:has([data-panel="desk"]:not([hidden])) { padding-left: 14px; }
+  .experience-page .interaction-panel.is-reading { padding: 12px 14px; }
+
+  .experience-page .interaction-panel .subtitle-advance-zone,
+  :is(#deskPanel, #explorePanel) [data-caption-advance]:not([hidden]) {
+    position: relative;
+    inset: auto;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    align-self: flex-end;
+    width: fit-content;
+    min-width: 64px;
+    min-height: 40px;
+    margin: 6px 0 0 auto;
+    padding: 4px 8px;
+  }
+
+  .experience-page .interaction-panel .subtitle-advance-zone > span { position: static; }
+
+  .experience-page .interaction-panel > *,
+  :is(#deskPanel, #explorePanel).story-panel > * { flex-shrink: 0; }
+
+  .experience-page .interaction-panel .reading-progress,
+  :is(#deskPanel, #explorePanel) .video-reading-steps {
+    position: static;
+    margin-top: 10px;
+  }
+
+  .experience-page .interaction-panel :is(.opening-instruction, .explore-choice-button),
+  #deskPanel #deskOpening .desk-opening-instruction,
+  #explorePanel #finishFieldVisit:not([hidden]) {
+    position: static;
+    align-self: flex-end;
+    width: fit-content;
+    max-width: 100%;
+    margin: 8px 0 0 auto;
+  }
+
+  #explorePanel #readingPanel .soft-actions {
+    position: static;
+    margin-top: 8px;
+  }
+
+  :is(#deskPanel, #explorePanel) #explorationGuidance { max-width: 100%; }
+
+  .experience-page .choice-list,
+  #deskPanel .choice-list.route-options { grid-template-columns: minmax(0, 1fr); }
+
+  .experience-page .scene-tools,
+  main > .scene-tools {
+    position: absolute;
+    inset: 6px var(--phone-story-right) auto auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 4px;
+  }
+
+  .experience-page .scene-tools .scene-tool,
+  main > .scene-tools .scene-tool {
+    min-height: 36px;
+    min-width: 36px;
+  }
+
+  .experience-page .scene-window.has-object-plane .object-overlay {
+    position: absolute;
+    inset: 0;
+    padding: 36px 8px 6px;
+    clip-path: none;
+    overflow: auto;
+    place-items: start center;
+  }
+
+  .experience-page .scene-window.has-object-plane:not(.is-paused) > .blind-layer,
+  #exploreView .scene-window:has(#softView:not([hidden])) > .blind-layer {
+    visibility: hidden;
+  }
+
+  .experience-page .object-overlay .object-plane {
+    width: 100%;
+    max-height: none;
+  }
+
+  .experience-page .object-overlay :is(.object-plane-art-wrap--notebook, .object-plane-art--computer) {
+    width: 100%;
+    height: auto;
+    max-height: none;
+  }
+
+  .experience-page .object-overlay .object-plane-close {
+    position: sticky;
+    z-index: 12;
+    top: 0;
+    left: auto;
+    right: auto;
+    align-self: flex-start;
+    min-height: 36px;
+    margin-top: -34px;
+    margin-bottom: 4px;
+  }
+
+  #softView:not([hidden]) {
+    box-sizing: border-box;
+    max-height: 100%;
+    overflow: auto;
+  }
+
+  #softView .soft-top {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+  }
+
+  main:has(#deskView:not([hidden]) #workstationMonitor:not([hidden])) {
+    padding-top: 48px;
+  }
+
+  #deskView:has(#workstationMonitor:not([hidden])) #deskPanel.story-panel {
+    max-height: none;
+    margin-top: 8px;
+  }
+
+  .opening-briefing {
+    padding: 6px var(--phone-story-right) var(--phone-story-bottom) var(--phone-story-left);
+  }
+
+  .opening-briefing .briefing-mail-stage { min-height: 0; }
+  .opening-briefing:not(.is-open) .briefing-mail-stage { min-height: 230px; }
+  .opening-briefing:not(.is-open) .envelope-trigger { top: 102px; width: 190px; }
+  .opening-briefing:not(.is-open) .envelope-hint { top: 232px; }
+  .opening-briefing .briefing-layout,
+  .opening-briefing.is-open .briefing-layout { margin-top: 0; }
+  .opening-briefing.is-open .briefing-mail-stage { padding: 0; }
+
+  .opening-briefing .briefing-assignment:not([hidden]),
+  .brief-dialog[open] .brief-content {
+    min-height: 0;
+    margin: 0;
+    padding: 10px 18px 8px;
+  }
+
+  .opening-briefing .briefing-assignment:not([hidden]) {
+    width: min(74%, 600px);
+    height: calc(100dvh - var(--phone-story-bottom) - 54px);
+    min-width: min(100%, 360px);
+  }
+
+  :is(.brief-dialog, .writing-task-review)[open] {
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100dvh - var(--phone-story-bottom) - 10px);
+    overflow: hidden;
+  }
+
+  .brief-dialog[open] .brief-toolbar { padding: 6px 18px 0; }
+  .brief-dialog[open] .brief-content { flex: 1; min-height: 0; }
+  .writing-task-review[open] .briefing-assignment { min-height: 0; padding: 10px 18px 8px; }
+  :is(.briefing-assignment, .brief-content) .gameplay-page-stack { min-height: 0; overflow: auto; }
+  :is(.briefing-assignment, .brief-content) h2 { font-size: 20px; margin-bottom: 6px; }
+  .briefing-page .briefing-copy { font-size: 16px; line-height: 1.6; margin-top: 10px; }
+  .briefing-page .briefing-copy p { margin-bottom: 8px; }
+  .briefing-assignment footer,
+  .brief-content .brief-bottom { flex: none; margin-top: 6px; }
+
+  @media (max-width: 740px) {
+    :root { --phone-story-scene: min(62%, calc((100dvh - var(--phone-story-bottom) - 56px) * 1502 / 806)); }
+    .experience-page,
+    main:has(:is(#deskView, #exploreView):not([hidden])) { padding-top: 46px; }
+    .experience-page .interaction-panel,
+    :is(#deskPanel, #explorePanel).story-panel { margin-top: 0; }
+  }
+}

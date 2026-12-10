@@ -1,0 +1,28 @@
+/* Six slow pulses, then leave the same visible outline in place. */
+.next-step-hint:not(.subtitle-advance-zone):not([data-caption-advance]),
+.next-step-hint.subtitle-advance-zone > span,
+.next-step-hint[data-caption-advance] > .next-step-hint-label {
+  outline: 2px solid #88aec8;
+  outline-offset: 3px;
+  box-shadow: 0 0 11px 4px #c2e1f0e8, 0 0 21px 7px #d3eaf4b0;
+  animation: next-step-rim 1.75s ease-in-out 6 both;
+  animation-delay: var(--hint-age, 0s);
+}
+.next-step-hint.subtitle-advance-zone > span {border-radius:999px;padding:5px 12px;}
+.next-step-hint[data-caption-advance] > .next-step-hint-label {display:inline-flex;align-items:center;border-radius:999px;padding:5px 12px;margin:-5px -12px;max-width:100%;box-sizing:border-box;pointer-events:none;}
+/* Replace the older exploration pulse to avoid competing animations. */
+.show-hotspot-hint .object-hotspot--computer:not(.next-step-hint),
+.show-hotspot-hint .object-hotspot--notebook:not(.next-step-hint) {animation:none;}
+@keyframes next-step-rim {
+  0%, 100% {
+    outline-color: #88aec8;
+    box-shadow: 0 0 11px 4px #c2e1f0e8, 0 0 21px 7px #d3eaf4b0;
+  }
+  50% {
+    outline-color: #78a0bd;
+    box-shadow: 0 0 15px 6px #d1e8f5fa, 0 0 29px 10px #e0f0f7da;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .next-step-hint:not(.subtitle-advance-zone):not([data-caption-advance]),.next-step-hint.subtitle-advance-zone > span,.next-step-hint[data-caption-advance] > .next-step-hint-label {animation:none;}
+}

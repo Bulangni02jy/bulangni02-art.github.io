@@ -1,0 +1,37 @@
+#processWorkbench.pw-simple{grid-template-rows:auto minmax(0,1fr) auto;gap:12px}
+.pw-simple .pw-head h2{margin:4px 0 0}.pw-simple .pw-body{display:block;overflow:hidden}
+.pw-simple .pw-timeline{height:100%;grid-template-rows:43% minmax(0,1fr);gap:10px}
+.pw-simple .pw-track{grid-template-columns:minmax(0,1fr) minmax(0,2.1fr) minmax(0,1fr);gap:12px}
+.pw-simple .pw-clip{cursor:default;padding:5px}.pw-simple .pw-clip:hover{transform:none}
+.pw-simple .pw-voice{background:#f7f3f9;border-top:1px solid #d4c8de;padding:9px 11px;overscroll-behavior:contain;touch-action:pan-y}
+.pw-simple .pw-voice p{font-size:clamp(12px,1.4cqw,17px);line-height:1.7}
+.pw-simple .pw-voice-part+ .pw-voice-part{margin-top:9px}
+.pw-simple .pw-materials{font-size:clamp(11px,1.2cqw,15px);color:#81708e;margin-top:10px}
+.pw-simple .pw-materials summary{cursor:pointer}.pw-simple .pw-materials>p{font-size:1em;color:#81708e}
+.pw-simple .pw-foot{padding-top:6px;justify-content:flex-start}
+@media(max-width:650px){#processWorkbench.pw-simple{padding:12px;gap:8px;overflow-y:auto}.pw-simple .pw-track{gap:6px}.pw-simple .pw-voice{padding:6px}.pw-simple .pw-timeline{grid-template-rows:42% minmax(0,1fr)}.pw-simple .pw-clip-title{font-size:11px}}
+.idea-work{display:grid;grid-template-columns:28% minmax(0,1fr);gap:24px;min-height:0;overflow:hidden}
+.idea-work p,.idea-work figcaption{font-size:clamp(12px,1.4cqw,17px);line-height:1.65;margin:0 0 12px}
+.idea-materials,.idea-editor{min-width:0;min-height:0;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain}
+.idea-material{width:100%;display:flex;align-items:center;gap:10px;margin-bottom:12px;padding:7px;text-align:left;background:#fff9;border:1px solid #ddd3e5;border-radius:5px;font-size:clamp(12px,1.4cqw,17px)}
+.idea-material svg{width:38%;aspect-ratio:16/9;flex:none}.idea-material[aria-pressed=true],.idea-options button[aria-pressed=true]{background:#e9e4f0;border-color:#9c88ae;color:#615773}
+.idea-material strong{font-weight:500}.idea-editor h3{font-size:clamp(13px,1.6cqw,19px);font-weight:500;margin:0 0 12px}
+.idea-empty{height:65%;display:grid;place-items:center;border-bottom:1px dashed #cbbfd5;color:#9b8ba8;font-size:clamp(18px,2.5cqw,30px);margin-bottom:16px}
+.idea-options{display:flex;gap:12px;margin-bottom:12px}.idea-options button{padding:8px 14px;background:#fff9;border:1px solid #d6cadf;font-size:clamp(12px,1.4cqw,17px)}
+.idea-options strong{font-weight:500}.idea-preview{margin:0;display:grid;grid-template-columns:minmax(0,58%) minmax(0,1fr);gap:18px;align-items:center}.idea-preview svg{width:100%;aspect-ratio:16/9;background:#faf8f4}.idea-preview figcaption{margin:0}
+.idea-confirm{display:block;margin:16px 0 0 auto;padding:9px 14px;border:0;border-radius:4px;background:#776685;color:#fff;font-size:clamp(12px,1.4cqw,17px)}
+.idea-placeholder{margin-top:30px!important;color:#897a97}.pw-ideating .pw-foot{margin:0}
+@media(max-width:650px){.idea-work{display:block;overflow:visible}.idea-materials,.idea-editor{overflow:visible}.idea-materials{display:grid;grid-template-columns:1fr 1fr;gap:8px}.idea-materials>p{grid-column:1/-1}.idea-material{display:block}.idea-material svg{width:100%}.idea-preview{grid-template-columns:1fr}.idea-confirm{margin-bottom:12px}.idea-empty{min-height:120px}.pw-ideating{display:flex!important;flex-direction:column}}
+
+.idea-material{flex-direction:column;align-items:stretch;padding:9px;gap:7px}.idea-material svg{width:100%;max-height:140px}.idea-material strong{text-align:center}.idea-source-reference{grid-template-columns:1fr;gap:8px;margin-top:8px}.idea-source-reference svg{width:100%;max-height:300px}.idea-source-reference figcaption{font-size:clamp(11px,1.2cqw,15px);color:#897a97}.pw-simple .pw-voice .pw-source-summary{font-size:clamp(10px,1.1cqw,14px);line-height:1.6;color:#8a7d97;margin-top:12px}.pw-simple .pw-foot{display:flex;justify-content:space-between;align-items:center;gap:12px}.pw-simple .pw-foot .pw-source{white-space:nowrap}
+
+
+@media(min-width:651px){
+ .idea-materials{display:grid;grid-template-rows:auto minmax(0,1fr) minmax(0,1fr);gap:10px;overflow:hidden}
+ .idea-materials>p{margin-bottom:0}
+ .idea-material{height:100%;min-height:0;margin:0;overflow:hidden}
+ .idea-material svg{height:100%;min-height:0;flex:1;max-height:none}
+ .idea-editor:has(.idea-source-reference){display:flex;flex-direction:column;overflow:hidden}
+ .idea-source-reference{flex:1;min-height:0;grid-template-rows:minmax(0,1fr) auto}
+ .idea-source-reference svg{height:100%;min-height:0;max-height:none}
+}

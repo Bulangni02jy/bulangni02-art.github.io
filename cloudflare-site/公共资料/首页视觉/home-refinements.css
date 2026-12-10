@@ -1,0 +1,87 @@
+/* Keep the original paper projection; move only the marked word to the right. */
+.board .word:nth-of-type(3) { padding-left: 112px; }
+.home-mascot-retouch,
+#sky-drift {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+}
+.home-mascot-retouch { z-index: 2; }
+#sky-drift { z-index: 0; }
+
+@font-face {
+  font-family: 'Home Pixel';
+  src: url('review-font/fusion-pixel-12px-proportional-zh_hans.otf.woff2') format('woff2');
+  font-display: swap;
+}
+.home-mascot-invite {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  pointer-events: none;
+}
+.home-mascot-invite > p {
+  position: absolute;
+  margin: 0;
+  transform: translate(-50%, -50%);
+  width: max-content;
+  max-width: 22%;
+  padding: clamp(4px, .63cqw, 10px) clamp(9px, 1.22cqw, 20px);
+  border: 1px solid #fff9;
+  border-radius: clamp(9px, 1.3cqw, 22px);
+  background: var(--bubble-color);
+  box-shadow: 0 4px 14px #68669125;
+  color: #48445c;
+  font: 400 clamp(10px, 1.06cqw, 17px)/1.42 'Home Pixel', 'Microsoft YaHei', sans-serif;
+  text-align: center;
+}
+.scene:not(.opened) .home-mascot-invite { display: none; }
+.home-mascot-invite > p::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 62%;
+  width: clamp(8px, 1.2cqw, 18px);
+  height: clamp(5px, .8cqw, 12px);
+  background: var(--bubble-color);
+  clip-path: polygon(0 0, 70% 0, 100% 100%);
+}
+.home-mascot-invite > .home-invite-intro {
+  top: 81.6%;
+  left: 50%;
+  max-width: 82%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #fffdf5;
+  font-size: clamp(13px, 1.78cqw, 28px);
+  text-shadow: 0 1px 2px #423751, 0 2px 6px #46385e, 0 0 12px #615280a0;
+}
+.home-mascot-invite > .home-invite-intro::after { display: none; }
+.home-invite-text { top: 60.7%; left: 31.2%; --bubble-color: #eceaf5d9; }
+.home-invite-video { top: 66.1%; left: 66.4%; --bubble-color: #f2eaf0d9; }
+.home-mascot-invite > .home-invite-text::after {
+  left: 16%;
+  top: calc(100% - 1px);
+  clip-path: polygon(38% 0, 100% 0, 0 100%);
+}
+.home-invite-video::after {
+  left: auto;
+  right: 97%;
+  top: 58%;
+  clip-path: polygon(100% 0, 100% 85%, 0 95%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scene.opened .home-mascot-invite { animation: home-invite-appear .45s ease-out both; }
+  .scene.opened.paused .home-mascot-invite { animation-play-state: paused; }
+  @keyframes home-invite-appear {
+    from { opacity: 0; translate: 0 4px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+}

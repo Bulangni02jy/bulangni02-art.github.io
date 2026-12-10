@@ -1,0 +1,74 @@
+.computer-screen-ui:has(> .document-menu-labels) {
+  --document-menu-height: clamp(27px, 3.2vh, 36px);
+  --document-page-top: calc(var(--document-menu-height) + 8px);
+  --document-dock-height: 54px;
+  --document-page-height: calc(97% - var(--document-page-top) - var(--document-dock-height));
+}
+
+.document-menu-labels {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1.2vw, 19px);
+  height: var(--document-menu-height);
+  padding-inline: 4%;
+  border-bottom: 1px solid #dce0ea;
+  background: #eff1f8;
+  color: #686d83;
+  font: clamp(10px, .86vw, 14px)/1.2 "Microsoft YaHei", sans-serif;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.document-menu-labels strong {
+  padding-inline-end: clamp(8px, 1.2vw, 19px);
+  border-inline-end: 1px solid #cdd1dd;
+  color: #505971;
+  font-weight: 650;
+}
+
+.document-menu-labels span {
+  display: grid;
+  place-items: center;
+  min-width: 2.6em;
+  padding: .23em .45em;
+}
+
+.document-menu-labels .is-current {
+  border-radius: 4px;
+  background: #e1e7f4;
+  color: #435b86;
+  font-weight: 650;
+}
+
+.computer-screen-ui:has(> .document-menu-labels) > :is(.desktop-page-content, .node-two-document, .node-three-workspace, .assistant-dialogue) {
+  top: var(--document-page-top);
+  height: var(--document-page-height);
+}
+
+@media (max-width: 640px) {
+  .computer-screen-ui:has(> .document-menu-labels) {
+    --document-menu-height: 22px;
+    --document-page-top: calc(var(--document-menu-height) + 5px);
+    --document-dock-height: 38px;
+  }
+
+  .document-menu-labels { font-size: 9px; }
+
+  .computer-screen-ui:has(> .document-menu-labels) > .story-desktop-taskbar {
+    height: var(--document-dock-height);
+  }
+
+  .computer-screen-ui:has(> .document-menu-labels) .story-desktop-taskbar .desktop-app {
+    width: 30px;
+    height: 30px;
+    flex-basis: 30px;
+  }
+
+  .computer-screen-ui:has(> .document-menu-labels) .story-desktop-taskbar .desktop-app svg {
+    width: 19px;
+    height: 19px;
+  }
+}

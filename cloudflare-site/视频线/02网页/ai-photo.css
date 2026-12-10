@@ -1,0 +1,42 @@
+/* Route distinction lives inside the existing blind aperture. */
+.explore-stage{position:absolute;top:6.9479%;left:3.5952%;width:92.8096%;height:89.206%;overflow:hidden;z-index:1}
+.photo-sheet{position:absolute;inset:0}
+.photo-sheet>.scene{position:relative;width:100%;height:100%;aspect-ratio:auto;overflow:hidden}
+/* Match the text-line object view: only the workspace recedes out of focus. */
+body[data-route=ai] .explore-stage{background:#74778b;isolation:isolate}
+body[data-route=ai] .explore-stage::before{content:"";position:absolute;inset:-10px;z-index:0;pointer-events:none;background-image:linear-gradient(#28294557,#28294557),url("../03素材与提示词/影像/场景光照V04/studio_morning_v04.webp");background-size:cover;background-position:center;background-repeat:no-repeat;filter:blur(3px) saturate(.82)}
+body[data-route=ai] .photo-sheet{z-index:1}
+body[data-route=ai] .photo-heading{z-index:2}
+body[data-route=ai] .photo-sheet{inset:20% 5% 9%;display:grid;place-items:center;container-type:size}
+body[data-route=ai] .photo-sheet>.scene{width:min(100cqw,calc(100cqh * 1672 / 940));height:auto;aspect-ratio:1672/940;overflow:visible;box-shadow:0 0 0 9px #fbfaf7,0 14px 30px #51496626;background:#fbfaf7}
+body[data-route=ai] .photo-sheet:has(.observing)>.scene{width:min(100cqw,calc(100cqh * 4 / 3));aspect-ratio:4/3}
+body[data-route=ai] .scene>img{width:100%;height:100%;object-fit:fill}
+.photo-heading{position:absolute;top:7%;right:4%;margin:0;padding:4px 9px;border:1px solid #ffffff70;border-radius:999px;background:#f8f5f1d9;font-size:clamp(10px,.85vw,15px);letter-spacing:.08em;color:#786d86}
+.photo-actions{position:absolute;right:4%;bottom:1.5%;z-index:6}
+.photo-actions .soft-top-actions{max-width:none;display:flex;gap:10px;flex-wrap:wrap}
+.photo-actions button{border:1px solid #c9bed880;border-radius:999px;background:#faf8fcbd;font-size:clamp(10px,.8vw,14px);color:#766882;padding:6px 12px}
+body[data-route=ai] .scene>.source{display:none}
+body[data-route=ai] #softView{background:#e7e3ef;animation:none}
+body[data-route=ai] .soft-image>img{mask-image:none}
+body[data-route=ai] .soft-top{padding:0;background:none}
+body[data-route=ai] .scene-hint-control{background:#fbf8f1db;backdrop-filter:none}
+body.blinds-paused .photo-actions{visibility:hidden}
+#photoCompactClock{display:none}
+@media(max-width:650px){
+ body[data-route=ai] .photo-sheet{inset:17% 4% 18%}
+ body[data-route=ai] .photo-sheet>.scene{box-shadow:0 0 0 4px #fbfaf7,0 5px 12px #51496626}
+ .photo-heading{top:auto;bottom:3%;left:4%;right:auto;font-size:9px}
+ .photo-actions{bottom:1.5%;right:3%}
+ .photo-actions .soft-top-actions{gap:5px}
+ .photo-actions button{font-size:9px;padding:4px 7px}
+ body[data-route=ai] .explore-stage:has(.observing) .photo-heading{display:none}
+ body[data-route=ai][data-stage=explore] #timeCard{top:7.5%;padding:3px 6px;line-height:1.4}
+}
+
+#timeCard{transition:opacity .45s ease,translate .45s ease;pointer-events:none}
+#timeCard.is-time-fading{opacity:0;translate:0 -4px}
+@media(prefers-reduced-motion:reduce){#timeCard{transition:none}}
+
+/* Keep the entire photo toolbar clear of the foreground companion. */
+.photo-actions{right:20%;max-width:72%}
+@media(max-width:650px){.photo-actions{right:23%;max-width:69%}}

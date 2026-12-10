@@ -1,0 +1,106 @@
+/* User-framed monitor geometry: 76% scene width, raised to 13%; keep shared across applications. */
+.workstation-monitor{position:absolute;inset:13% 12% -2%;z-index:3;container-type:size;pointer-events:none;clip-path:inset(-8px -20px 8% -20px)}
+.workstation-monitor[hidden]{display:none!important}
+.monitor-bezel{position:absolute;inset:0 0 10%;z-index:2;border:clamp(7px,1.05cqw,17px) solid #3b455e;border-radius:clamp(8px,1.1cqw,18px);background:linear-gradient(120deg,#626e88,#46516b 44%,#343e56);box-shadow:inset 0 0 0 1px #a7b1c25c,inset 0 -4px 8px #1d26384a;pointer-events:auto}
+.monitor-bezel::before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:repeating-linear-gradient(16deg,#e8edf704 0 1px,transparent 1px 4px);z-index:5}
+.monitor-display{position:absolute;inset:1.2% 1.1% 5.5%;overflow:hidden;isolation:isolate;border:1px solid #202b42;border-radius:2px;background:radial-gradient(circle at 76% 20%,#cad8f442,transparent 40%),linear-gradient(145deg,#fcfbf7,#e8effa);box-shadow:0 0 0 1px #b6c0d52e,inset 0 0 14px #51607914;pointer-events:auto}
+.monitor-display::after{content:"";position:absolute;inset:0;z-index:20;pointer-events:none;opacity:.12;background:repeating-linear-gradient(0deg,transparent 0 3px,#707ca40c 4px)}
+.monitor-mark{position:absolute;bottom:.4%;left:2%;font-size:clamp(5px,.65cqw,10px);line-height:1;color:#b1bdd08c;letter-spacing:.26em;pointer-events:none}
+.monitor-power{position:absolute;right:2%;bottom:.7%;width:clamp(3px,.35cqw,5px);aspect-ratio:1;border-radius:50%;background:#bccfe1;box-shadow:0 0 5px #d8efff70;pointer-events:none}
+.monitor-support{position:absolute;top:84%;left:0;width:100%;height:16%;overflow:visible;z-index:1;filter:none}
+/* Keep each application within the glass instead of placing another floating panel over it. */
+.monitor-display .topic-surface:has(.studio-taskbar) .topic-reader{bottom:62px}
+.studio-taskbar{position:absolute;bottom:0;left:0;right:0;height:62px;display:flex;justify-content:center;align-items:center;gap:18px;background:#f0f2f9;border-top:1px solid #d7d9e6;pointer-events:auto;z-index:8}
+.studio-taskbar .studio-app{position:relative;display:grid;place-items:center;width:42px;height:42px;flex:none;padding:8px;border:1px solid transparent;border-radius:8px;background:transparent;color:#69667f;cursor:pointer;box-shadow:none}
+.studio-app svg{width:24px;height:24px}
+.studio-taskbar .studio-app:hover,.studio-taskbar .studio-app[aria-pressed=true]{border-color:#d9d3e6;background:#fffdfb;color:#625b79}
+.studio-app-tooltip{position:absolute;bottom:calc(100% + 9px);left:50%;transform:translateX(-50%) translateY(3px);padding:7px 11px;border:1px solid #d9d3e6;border-radius:6px;background:#fffdfb;color:#625b79;box-shadow:0 3px 10px #302a4214;white-space:nowrap;font-size:12px;line-height:1.4;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .12s,transform .12s}
+.studio-app:hover .studio-app-tooltip,.studio-app:focus-visible .studio-app-tooltip{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+.studio-app:focus-visible,.studio-project:focus-visible{outline:2px solid #9682ad;outline-offset:2px}
+.studio-unread{position:absolute;top:3px;right:3px;width:10px;height:10px;border:1px solid #f9f2f6;border-radius:50%;background:#bd647c;pointer-events:none}
+.studio-desktop{position:absolute;inset:0 0 62px;padding:5%;background:linear-gradient(135deg,#f9f8f5,#e9eef7)}
+.studio-project{display:flex;flex-direction:column;align-items:center;gap:10px;width:180px;padding:18px 8px;border:1px solid transparent;border-radius:8px;color:#7f7992;background:transparent;cursor:pointer}
+.studio-project:hover{background:#ffffff80;border-color:#ddd7e7}
+.studio-project svg{width:68px;height:51px;color:#9692aa}
+.studio-project span{font-size:13px}.studio-project small{font-size:11px;color:#9b93a7}
+@media(max-width:650px){.studio-taskbar{height:48px;gap:8px}.studio-taskbar .studio-app{width:34px;height:34px;padding:6px}.studio-app svg{width:20px;height:20px}.monitor-display .topic-surface:has(.studio-taskbar) .topic-reader{bottom:48px}.studio-desktop{bottom:48px}.studio-project{width:150px;padding:8px}}
+.monitor-display #storyboardStage{inset:0;width:100%;height:100%;background:transparent!important;overflow:hidden}
+.monitor-display #storyboardWorkbench,.monitor-display #processWorkbench{inset:0;border:0;border-radius:0;box-shadow:none;background:linear-gradient(135deg,#faf7f8,#eee8f3)}
+.monitor-display #storyboardWorkbench{padding:1.8% 2.8%}
+.monitor-display #processWorkbench{padding:2% 2.8%}
+.monitor-display #topicSurface{inset:0;pointer-events:auto}
+.monitor-display .topic-reader{inset:0;border:0;border-radius:0;box-shadow:none;backdrop-filter:none;padding:3% 4%;background:linear-gradient(135deg,#f7f4f2,#eeeaf4)}
+.topic-reading-layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:5%;flex:1;min-height:0;overflow:auto;scrollbar-width:thin}
+.topic-reading-layout .topic-reader-body{overflow:visible;gap:16px}
+.topic-own-work{min-width:0;border-left:1px solid #d5ccdf;padding-left:7%;display:flex;flex-direction:column;gap:10px}
+.topic-frame-preview{display:block;width:100%;padding:0;border:1px solid #d4cadc;border-radius:4px;overflow:hidden;background:#faf8f5;color:#675c78;text-align:left;cursor:pointer}
+.topic-frame-preview svg{display:block;width:100%;aspect-ratio:16/9;background:#f7f4f0}
+.topic-frame-preview span{display:block;padding:7px 10px;font-size:12px}
+.topic-frame-preview:hover{border-color:#a28bb8;color:#59456b;background:#fffdfb}
+.topic-frame-preview:focus-visible{outline:2px solid #9682ad;outline-offset:2px}
+.topic-reader .topic-own-work p{font-size:clamp(11px,1.1cqw,15px);line-height:1.7;margin:0}
+.topic-frame-line{border-left:2px solid #bdaccb;padding-left:10px}
+.topic-reader .topic-frame-context{border-top:1px solid #d5ccdf;padding-top:10px;color:#877b96}
+.topic-reader .topic-frame-note{font-size:10px;letter-spacing:0;color:#94889f}
+.topic-frame-details{font-size:12px;color:#81728f;line-height:1.7}.topic-frame-details summary{cursor:pointer}.topic-frame-details[open]{display:flex;flex-direction:column;gap:8px}.topic-frame-details[open] summary{margin-bottom:8px}
+.topic-reading-layout .topic-comments{display:flex;flex-direction:column;gap:0;padding:0}
+.topic-reading-layout .topic-comment{position:relative;padding:12px 0 15px 40px;border:0;border-bottom:1px solid #d8cfdf;background:none}
+.topic-reading-layout .topic-comment:nth-child(2){background:none;border-color:#d8cfdf}
+.topic-comment-number{position:absolute;left:0;top:14px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#e5dfed;color:#81728f;font-size:11px}
+.topic-reading-layout .topic-comment p{font-size:clamp(13px,1.45cqw,19px);line-height:1.8}
+/* Give the reading itself room; long details scroll inside the application. */
+.monitor-display .topic-reader{padding:2% 3%;gap:12px}
+.topic-reading-layout{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:4%;align-items:start}
+.monitor-display .topic-reader h2{font-size:clamp(20px,2.3cqw,32px);line-height:1.45;margin-top:4px}
+.monitor-display .topic-reader p,.topic-reading-layout .topic-comment p{font-size:clamp(16px,1.65cqw,23px);line-height:1.75}
+.monitor-display .topic-reader small{font-size:clamp(12px,1.15cqw,16px);letter-spacing:0}
+.topic-frame-preview{max-width:none}.topic-frame-preview span{font-size:14px;padding:7px 10px}
+.topic-own-work{gap:10px;padding-left:6%}.topic-frame-details{font-size:14px}
+.topic-reading-layout .topic-comment{padding:8px 0 16px 38px}
+.topic-comment-number{top:10px}
+.monitor-display .topic-surface:has(.studio-taskbar) .topic-reader{bottom:50px}
+.studio-taskbar{height:50px}
+.topic-reading-layout .topic-comment{padding-top:3px;padding-bottom:10px}
+.topic-reading-layout .topic-comment p{line-height:1.55;margin-top:5px}
+.topic-reading-layout .topic-comments{flex:none}
+.topic-reading-layout .topic-comment{padding:10px 0 16px 48px}
+.topic-comment-avatar{position:absolute;left:0;top:12px;width:32px;height:32px;border-radius:3px;background:#b4a7c8;border:1px solid #a396b7}
+.topic-comment-avatar[data-color="1"]{background:#9cb8c2;border-color:#89a5af}
+.topic-comment-author{font-weight:500;color:#7d718c}
+.topic-comment-reactions{display:flex;align-items:center;gap:6px;margin-top:7px;color:#77808c;font-size:.8em;line-height:1.5}
+.topic-comment-reactions .topic-reaction{display:inline-flex;align-items:center;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:inherit;font:inherit;cursor:pointer}
+.topic-reaction:hover svg{color:#495c70}
+.topic-reaction[aria-pressed=true] svg{color:#2696d0;fill:currentColor}
+.topic-reaction:focus-visible{outline:2px solid #88749e;outline-offset:2px}
+.topic-reaction svg{width:19px;height:19px;flex:none}
+.topic-reaction[data-reaction=dislike] svg{transform:scaleY(-1)}
+.topic-reaction-count{margin-inline-end:12px;font-variant-numeric:tabular-nums}
+.topic-reading-layout--comments{grid-template-columns:minmax(0,1fr)}
+.topic-reading-layout--comments .topic-reader-body{width:100%}
+.topic-reading-layout--comments .topic-comment{padding-right:3%;padding-bottom:18px}
+/* All main story decisions share one type scale, independent of node or route. */
+:root{--video-choice-font:clamp(16px,1.05vw,20px)}
+.story-panel .route-options .choice-label,#topicChoices .route-options .choice-label{font-size:var(--video-choice-font);line-height:1.6;font-weight:400}
+.story-panel .route-options .choice-key,#topicChoices .route-options .choice-key{font-size:calc(var(--video-choice-font) * .88)}
+.story-panel .route-options .choice-label small,#topicChoices .route-options .choice-label small{font-size:calc(var(--video-choice-font) * .78);line-height:1.5}
+.topic-caption-guidance{display:block;margin-top:9px;color:#867f96;font-size:clamp(11px,.75vw,14px);line-height:1.6}
+.topic-my-response{padding:18px;border-left:2px solid #b5a0c5;background:#fffaf880}
+.topic-response-status{align-self:flex-end;color:#91869c}
+#topicChoices .choice-label{font-size:clamp(15px,1.05vw,20px);line-height:1.6}
+body:is([data-stage=productionContinue],[data-stage=productionMidday],[data-stage=productionAfternoon],[data-stage=deliveryPreparation]) #deskView .scene>.workspace-lighting{filter:none;transform:none}
+@media(max-width:650px){.topic-reading-layout{grid-template-columns:1fr;gap:18px}.topic-own-work{border-left:0;border-top:1px solid #d5ccdf;padding:12px 0 0}.topic-frame-preview{max-width:260px}.topic-reading-layout .topic-comment{padding-left:34px}.topic-reader .topic-own-work p{font-size:11px}}
+.monitor-display .topic-entry-card{left:12%;top:21%;width:76%;padding:5%;background:#faf8fc;border-color:#d9d0e3;box-shadow:0 7px 18px #4e425c12}
+.monitor-display .production-note{left:10%;right:10%;top:23%;background:#f7f4fa;box-shadow:none}
+.monitor-display .storyboard-head{top:5%;left:4%;right:4%}
+.monitor-display .storyboard-head h2{font-size:clamp(12px,1.2cqw,20px)}
+.monitor-display .storyboard-materials{top:24%}
+.monitor-display #storyboardBlank{top:22%;bottom:12%}
+body:has(#workstationMonitor:not([hidden])) #deskView .scene>.workspace-lighting{filter:blur(7px) brightness(.88) saturate(.94);transform:scale(1.025)}
+body:has(#workstationMonitor:not([hidden])) #timeCard{top:8%;left:8.8%;padding:3px 9px}
+body:has(#workstationMonitor:not([hidden])) #timeCard #chapterClock{font-size:clamp(9px,.65vw,12px)}
+body.materials-open #workstationMonitor,body.desk-paused #workstationMonitor{visibility:hidden}
+@media(max-width:1000px){.monitor-display #storyboardWorkbench{padding:1.2% 2.2%}}
+@media(max-width:650px){.monitor-bezel{border-width:6px;border-radius:8px}.monitor-display{inset:1% 1% 6%}.monitor-display #storyboardWorkbench{padding:1% 2%}.monitor-display #processWorkbench{padding:10px}.monitor-display .topic-reader{padding:12px;gap:3%}.monitor-display .storyboard-head{top:5%}.monitor-display .storyboard-materials{top:28%}.monitor-display #storyboardBlank{top:25%;bottom:10%}.monitor-display .topic-entry-card{top:14%;left:7%;width:86%;padding:6%}.monitor-display .topic-entry-card h2{font-size:15px}.monitor-display .topic-comment p,.monitor-display .topic-reply p{font-size:12px}.monitor-display .production-note{top:16%;left:8%;right:8%;padding:6%}}
+
+
+.topic-reading-layout.topic-reading-layout--text{grid-template-columns:minmax(0,1fr)}

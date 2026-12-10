@@ -1,0 +1,22 @@
+.speaker-identity{
+  display:inline-flex;
+  align-items:center;
+  gap:.45em;
+  vertical-align:middle;
+  white-space:nowrap;
+}
+.speaker-icon{
+  display:block;
+  width:var(--speaker-icon-size,24px);
+  height:var(--speaker-icon-size,24px);
+  object-fit:contain;
+  flex:none;
+}
+:is(.pw-voice,.sequence-text,#storyboardDetail,.sbw-copy,.topic-my-response,.ve-delivery-line,.ve-frame-detail,.ve-evidence){
+  --speaker-icon-size:16px;
+}
+.n4-bubble,.n4-head{--speaker-icon-size:20px}
+@media(max-width:650px){
+  :is(.pw-voice,.sequence-text,#storyboardDetail,.sbw-copy){--speaker-icon-size:13px}
+  .n4-bubble,.n4-head{--speaker-icon-size:18px}
+}

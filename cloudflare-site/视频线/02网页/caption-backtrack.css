@@ -1,0 +1,62 @@
+:is(#deskPanel, #explorePanel).story-panel:has(.video-reading-steps:not([hidden] *)) {
+  padding-bottom: 54px;
+}
+
+.video-reading-steps {
+  position: absolute;
+  left: clamp(36px, 3.9vw, 75px);
+  bottom: 9px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+#deskPanel .video-reading-steps .video-reading-step,
+#explorePanel .video-reading-steps .video-reading-step {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 24px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  box-shadow: none;
+}
+
+#deskPanel .video-reading-steps .is-reached,
+#explorePanel .video-reading-steps .is-reached {
+  width: 31px;
+}
+
+.video-reading-step::before {
+  width: 100%;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(111, 105, 139, .2);
+  content: "";
+}
+
+.video-reading-step.is-reached::before {
+  background: rgba(104, 97, 143, .72);
+}
+
+button.video-reading-step {
+  cursor: pointer;
+}
+
+button.video-reading-step:is(:hover, :focus-visible)::before {
+  background: #5b507b;
+}
+
+@media (max-width: 1000px) {
+  .video-reading-steps { left: 28px; }
+}
+
+@media (max-width: 700px) {
+  #explorePanel.story-panel:has(.video-reading-steps:not([hidden] *)) { padding-bottom: 82px; }
+  #explorePanel #readingPanel:has(.video-reading-steps) .soft-actions { bottom: 33px; }
+}

@@ -1,0 +1,107 @@
+/* The background can be replaced independently of the mail and its motion. */
+.opening-briefing { --briefing-background:#f8f7fb; min-height:100svh; padding:24px clamp(22px,5vw,80px) 40px; background:var(--briefing-background); color:#626580; transition:opacity .3s ease; }
+.opening-briefing.is-dismissed { opacity:0; }
+.briefing-nav { max-width:1160px; margin:auto; }
+.briefing-nav button { font-size:13px; color:#918ba5; padding:10px 0; }
+.briefing-layout { position:relative; max-width:1040px; margin:22px auto 0; }
+@media (min-width:641px) {
+ .opening-briefing.is-open .briefing-layout {
+   margin-top:max(22px, calc((100svh - 570px) / 2 - 75px));
+ }
+}
+.briefing-identity { position:absolute; z-index:3; top:12px; left:0; width:100%; text-align:center; font:16px/2 'Noto Serif SC','Songti SC',serif; transition:opacity .35s ease,transform .45s ease; }
+.briefing-eyebrow { font:500 11px/1.5 'Microsoft YaHei',sans-serif; letter-spacing:.22em; color:#a29aaf; margin:0 0 18px; }
+.briefing-identity p:not(.briefing-eyebrow) { margin:0 auto 7px; max-width:600px; }
+.briefing-signature { display:block; font-size:12px; color:#a09aac; margin-top:18px; }
+.briefing-mail-stage { position:relative; min-height:590px; isolation:isolate; padding:12px 0 22px; }
+.envelope-trigger { position:absolute; z-index:1; width:420px; aspect-ratio:1.65; left:50%; top:240px; transform:translateX(-50%) rotate(-3deg); padding:0; border-radius:3px; box-shadow:0 14px 28px #79718e16; transition:transform 1.15s cubic-bezier(.22,.7,.25,1),left 1.15s cubic-bezier(.22,.7,.25,1),top 1.15s cubic-bezier(.22,.7,.25,1),box-shadow .25s; }
+.envelope-trigger:hover { transform:translateX(-50%) translateY(-4px) rotate(-3deg); box-shadow:0 18px 34px #79718e20; }
+.envelope-back,.envelope-front,.envelope-flap { position:absolute; inset:0; border-radius:3px; pointer-events:none; }
+.envelope-back { background:linear-gradient(145deg,#e8e3ef,#f0edf5); border:1px solid #d6d0e1; }
+.envelope-flap { z-index:2; background:linear-gradient(#dfd8e9,#e6e0ef); clip-path:polygon(0 0,100% 0,50% 56%); transform-origin:top; transition:transform .45s ease,z-index 0s .25s; }
+.envelope-front { z-index:1; background:linear-gradient(32deg,#eeebf4 49.8%,transparent 50%) left/50% 100% no-repeat,linear-gradient(-32deg,#e8e3ef 49.8%,transparent 50%) right/50% 100% no-repeat; border:1px solid #d6d0e1; }
+.envelope-front::after { content:''; position:absolute; inset:0; background:linear-gradient(160deg,#f6f2f8,#ece7f2); clip-path:polygon(0 100%,50% 39%,100% 100%); }
+.envelope-hint { position:absolute; top:538px; width:100%; text-align:center; font-size:12px; letter-spacing:.08em; color:#a098b0; }
+.briefing-assignment { position:relative; z-index:2; width:580px; margin:0 0 0 55px; padding:34px 42px 28px; box-sizing:border-box; background:linear-gradient(105deg,#fffefa,#fcfaf5); border:1px solid #e8e3df; border-radius:2px; box-shadow:0 12px 28px #796f8c14; font-family:'Noto Serif SC','Songti SC',serif; animation:letter-unfold 1.25s cubic-bezier(.22,.65,.3,1) both; }
+.briefing-assignment[hidden],.envelope-hint[hidden] { display:none; }
+.briefing-assignment:focus { outline:none; }
+.briefing-assignment h2 { font-size:27px; line-height:1.5; font-weight:500; margin:0 0 14px; }
+.briefing-assignment h2:focus { outline:none; }
+.briefing-specs { display:flex; flex-wrap:wrap; gap:4px 18px; font:12px/1.8 'Microsoft YaHei',sans-serif; color:#89829b; }
+.briefing-copy { font-size:15px; line-height:1.95; margin:25px 0 20px; }
+.briefing-copy p { margin:0 0 15px; }
+.briefing-copy .briefing-salutation { margin-bottom:20px; }
+.briefing-copy .briefing-signoff { text-align:right; margin-top:24px; color:#91869f; font-size:13px; }
+.briefing-assignment footer { display:flex; justify-content:flex-end; }
+.briefing-assignment footer button { font:13px/1.6 'Microsoft YaHei',sans-serif; color:#76708b; border-bottom:1px solid #bdb5cd; padding:9px 0 7px; }
+.opening-briefing button:focus-visible { outline:2px solid #a79abb; outline-offset:6px; }
+.is-open .briefing-identity { opacity:0; transform:translateY(-14px); pointer-events:none; visibility:hidden; transition:opacity .35s,transform .45s,visibility 0s .45s; }
+.is-open .envelope-trigger { top:245px; left:77%; transform:translateX(-50%) rotate(9deg) scale(.94); pointer-events:none; }
+.is-open .envelope-flap { z-index:0; transform:perspective(600px) rotateX(180deg); }
+@keyframes letter-unfold { 0% { opacity:0; transform:translate(260px,235px) scale(.58) rotate(-3deg); } 22% { opacity:1; transform:translate(260px,100px) scale(.58) rotate(-3deg); } 48% { transform:translate(240px,-20px) scale(.67) rotate(-4deg); } 100% { opacity:1; transform:translate(0,0) scale(1) rotate(0); } }
+@media (max-width:900px) and (min-width:641px) { .briefing-assignment { width:65%; margin-left:0; padding:30px; } .is-open .envelope-trigger { width:36%; left:80%; top:300px; } }
+@media (max-width:640px) {
+ .opening-briefing { padding:20px 20px 32px; }
+ .briefing-layout { margin-top:16px; }
+ .opening-briefing.is-open .briefing-layout { margin-top:max(16px, calc((100svh - 500px) / 2 - 69px)); }
+ .briefing-identity { font-size:14px; }
+ .briefing-identity p:not(.briefing-eyebrow) { max-width:340px; }
+ .briefing-mail-stage { min-height:580px; }
+ .envelope-trigger { width:86%; top:255px; }
+ .envelope-hint { top:475px; }
+ .briefing-assignment { width:100%; margin:0; padding:28px 25px; animation-name:letter-unfold-mobile; }
+ .briefing-assignment h2 { font-size:23px; }
+ .briefing-copy { font-size:14px; }
+ .is-open .briefing-mail-stage { padding-bottom:140px; }
+ .is-open .envelope-trigger { width:58%; left:65%; top:auto; bottom:20px; }
+ @keyframes letter-unfold-mobile { from { opacity:0; transform:translateY(140px) scale(.75); } to { opacity:1; transform:translateY(0) scale(1); } }
+}
+@media (prefers-reduced-motion:reduce) { .opening-briefing,.briefing-identity,.envelope-trigger,.envelope-flap { transition:none; } .briefing-assignment { animation:none; } }
+/* Animate only the user's first opening, never a later redraw of the letter. */
+.briefing-assignment { animation:none; }
+.briefing-assignment.is-extracting { animation:letter-unfold 1.25s cubic-bezier(.22,.65,.3,1) both; }
+@media (max-width:640px) { .briefing-assignment.is-extracting { animation-name:letter-unfold-mobile; } }
+@media (prefers-reduced-motion:reduce) { .briefing-assignment.is-extracting { animation:none; } }
+
+.briefing-assignment {
+  display: flex;
+  flex-direction: column;
+  min-height: 570px;
+}
+.briefing-assignment .gameplay-page-stack { flex: 1; }
+.briefing-pages { display: grid; }
+.briefing-page {
+  grid-area: 1 / 1;
+  min-width: 0;
+  align-self: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 150ms ease, visibility 0s linear 150ms;
+}
+.briefing-page.is-current {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 200ms ease 150ms;
+}
+.briefing-page .briefing-copy { font-size: 18px; line-height: 1.9; margin: 30px 0 0; }
+.briefing-page .briefing-copy p { margin-bottom: 20px; }
+.briefing-page .briefing-copy p:last-child { margin-bottom: 0; }
+.briefing-assignment .gameplay-page {
+  align-self: center;
+  width: fit-content;
+  max-width: 100%;
+  justify-self: center;
+}
+.briefing-assignment .gameplay-page > h2 { margin-bottom: 25px; }
+.briefing-assignment .gameplay-page .gameplay-intro-copy { gap: 13px; padding-bottom: 0; }
+.briefing-assignment .gameplay-page .gameplay-intro-copy p { font-size: 18px; line-height: 1.9; }
+.briefing-assignment footer { margin-top: 20px; gap: 16px; }
+.briefing-assignment footer [data-action="dismiss-briefing"] { margin-inline-start: auto; }
+@media (max-width: 640px) {
+  .briefing-assignment { min-height: 500px; }
+  .briefing-page .briefing-copy,
+  .briefing-assignment .gameplay-page .gameplay-intro-copy p { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .briefing-page, .briefing-page.is-current { transition: none; }
+}

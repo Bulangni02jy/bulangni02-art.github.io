@@ -1,0 +1,224 @@
+<!doctype html><html lang="zh-CN"><base href="公共资料/首页视觉/"><script>{const mark=location.hash;const dest=mark==='#video'?'视频线/02网页/commission.html':['#text','#audio'].includes(mark)?'文本线/02网页/index.html':'';if(dest)location.replace(new URL(dest+location.search+mark,location.href));}</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>分辨率 · 在屏幕与生活之间</title><link rel="preload" as="image" href="opening-assets/curtain-web-v2.webp" fetchpriority="high"><link rel="stylesheet" href="../感知化身/mascot-interaction.css?v=20261206-face"><style>
+@font-face{font-family:Dreamer;src:url('Dreamer.ttf') format('truetype');font-display:block}*{box-sizing:border-box}body{--home-ambient-image:url('opening-assets/scene-web-v2.webp');margin:0;background:#eeedf4;color:#5a6380;font:14px/1.6 'Microsoft YaHei',sans-serif}main{width:min(1585px,96vw);margin:20px auto}.scene{position:relative;width:100%;aspect-ratio:1585/992;overflow:hidden}.base{display:block;width:100%;height:100%}.board{position:absolute;left:0;top:0;width:300px;height:340px;transform-origin:0 0;pointer-events:none;padding:8px 14px;color:#668ebd;font-family:Dreamer;font-weight:400;-webkit-text-stroke:1.25px currentColor;overflow:hidden}.board .title{font:86px/1.05 Dreamer;white-space:nowrap}.board .word{font:66px/1.2 Dreamer;white-space:nowrap}.word:nth-of-type(2){padding-left:12px}.word:nth-of-type(3){padding-left:59px}.word:nth-of-type(4){padding-left:27px}.code{position:absolute;left:88.3%;top:37%;width:8.6%;height:17%;transform:rotate(-6deg);color:#5e80b4;opacity:.67;font:clamp(7px,1.02vw,16px)/1.6 Consolas,monospace;letter-spacing:.07em;mask-image:linear-gradient(transparent,#000 13% 83%,transparent);pointer-events:none}.code-row{overflow:hidden;white-space:nowrap;mask-image:linear-gradient(90deg,transparent,#000 10% 85%,transparent)}.track{display:flex;width:max-content;animation:code-flow var(--duration) linear infinite}.track span{padding-right:.8em}.code-row:nth-child(even) .track{animation-direction:reverse;opacity:.78}.code-row:nth-child(3){margin-left:8px}.code-row:nth-child(5){margin-left:13px}@keyframes code-flow{to{transform:translateX(-50%)}}.paused .track{animation-play-state:paused}.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}button{font:inherit;padding:8px 14px;min-height:44px;background:#fff9f1;color:inherit;border:1px solid #acb3c8;border-radius:8px;cursor:pointer}button:focus-visible{outline:2px solid #788cba;outline-offset:3px}.note{font-size:12px;color:#7d859c}@media(prefers-reduced-motion:reduce){.track{animation:none}}
+#papers{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.code-cluster{position:absolute;color:#6483b8;opacity:.64;font:clamp(6px,.88vw,14px)/1.45 Consolas,monospace;letter-spacing:.035em;pointer-events:none;overflow:hidden;mask-image:linear-gradient(transparent,#000 12% 88%,transparent)}.code-cluster .code-row{margin:0}.code-cluster .track{animation-duration:var(--duration)}.paused .track{animation-play-state:paused}#codes{position:absolute;inset:0;pointer-events:none;mask-size:100% 100%;mask-repeat:no-repeat}#papers{mask-size:100% 100%;mask-repeat:no-repeat}.scene{overflow:visible;isolation:isolate}.board{z-index:2}#papers,#codes{z-index:1}.bottom-lip{position:absolute;left:0;top:0;width:100%;height:101.82%;pointer-events:none;z-index:3}.cloud-spill{position:absolute;pointer-events:none;z-index:4;object-fit:fill;filter:drop-shadow(0 3px 3px #677d9c20)}.cloud-spill{mask-image:linear-gradient(transparent 0%,#000 12% 34%,transparent 69%)}.cloud-spill.left{left:6%;top:90%;width:24%;height:17%}.cloud-spill.right{left:72%;top:91.4%;width:18%;height:14%;transform:scaleX(-1)}.controls{margin-top:calc(3vw + 14px)}.rim-edit{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;clip-path:inset(87% 0 0 0);mask-image:linear-gradient(transparent 87%,#000 92%)}.controls{margin-top:14px}.character-lock{position:absolute;inset:0;width:100%;height:100%;mask-size:100% 100%;z-index:1;pointer-events:none}.flower-section{margin:30px 0;padding:24px;border-radius:18px;background:#e0e3ee}.flower-section h2{font-size:19px;font-weight:500;margin:0 0 4px}.flower-section p{margin:0;color:#707d96}.flower-demo{height:310px;position:relative;max-width:600px;margin:12px auto;perspective:700px;overflow:hidden}.stem{position:absolute;width:7px;height:125px;left:calc(50% - 3px);top:160px;background:linear-gradient(90deg,#9caba9,#b6c3ac);border-radius:90% 20%;transform:rotate(3deg)}.leaf{position:absolute;left:calc(50% - 66px);top:220px;width:68px;height:30px;border-radius:95% 5% 90% 5%;background:linear-gradient(25deg,#94aaa9,#c4ceb6);transform:rotate(25deg)}.leaf.right{left:50%;top:235px;transform:scaleX(-1) rotate(25deg)}.bloom{position:absolute;left:calc(50% - 90px);top:60px;width:180px;height:180px;transform-style:preserve-3d;transform:rotateX(18deg);cursor:pointer}.petal{position:absolute;left:calc(50% - 43px);top:calc(50% - 114px);width:86px;height:124px;object-fit:fill;transform-origin:50% 92%;backface-visibility:visible;pointer-events:none}.flower-center{position:absolute;left:calc(50% - 13px);top:calc(50% - 13px);width:26px;height:26px;border-radius:50%;background:radial-gradient(at 35% 30%,#fff4ce,#efd4a7 55%,#c6b9c7);transform:translateZ(8px)}.flower-shadow{position:absolute;left:calc(50% - 60px);top:276px;width:120px;height:12px;background:#8190a71d;filter:blur(4px);border-radius:50%}.flower-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.flower-actions label{display:flex;gap:10px;align-items:center}.flower-actions input{width:150px}@media(max-width:600px){.flower-section{padding:16px}.flower-demo{height:290px}}
+#windfield{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;mask-size:100% 100%;mask-repeat:no-repeat}.character-lock{z-index:2}.board{z-index:3}#codes,#papers{z-index:3}.crt{position:absolute;left:0;top:0;width:160px;height:190px;transform-origin:0 0;z-index:4;overflow:hidden;border-radius:14px;background:radial-gradient(at 45% 40%,#536b98,#3b4b73);pointer-events:none;box-shadow:inset 0 0 12px #25345066}.crt-scroll{padding:10px 12px;animation:crt-roll 9s linear infinite;color:#bac7ed;font:16px/24px Consolas,monospace;letter-spacing:1px;opacity:.8}.crt-block{height:288px;white-space:pre}.crt:after{content:'';position:absolute;inset:0;background:linear-gradient(#52608c33,transparent 18% 80%,#283c6033);pointer-events:none}@keyframes crt-roll{to{transform:translateY(-288px)}}.paused .crt-scroll{animation-play-state:paused}.entry{position:absolute;z-index:6;display:block;border-radius:16px;text-decoration:none;color:#52647f;outline-offset:4px;touch-action:manipulation}.entry.text{left:9%;top:63%;width:21%;height:21%}.entry.video{left:71%;top:63%;width:19%;height:21%}.entry-label{position:absolute;left:50%;bottom:-4%;transform:translateX(-50%);white-space:nowrap;padding:5px 13px;background:#f8f4edec;border:1px solid #bec9d9;border-radius:20px;font-size:clamp(10px,1.05vw,16px);box-shadow:0 2px 8px #53648a15;transition:transform .3s,background .3s}.entry:hover .entry-label,.entry:focus-visible .entry-label{transform:translate(-50%,-4px);background:#fffaf0}.entry:active .entry-label{transform:translate(-50%,0)}.entry:before{content:'';position:absolute;inset:5%;opacity:0;background:linear-gradient(110deg,transparent 25%,#fff9e65c 48%,transparent 70%);background-size:250% 100%;border-radius:20px;pointer-events:none}.entry:hover:before,.entry:focus-visible:before{opacity:1;animation:entry-glint 1.8s ease-in-out infinite}.entry.text:before{clip-path:polygon(3% 15%,77% 2%,100% 76%,23% 97%,0 66%)}.entry.video:before{clip-path:polygon(10% 20%,90% 2%,95% 90%,0 93%)}@keyframes entry-glint{from{background-position:110% 0}to{background-position:-110% 0}}.entry:focus-visible{outline:2px solid #6c87ae}.paused .entry:before{animation-play-state:paused}@media(prefers-reduced-motion:reduce){.crt-scroll,.entry:before{animation:none!important}.entry-label{transition:none}}.pose-patch,.entry-part{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.pose-patch{z-index:0;mask-size:100% 100%}.entry-part{z-index:4;transform-origin:73.7% 69.8%}.envelope-lip{z-index:5}.entry{z-index:8}.entry:before{display:none}.motion-test{margin-left:4px}#crt-glass{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}.neck-patch{position:absolute;inset:0;width:100%;height:100%;z-index:0;mask-size:100% 100%;pointer-events:none}.intro-cloth{position:absolute;inset:0;width:100%;height:100%;z-index:20;pointer-events:none}.intro-wait>.controls{visibility:hidden;pointer-events:none}.opening-controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px;font-size:13px}.opening-controls button:disabled{opacity:.5;cursor:default}.code-cluster{color:#fff5df;opacity:.94;text-shadow:0 1px 2px #596b9c70,0 0 4px #fdf4e428}.task-board-copy{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}.invitation{position:absolute;left:50%;top:89%;transform:translate(-50%,6px);width:max-content;max-width:280px;text-align:center;font-size:clamp(11px,1vw,16px);line-height:1.65;color:#4f6285;letter-spacing:.04em;text-shadow:0 1px 4px #fff8efd9,0 0 9px #fff5eee0;opacity:0;transition:opacity .28s ease,transform .32s ease;pointer-events:none}.entry:hover .invitation,.entry:focus .invitation{opacity:1;transform:translate(-50%,0)}.touch-prompt{display:none}@media(hover:none){.invitation{opacity:1;transform:translate(-50%,0);max-width:155px;font-size:clamp(10px,1.1vw,16px)}.question{display:none}.touch-prompt{display:inline}}@media(prefers-reduced-motion:reduce){.invitation{transition:none}}.controls,.note,#intro-status{display:none!important}.opening-controls{justify-content:flex-end}.opening-controls button{font-size:12px;padding:6px 12px;min-height:36px;background:transparent}</style><link rel="stylesheet" href="home-functions.css?v=20261126">
+<link rel="stylesheet" href="home-viewport.css?v=20261201-centered">
+<link rel="stylesheet" href="home-intro.css?v=20261207-local-font">
+<link rel="stylesheet" href="home-ambient-preview.css?v=20261207-fast-open">
+<link rel="stylesheet" href="home-refinements.css?v=20261209-pixel-invite"><link rel="stylesheet" href="scene-frame.css?v=20261201-centered"><style>
+.opened :is(.letter-part, .envelope-lip) {
+  animation: letter-entry-pulse 4.8s ease-in-out .75s infinite both;
+}
+@keyframes letter-entry-pulse {
+  0%, 22%, 42%, 100% {
+    filter: drop-shadow(0 0 2px #fff0d46b) brightness(1);
+  }
+  11%, 32% {
+    filter: drop-shadow(0 0 3px #fff0d4b0) drop-shadow(0 0 7px #ffd7ab63) brightness(1.075);
+  }
+}
+.letter-part > path, .envelope-lip > path:first-of-type { transition: stroke .2s ease; }
+.opened:has(.entry.text:is(:hover, :focus-visible)) :is(.letter-part > path, .envelope-lip > path:first-of-type) {
+  stroke: #fff9ec;
+}
+
+/* Feather the light at the silhouette of the fixed body and lower stripe. */
+.video-clapper-light {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  filter: blur(5px);
+  opacity: 0;
+}
+.video-clapper-light::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(72.56% 70.56%, 73.06% 69.15%, 73.94% 68.85%, 75.02% 69.25%, 75.39% 70.46%, 75.71% 70.87%, 84.98% 71.07%, 85.49% 71.47%, 85.43% 72.78%, 85.05% 74.19%, 84.04% 81.25%, 83.79% 81.96%, 83.41% 82.36%, 82.78% 82.46%, 71.86% 82.06%, 71.48% 81.85%, 71.23% 81.45%, 71.10% 80.85%, 71.23% 79.84%);
+  background: #d3cbff;
+}
+.opened .video-clapper-light { animation: clapper-body-pulse 4.8s ease-in-out .75s infinite both; }
+.opened #arm-part { animation: clapper-arm-pulse 4.8s ease-in-out .75s infinite both; }
+@keyframes clapper-body-pulse {
+  0%, 22%, 42%, 100% { opacity: .035; }
+  11%, 32% { opacity: .34; }
+}
+@keyframes clapper-arm-pulse {
+  0%, 22%, 42%, 100% { filter: brightness(1); }
+  11%, 32% { filter: brightness(1.24); }
+}
+.opened.paused :is(.letter-part, .envelope-lip, .video-clapper-light, #arm-part) { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .opened :is(.letter-part, .envelope-lip, .video-clapper-light, #arm-part) { animation: none; }
+  .opened :is(.letter-part, .envelope-lip) { filter: drop-shadow(0 0 3px #fff0d485) brightness(1.03); }
+  .opened .video-clapper-light { opacity: .15; }
+  .opened #arm-part { filter: brightness(1.08); }
+  .letter-part > path, .envelope-lip > path:first-of-type { transition: none; }
+}
+</style><link rel="stylesheet" href="phone-landscape.css?v=20261207-split"><script defer src="phone-landscape.js?v=20261207"></script><main class="centered-scene-frame"><div class="scene" id="scene"><img class="base" id="base" src="opening-assets/scene-web-v2.webp" alt="匣内三个感知状态与写作、拍片入口；窗边轻帘、枝影与云层连接整个场景"><div class="board" id="board" aria-label="Dreamer字体：Perception、notice、imagine、choose"><div class="title">Perception</div><div class="word">notice</div><div class="word">imagine</div><div class="word">choose</div></div><img fetchpriority="low" decoding="async" class="pose-patch" src="opening-assets/pose-web-v2.webp" style="mask-image:url(&quot;data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201585%20992%22%3E%3Cdefs%3E%3Cfilter%20id%3D%22soft%22%3E%3CfeGaussianBlur%20stdDeviation%3D%221.4%22%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Cg%20fill%3D%22white%22%20filter%3D%22url(%23soft)%22%3E%3Crect%20x%3D%22373%22%20y%3D%22306%22%20width%3D%22155%22%20height%3D%22252%22%20rx%3D%2212%22%2F%3E%3Crect%20x%3D%221015%22%20y%3D%22245%22%20width%3D%22214%22%20height%3D%22233%22%20rx%3D%2212%22%2F%3E%3Crect%20x%3D%22145%22%20y%3D%22624%22%20width%3D%22286%22%20height%3D%22214%22%20rx%3D%226%22%2F%3E%3Cpath%20d%3D%22M1140%20677L1340%20627Q1361%20627%201369%20656L1360%20700%201140%20724Z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E&quot;)" aria-hidden="true"><img fetchpriority="low" decoding="async" class="neck-patch" src="opening-assets/neck-web-v2.webp" style="mask-image:url(&quot;data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201585%20992%22%3E%3Cdefs%3E%3Cfilter%20id%3D%22s%22%3E%3CfeGaussianBlur%20stdDeviation%3D%221.5%22%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Cg%20fill%3D%22white%22%20filter%3D%22url(%23s)%22%3E%3Crect%20x%3D%22728%22%20y%3D%22442%22%20width%3D%22197%22%20height%3D%22348%22%20rx%3D%2212%22%2F%3E%3Crect%20x%3D%221015%22%20y%3D%22245%22%20width%3D%22214%22%20height%3D%22233%22%20rx%3D%2212%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E&quot;)" aria-hidden="true"><canvas id="windfield" width="1585" height="992" aria-label="根部固定，随风向右弯曲的小花丛"></canvas><div id="codes" aria-label="按指定位置分散的四处数字代码"></div><svg class="entry-part letter-part" id="letter-part" viewBox="0 0 1585 992" aria-hidden="true"><defs><linearGradient id="paper23" x2=".2" y2="1"><stop stop-color="#fff6f1"/><stop offset="1" stop-color="#eddae8"/></linearGradient></defs><path d="M170 673L341 646L369 757L198 784Z" fill="url(#paper23)" stroke="#fff9f3" stroke-width="1"/><g transform="matrix(1 -.158 .25 1 188 700)" fill="#647cba" font-family="Microsoft YaHei,sans-serif"><text x="0" y="-3" font-size="10" letter-spacing="1.5">一封约稿</text><text x="0" y="23" font-size="18" font-weight="500">深夜便利店</text><path d="M0 34H110" fill="none" stroke="#9daed7" stroke-width="1"/><path d="M0 44H83" fill="none" stroke="#aab9db" stroke-width="1"/></g></svg><svg class="entry-part envelope-lip" viewBox="0 0 1585 992" aria-hidden="true"><defs><linearGradient id="env23" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7d6ca"/><stop offset=".55" stop-color="#f6d4c6"/><stop offset="1" stop-color="#e9c5ce"/></linearGradient></defs><path d="M152 714L287 754L376 686L424 783L212 835Z" fill="url(#env23)" stroke="#fae4d9" stroke-width="1.5"/><path d="M212 835L282 768Q290 758 304 764L424 783" fill="none" stroke="#fae6dc" stroke-width="1.5"/></svg><img fetchpriority="low" decoding="async" class="entry-part arm-part" id="arm-part" src="opening-assets/scene-web-v2.webp" style="clip-path:polygon(72.97% 68.65%,84.54% 63.71%,85.49% 63.91%,85.93% 65.93%,85.49% 66.73%,74.95% 70.96%,73.91% 70.56%)" aria-hidden="true"><svg class="task-board-copy" viewBox="0 0 1585 992" aria-hidden="true">
+  <g transform="matrix(1 .036 -.20 1 1168 738)" font-family="Microsoft YaHei,sans-serif">
+    <text x="0" y="0" font-size="14.5" font-weight="500" letter-spacing=".45" fill="#f0e9e5">老屋纪念短片</text>
+    <text x="-2" y="27" font-size="10.8" fill="#e3e4ee">影像委托</text>
+    <text x="90" y="27" font-size="10.8" fill="#e3e4ee">等待开拍</text>
+  </g>
+</svg><div class="video-clapper-light" aria-hidden="true"></div><canvas id="crt-glass" width="1585" height="992" aria-label="玻璃显示面内左右滚动的代码"></canvas><aside class="home-mascot-invite" aria-label="吉祥物的邀请">
+  <p class="home-invite-intro"><span aria-hidden="true">〔</span>有两个故事，等你打开<span aria-hidden="true">〕</span></p>
+  <p class="home-invite-text">当记者，写下便利店的深夜</p>
+  <p class="home-invite-video">当导演，拍下老屋的回忆</p>
+</aside>
+<a class="entry text" href="../../文本线/02网页/index.html#text" aria-label="拆开深夜便利店约稿，进入文本故事"></a><a class="entry video" href="../../视频线/02网页/commission.html" aria-label="接下老屋纪念短片委托，进入影像故事"></a><img fetchpriority="low" decoding="async" class="rim-edit" src="opening-assets/rim-web-v2.webp" alt="与侧边连续衔接的匣沿，以及从内部沿边下垂的云"><canvas class="intro-cloth" id="intro-cloth" width="1585" height="992" aria-hidden="true"></canvas>
+<div class="intro-overlay curtain-type" hidden>
+  <p class="intro-copy curtain-copy">
+    <span>在这个追求效率的时代，</span>
+    <span>我们越来越习惯让 AI 先给出答案。</span>
+    <span>可有时候，</span>
+    <span>我们还没来得及梳理自己的思绪，</span>
+    <span>算法就已经替我们组织好了语言。</span>
+    <span>当那些尚未成形的感受被赋予完整的表达，</span>
+    <span>我们还能分辨出自己的感受吗？</span>
+  </p>
+  <button type="button" id="open-curtain" class="intro-start curtain-action" disabled><span aria-hidden="true">〔</span>开始体验<span aria-hidden="true">〕</span></button>
+  <nav class="opening-recovery" id="opening-recovery" aria-label="故事入口" hidden>
+    <p role="status">开场画面还没加载好，可以先选一条故事线。</p>
+    <a href="../../文本线/02网页/index.html#text">进入文本线</a>
+    <a href="../../视频线/02网页/commission.html">进入影像线</a>
+  </nav>
+</div>
+</div><div class="controls"><button id="pause">暂停动效</button><button id="gust">再来一阵风</button><button id="still">无风对照</button><button id="entry-demo" class="motion-test">演示入口动作</button><span id="wind-status">风从左向右经过花丛</span></div><p class="note">左侧纸片已移除；左侧坐姿、右侧低头姿态按母版局部校准（候选）。完整小花丛从根部向右弯摆、风弱时回弹；可切换无风对照。云沿保留v17。屏幕代码独立滚动；信封、场记板已连接正式文本线与视频线，支持鼠标、触屏及键盘进入。信纸探出与场记板轻扣已分层实现，可点击演示入口动作检查。</p><div class="opening-controls"><button id="replay-intro" disabled>重看开场</button><span id="intro-status">点击「开始体验」，拉开帘幕。</span></div></main><script>
+const scene=document.getElementById('scene'),board=document.getElementById('board');
+const clusterSpec=[{x:58,y:38,w:9.2,h:6,rows:['011010 10','100101 01']},{x:85,y:49,w:11,h:4.5,rows:['010110 10101']},{x:83,y:57.5,w:10.5,h:5,rows:['101001 0110','001101 1001']},{x:63,y:49.5,w:7.5,h:5,rows:['01010 11','10101 00']}];
+clusterSpec.forEach((spec,i)=>{const el=document.createElement('div');el.className='code-cluster';el.dataset.cluster=i;el.style.cssText='left:'+spec.x+'%;top:'+spec.y+'%;width:'+spec.w+'%;height:'+spec.h+'%;';spec.rows.forEach((str,j)=>{const row=document.createElement('div');row.className='code-row';const track=document.createElement('div');track.className='track';track.style.setProperty('--duration',(3.0+i*.24+j*.32)+'s');for(let n=0;n<2;n++){const span=document.createElement('span');span.textContent=str;track.append(span)}row.append(track);el.append(row)});document.getElementById('codes').append(el)});
+const reduced=matchMedia('(prefers-reduced-motion:reduce)');let paused=false;
+const clamp=n=>Math.max(0,Math.min(1,n)),smooth=n=>{n=clamp(n);return n*n*(3-2*n)};
+
+// Matte boundaries are measured against the unchanged v13 base image, not the moving labels.
+const curtainLeft='M0 0H437C432 156 394 270 255 348C170 395 70 416 30 479L82 480C91 643 134 841 204 956H0Z';
+const curtainRight='M1158 0H1585V992H1380C1440 862 1470 662 1502 458C1430 404 1271 356 1204 235C1170 170 1165 80 1158 0Z';
+const rabbit='M1108 331C1094 335 1091 346 1084 351C1052 347 1030 363 1025 390C1021 412 1030 436 1042 445C1042 458 1057 466 1072 467C1090 470 1101 463 1106 453C1118 461 1134 471 1150 465L1166 453C1180 459 1190 451 1187 438L1179 422C1193 431 1209 446 1217 441C1226 434 1220 419 1207 409L1190 398C1204 375 1198 349 1180 334C1194 341 1215 332 1217 316C1216 300 1195 295 1173 309C1189 292 1207 275 1200 262C1193 248 1175 250 1158 261C1133 276 1124 301 1129 319Z';
+const draftMasks=['1229,382 1374,399 1353,450 1196,431','1176,437 1392,454 1357,508 1134,488','1142,481 1318,500 1275,564 1067,542'];
+function alphaMask(extra){const content='<svg xmlns="http://www.w3.org/2000/svg" width="1585" height="992" viewBox="0 0 1585 992"><defs><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="1585" height="992"><rect width="1585" height="992" fill="white"/><path d="'+curtainLeft+'" fill="black"/><path d="'+curtainRight+'" fill="black"/>'+extra+'</mask></defs><rect width="1585" height="992" fill="white" mask="url(#m)"/></svg>';return 'url("data:image/svg+xml,'+encodeURIComponent(content)+'")'}
+const codesMatte=alphaMask('<path d="'+rabbit+'" fill="black"/>'+draftMasks.map(p=>'<polygon points="'+p+'" fill="black"/>').join(''));
+document.getElementById('codes').style.maskImage=codesMatte;
+// Project a fixed text plane into the four inner paper corners, rather than rotating flat text.
+function solve(a,b){for(let i=0;i<b.length;i++){let best=i;for(let j=i+1;j<b.length;j++)if(Math.abs(a[j][i])>Math.abs(a[best][i]))best=j;[a[i],a[best]]=[a[best],a[i]];[b[i],b[best]]=[b[best],b[i]];const v=a[i][i];if(Math.abs(v)<1e-10)throw Error('Invalid paper projection');for(let k=i;k<b.length;k++)a[i][k]/=v;b[i]/=v;for(let j=0;j<b.length;j++)if(j!==i){const f=a[j][i];for(let k=i;k<b.length;k++)a[j][k]-=f*a[i][k];b[j]-=f*b[i]}}return b}
+function place(){const k=scene.clientWidth/1585,src=[[0,0],[300,0],[300,340],[0,340]],dst=[[580,659],[694,645],[767,760],[645,780]],a=[],b=[];for(let i=0;i<4;i++){const[x,y]=src[i],[u,v]=dst[i].map(n=>n*k);a.push([x,y,1,0,0,0,-u*x,-u*y]);b.push(u);a.push([0,0,0,x,y,1,-v*x,-v*y]);b.push(v)}const h=solve(a,b);board.style.transform=`matrix3d(${h[0]},${h[3]},0,${h[6]},${h[1]},${h[4]},0,${h[7]},0,0,1,0,${h[2]},${h[5]},0,1)`}
+document.getElementById('pause').onclick=e=>{paused=scene.classList.toggle('paused');e.currentTarget.textContent=paused?'继续动效':'暂停动效'};new ResizeObserver(place).observe(scene);
+Promise.all([document.getElementById('base').decode(),document.fonts.load('68px Dreamer')]).then(()=>{place();document.body.dataset.ready='true'});
+</script></html>
+
+
+
+
+
+<script>
+const windCanvas=document.getElementById('windfield'),windCtx=windCanvas.getContext('2d'),windImage=new Image();
+let windClock=0,windLast=null,windDrawLast=0,gustStart=-100,windStill=false,windPrepared=false;
+// Coordinates are fixed ground contacts. Each clump uses a different displayed part of one transparent asset.
+const windClumps=[
+ [545,510,135,76],[700,475,120,68],[870,495,135,76],
+ [560,595,155,88],[650,560,150,85],[930,585,155,88],[1000,625,160,90],
+ [1355,610,140,82],[155,615,135,80],[450,665,150,88],
+ [430,730,165,96],[940,710,170,96],[1350,710,150,90],
+ [75,840,160,100],[420,865,175,106],[565,900,170,102],
+ [765,885,175,110],[935,875,170,106],[1055,890,160,98],[1360,855,155,96]
+].map((p,i)=>({x:p[0],root:p[1],w:p[2],h:p[3],phase:i*1.73,mirror:i%3===0}));
+const propHoles='<rect x="158" y="363" width="233" height="188" rx="30"/><polygon points="154,625 322,620 455,788 247,820 147,754"/><polygon points="551,616 722,621 797,758 657,797 548,713"/><polygon points="1140,635 1361,628 1358,800 1126,821"/>';
+windCanvas.style.maskImage=alphaMask("<g fill=\"black\"><ellipse cx=\"447\" cy=\"432\" rx=\"59\" ry=\"58\"/><ellipse cx=\"473\" cy=\"491\" rx=\"43\" ry=\"51\"/><ellipse cx=\"435\" cy=\"526\" rx=\"34\" ry=\"18\"/><ellipse cx=\"453\" cy=\"505\" rx=\"29\" ry=\"28\"/><ellipse cx=\"468\" cy=\"358\" rx=\"24\" ry=\"48\" transform=\"rotate(38 468 358)\"/><ellipse cx=\"497\" cy=\"382\" rx=\"23\" ry=\"39\" transform=\"rotate(65 497 382)\"/><ellipse cx=\"820\" cy=\"592\" rx=\"65\" ry=\"65\"/><ellipse cx=\"835\" cy=\"696\" rx=\"59\" ry=\"77\"/><ellipse cx=\"831\" cy=\"501\" rx=\"25\" ry=\"51\" transform=\"rotate(38 831 501)\"/><ellipse cx=\"868\" cy=\"539\" rx=\"22\" ry=\"38\" transform=\"rotate(66 868 539)\"/><ellipse cx=\"779\" cy=\"679\" rx=\"17\" ry=\"35\" transform=\"rotate(35 779 679)\"/><ellipse cx=\"885\" cy=\"689\" rx=\"17\" ry=\"38\" transform=\"rotate(-20 885 689)\"/><ellipse cx=\"814\" cy=\"763\" rx=\"24\" ry=\"16\"/><ellipse cx=\"870\" cy=\"763\" rx=\"24\" ry=\"18\"/><path d=\"M1108 331C1094 335 1091 346 1084 351C1052 347 1030 363 1025 390C1021 412 1030 436 1042 445C1042 458 1057 466 1072 467C1090 470 1101 463 1106 453C1118 461 1134 471 1150 465L1166 453C1180 459 1190 451 1187 438L1179 422C1193 431 1209 446 1217 441C1226 434 1220 419 1207 409L1190 398C1204 375 1198 349 1180 334C1194 341 1215 332 1217 316C1216 300 1195 295 1173 309C1189 292 1207 275 1200 262C1193 248 1175 250 1158 261C1133 276 1124 301 1129 319Z\"/></g>"+'<g fill="black">'+propHoles+'</g>'+draftMasks.map(p=>'<polygon fill="black" points="'+p+'"/>').join(''));
+function prepareWind(){
+ // Keep the entire transparent clump. No quarter-image cut can sever a stem or a bloom.
+ windClumps.forEach(p=>{p.sprite=document.createElement('canvas');p.sprite.width=p.w*2;p.sprite.height=p.h*2;const c=p.sprite.getContext('2d');c.imageSmoothingQuality='high';if(p.mirror){c.translate(p.sprite.width,0);c.scale(-1,1)}c.drawImage(windImage,0,0,windImage.naturalWidth,windImage.naturalHeight,0,0,p.sprite.width,p.sprite.height)});
+ windPrepared=true;scene.dataset.windReady='true';
+}
+function windDisplacement(p){
+ if(windStill||reduced.matches)return 0;
+ const local=windClock-p.x/420;
+ const base=.42+.21*Math.sin(local*1.04)+.10*Math.sin(local*1.73+p.phase);
+ const age=windClock-gustStart-p.x/600;
+ const gust=age>0&&age<7?Math.pow(Math.sin(Math.PI*age/7),2)*.55:0;
+ return p.h*.52*Math.min(1.0,Math.max(.06,base+gust+.055*Math.sin(windClock*2+p.phase)));
+}
+function drawWind(){
+ windCtx.clearRect(0,0,1585,992);const states=[];
+ for(const p of windClumps){const tip=windDisplacement(p);
+  // One-pixel strips have no alpha overlap banding. A curved displacement leaves the base fixed.
+  for(let y=0;y<p.h;y++){const shift=tip*Math.pow(1-y/p.h,1.65);windCtx.drawImage(p.sprite,0,y*2,p.sprite.width,2,p.x+shift,p.root-p.h+y,p.w,1)}
+  states.push({root:[p.x,p.root],tip:+tip.toFixed(4)});
+ }
+ scene.dataset.windState=JSON.stringify(states);scene.dataset.windTime=windClock.toFixed(3);
+}
+function windFrame(now){
+ const dt=windLast===null?0:Math.min(.05,(now-windLast)/1000);windLast=now;
+ if(!paused&&!document.hidden&&!reduced.matches){
+  windClock+=dt;
+  if(windPrepared&&now-windDrawLast>30){drawWind();windDrawLast=now}
+ }
+ requestAnimationFrame(windFrame);
+}
+scene.addEventListener('home-curtain-ready',()=>{windImage.fetchPriority='low';windImage.src='opening-assets/flowers-web-v2.webp';windImage.decode().then(()=>{prepareWind();drawWind();requestAnimationFrame(windFrame)}).catch(()=>{});},{once:true});
+document.getElementById('gust').onclick=()=>{windStill=false;gustStart=windClock;document.getElementById('still').textContent='无风对照';document.getElementById('wind-status').textContent='一阵风正在向右经过'};
+document.getElementById('still').onclick=e=>{windStill=!windStill;e.currentTarget.textContent=windStill?'恢复风动':'无风对照';document.getElementById('wind-status').textContent=windStill?'无风：花丛位置保持不变':'风从左向右经过花丛';drawWind()};
+</script><script>
+const letterPart=document.getElementById('letter-part'),armPart=document.getElementById('arm-part');let paperPullPending=false,paperWasLifting=false;let letterActive=false,lift=0,clapTime=2,demoTime=3,entryLast=null;
+let clapCueFired=true;function startClap(){if(clapTime>=1.15){if(reduced.matches){scene.dispatchEvent(new CustomEvent('home-clapper-close'));return}clapTime=0;clapCueFired=false}}
+const textEntry=document.querySelector('.entry.text'),videoEntry=document.querySelector('.entry.video');textEntry.addEventListener('pointerenter',()=>letterActive=true);textEntry.addEventListener('pointerleave',()=>letterActive=false);textEntry.addEventListener('focus',()=>letterActive=true);textEntry.addEventListener('blur',()=>letterActive=false);videoEntry.addEventListener('pointerenter',startClap);videoEntry.addEventListener('focus',startClap);
+document.getElementById('entry-demo').onclick=()=>{demoTime=0;clapTime=0;clapCueFired=false};
+function entryTick(now){let dt=entryLast===null?0:Math.min(.05,(now-entryLast)/1000);entryLast=now;if(paused||document.hidden)dt=0;if(!reduced.matches){clapTime+=dt;demoTime+=dt;const target=letterActive||demoTime<1.8?1:0;if(target&&!paperWasLifting)paperPullPending=true;if(!target)paperPullPending=false;paperWasLifting=!!target;const previousLift=lift;lift+=(target-lift)*(1-Math.exp(-dt*7));if(paperPullPending&&lift>previousLift+.005&&dt>0){paperPullPending=false;scene.dispatchEvent(new CustomEvent('home-paper-pull'))}}else lift=0;const ease=x=>x*x*(3-2*x);let angle=0;if(!reduced.matches&&clapTime<1.15){angle=clapTime<.38?17*ease(clapTime/.38):clapTime<.52?17:17*(1-ease((clapTime-.52)/.63))}if(!clapCueFired&&clapTime>=.36){clapCueFired=true;scene.dispatchEvent(new CustomEvent('home-clapper-close'))}letterPart.style.transform='translateY('+(-1.8*lift)+'%)';armPart.style.transform='rotate('+angle+'deg)';scene.dataset.entryMotion=JSON.stringify({lift:+lift.toFixed(4),angle:+angle.toFixed(4)});requestAnimationFrame(entryTick)}requestAnimationFrame(entryTick);
+</script><script>
+const glassCanvas=document.getElementById('crt-glass'),glassCtx=glassCanvas.getContext('2d');
+const glassPath=new Path2D('M263 389L340 382Q352 381 355 395L375 482Q377 493 365 496L285 507Q274 509 271 497L251 405Q248 391 263 389Z');
+let glassDrawnAt;
+function drawGlass(){
+ requestAnimationFrame(drawGlass);
+ const c=glassCtx,t=reduced.matches?0:windClock;
+ if(t===glassDrawnAt||(glassDrawnAt!==undefined&&t>glassDrawnAt&&t-glassDrawnAt<.03))return;
+ glassDrawnAt=t;
+ c.clearRect(0,0,1585,992);c.save();c.clip(glassPath);const g=c.createLinearGradient(250,382,376,508);g.addColorStop(0,'#6475a2');g.addColorStop(.55,'#5d6f9c');g.addColorStop(1,'#465c88');c.fillStyle=g;c.fillRect(245,378,135,135);c.transform(1,-.10,.18,1,260,401);c.font='10.5px Consolas,monospace';c.fillStyle='#c0cbed';c.globalAlpha=.8;const str='01001011 01101001 01100100 01101111 ';const w=c.measureText(str).width;const rows=[];for(let r=0;r<8;r++){const x=-((t*(16+r%3*3)+r*21)%w);for(let n=-1;n<3;n++)c.fillText(str,x+n*w,r*14);rows.push({x:+x.toFixed(4),y:r*14})}c.restore();scene.dataset.crtRows=JSON.stringify(rows)}requestAnimationFrame(drawGlass);
+</script><script>
+const introCanvas=document.getElementById('intro-cloth'),introCtx=introCanvas.getContext('2d'),introImage=new Image(),introButton=document.getElementById('open-curtain'),replayIntro=document.getElementById('replay-intro');
+const introMain=scene.closest('main');let introState='loading',introStart=0,introProgress=0;
+function lockBehind(lock){document.querySelectorAll('.entry').forEach(e=>{if(lock){e.setAttribute('tabindex','-1');e.setAttribute('aria-hidden','true');e.style.pointerEvents='none'}else{e.removeAttribute('tabindex');e.removeAttribute('aria-hidden');e.style.pointerEvents=''}})}
+function setIntroPause(value){paused=value;scene.classList.toggle('paused',value);document.getElementById('pause').textContent=value?'继续动效':'暂停动效'}
+function paintCurtain(p){
+const c=introCtx;c.clearRect(0,0,1585,992);scene.dataset.introProgress=p.toFixed(4);if(p>=1)return;
+c.save();c.beginPath();c.roundRect(30,31,1526,889,13);c.clip();
+// Gather each panel consistently along its full height. Never force the cloth through a middle tie-point.
+const blend=Math.max(0,Math.min(1,(p-.64)/.36));c.globalAlpha=1-blend*blend*(3-2*blend);
+const width=762*(1-.90*p),hemLag=Math.sin(Math.PI*p)*19;
+for(let y=31;y<918;y+=2){const v=(y-31)/887;const lag=hemLag*v*v;const drift=Math.sin(Math.PI*p)*Math.sin(v*1.4)*1.5;const w=width+lag+drift;const sy=y/992*introImage.naturalHeight,sh=3/992*introImage.naturalHeight;
+c.drawImage(introImage,30/1585*introImage.naturalWidth,sy,762/1585*introImage.naturalWidth,sh,30,y,w,3);
+c.drawImage(introImage,792/1585*introImage.naturalWidth,sy,764/1585*introImage.naturalWidth,sh,1556-w,y,w,3);
+}c.restore();
+scene.dataset.clothShape=JSON.stringify({topWidth:+width.toFixed(2),bottomWidth:+(width+hemLag).toFixed(2),opacity:+c.globalAlpha.toFixed(3)});
+}
+function finishIntro(){introState='open';introProgress=1;paintCurtain(1);introButton.closest('.intro-overlay').hidden=true;scene.classList.remove('opening');scene.classList.add('opened');introMain.classList.remove('intro-wait');lockBehind(false);setIntroPause(false);replayIntro.disabled=false;document.getElementById('intro-status').textContent='帘幕已打开；双线入口可直接进入。';scene.setAttribute('tabindex','-1');scene.focus({preventScroll:true})}
+function introTick(now){if(introState!=='opening')return;const raw=Math.min(1,(now-introStart)/2600);const u=Math.max(0,(raw-.065)/.935);introProgress=u*u*(3-2*u);paintCurtain(introProgress);if(raw>=1)finishIntro();else requestAnimationFrame(introTick)}
+introButton.onclick=()=>{if(introState!=='closed')return;introState='opening';introButton.disabled=true;scene.classList.add('opening');introStart=performance.now();if(reduced.matches)finishIntro();else requestAnimationFrame(introTick)};
+introCanvas.addEventListener('click',()=>introButton.click());
+function resetIntro(){introState='closed';introProgress=0;scene.classList.remove('opened','opening');introMain.classList.add('intro-wait');lockBehind(true);setIntroPause(true);introButton.disabled=false;replayIntro.disabled=true;paintCurtain(0);introButton.closest('.intro-overlay').hidden=false;document.getElementById('intro-status').textContent='点击「开始体验」，拉开帘幕。'}
+replayIntro.onclick=()=>{resetIntro();introButton.focus({preventScroll:true})};
+introMain.classList.add('intro-wait');lockBehind(true);setIntroPause(true);
+const openingRecovery=document.getElementById('opening-recovery');
+const revealStoryLinks=()=>{openingRecovery.closest('.intro-overlay').hidden=false;openingRecovery.hidden=false;introButton.hidden=true};
+const openingWait=window.setTimeout(revealStoryLinks,5000);
+introImage.fetchPriority='high';introImage.src='opening-assets/curtain-web-v2.webp';
+Promise.all([introImage.decode(),document.getElementById('base').decode()]).then(()=>{
+ window.clearTimeout(openingWait);
+ if(!openingRecovery.contains(document.activeElement))openingRecovery.hidden=true;
+ introButton.hidden=!openingRecovery.hidden;
+ if(location.hash==='#opened')finishIntro();else resetIntro();
+ scene.dataset.introReady='true';scene.dispatchEvent(new Event('home-curtain-ready'));
+},()=>{window.clearTimeout(openingWait);revealStoryLinks()});
+</script>
+<script src="home-functions.js?v=20261207-copy"></script>
+<script src="../../声音彩蛋/正式配乐/continuous-player.js?v=20261208-preview-ready"></script>
+<script src="../../声音彩蛋/正式配乐/stage-music.js?v=20261208-preview-ready"></script>
+<script src="../../文本线/02网页/message-sound.js?v=20261207-commission-music"></script>
+<script src="../../文本线/02网页/system-sound.js?v=home-20261126"></script>
+<script src="home-refinements.js?v=20261207-fast-open"></script>
+
+<script src="home-entry-sound.js?v=20261207-commission-music"></script>
+
+<script src="home-mascot-interaction.js?v=20261204"></script>
+<script src="标题动效预览20261206/preview.js?v=20261206-formal-title"></script>

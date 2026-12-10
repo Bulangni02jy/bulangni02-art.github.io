@@ -1,0 +1,282 @@
+.home-functions{position:absolute;top:4.3%;right:3.4%;z-index:30;display:flex;gap:7px;align-items:center;font-size:12px}.home-functions button,.home-functions summary{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:40px;margin:0;padding:7px 12px;border:1px solid #b9c5d9b3;border-radius:20px;background:#f6f2eedb;box-shadow:0 2px 8px #5b6c8b12;color:#536882;font:inherit;line-height:1.5;cursor:pointer;list-style:none;white-space:nowrap}.home-functions summary::-webkit-details-marker{display:none}.home-functions [data-message-sound][aria-pressed=false]{background:#dce1eccf;color:#7a8499}.home-functions :is(button,summary):hover{background:#fff9f1}.home-functions :is(button,summary):focus-visible{outline:2px solid #6b85af;outline-offset:3px}.home-functions button:disabled{display:none}.intro-wait .home-functions #pause{display:none}.home-functions .scene-volume{position:relative}.home-functions .scene-volume-panel{box-sizing:border-box;position:absolute;right:0;top:calc(100% + 9px);width:180px;padding:13px 15px;border:1px solid #b8c5d9;border-radius:12px;background:#faf6f0;color:#536882;box-shadow:0 5px 18px #4d60851f;font:13px/1.5 'Microsoft YaHei',sans-serif}.home-functions .scene-volume-panel>span{display:flex;justify-content:space-between}.home-functions input{display:block;width:100%;margin:10px 0 0;accent-color:#8198b9}.home-help{max-width:min(430px,88vw);padding:24px 28px;border:1px solid #b5c2d6;border-radius:18px;background:#f8f5f1;color:#526681;font:14px/1.8 'Microsoft YaHei',sans-serif;box-shadow:0 12px 50px #3f52793d}.home-help::backdrop{background:#3f52794a}.home-help h2{font-size:20px;font-weight:500;margin:0 0 12px}.home-help p{margin:10px 0}.home-help footer{text-align:right;margin-top:18px}.home-help button{min-height:40px}.opening-controls:empty{display:none}@media(max-width:600px){.home-functions{top:4%;right:3%;left:3%;justify-content:flex-end;gap:4px;font-size:10px}.home-functions button,.home-functions summary{min-height:36px;padding:6px 8px}.home-functions .scene-volume-panel{width:160px}}
+
+/* Fit the complete box to the available window before artwork loads. */
+html { height: 100%; overflow: hidden; }
+body {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 18% 12%, #eee8f080, transparent 65%),
+    linear-gradient(115deg, #cbc6d7, #bab9ce 62%, #b0b3c9);
+}
+/* Fine, static plaster grain; no additional scene objects or motion. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .14;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23858099' filter='url(%23grain)' d='M0 0h180v180H0z'/%3E%3C/svg%3E");
+}
+main {
+  isolation: isolate;
+  min-width: 0;
+}
+/* Narrow recessed joint follows the same silhouette as the artwork. */
+main::before {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 2.8% / 4.474%;
+  background: linear-gradient(#77778e, #9898b0 44%, #a4a6bd);
+  border: 1px solid #a6a3b9;
+  box-shadow:
+    0 -1px 1px #f5eef4a6,
+    0 2px 2px #eeeaf2a6,
+    0 1px 7px #5859722e,
+    inset 0 3px 5px #56566e66;
+}
+.scene {
+  container-type: inline-size;
+  /* Follow the artwork's outer rounded silhouette, removing its square corners. */
+  clip-path: inset(0 round 2.8% / 4.474%);
+}
+.opening-controls { display: none; }
+/* Keep code proportional when the window height limits the scene width. */
+.code-cluster { font-size: clamp(6px, .88cqw, 14px); }
+
+@font-face {
+  font-family: 'Dotted Songti Circle';
+  src: url('opening-assets/curtain-type.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+.curtain-type {
+  text-align: center;
+  font-family: 'Dotted Songti Circle', 'Microsoft YaHei', sans-serif;
+  font-weight: 700;
+  font-synthesis: weight;
+}
+
+.curtain-copy {
+  margin: 0;
+  color: #2d3a60;
+  font-size: clamp(12px, 1.76cqw, 28px);
+  line-height: 1.67;
+  text-shadow: 0 1px 2px #f5edff70;
+}
+
+.curtain-copy span { display: block; }
+
+.intro-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 22;
+  pointer-events: none;
+}
+
+.intro-copy {
+  position: absolute;
+  inset: 17.6% 5% auto;
+}
+
+.intro-wait .scene:not(.opening) .intro-cloth {
+  pointer-events: auto;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.curtain-action {
+  min-height: 44px;
+  pointer-events: auto;
+  touch-action: manipulation;
+  padding: 4px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #fffdf9;
+  font: inherit;
+  font-size: clamp(18px, 2.9cqw, 46px);
+  line-height: 1.12;
+  white-space: nowrap;
+  text-shadow: 0 1px 3px #303c69b8, 0 0 12px #434c8580;
+}
+
+.curtain-action:enabled:hover {
+  background: transparent;
+  text-shadow: 0 1px 3px #303c69b8, 0 0 14px #fff8f4c0;
+}
+
+.curtain-action:focus-visible {
+  outline: 2px solid #fffcf5;
+  outline-offset: 2px;
+}
+
+.intro-start:disabled { pointer-events: none; }
+
+.intro-start {
+  position: absolute;
+  top: 68.2%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.opening .intro-overlay {
+  opacity: 0;
+  transition: opacity 180ms ease-out;
+}
+
+.opened .intro-overlay { display: none; }
+
+.opening-recovery:not([hidden]) {
+  position: absolute;
+  inset: auto 0 7%;
+  width: fit-content;
+  max-width: calc(100% - 24px);
+  margin-inline: auto;
+  padding: 6px 12px;
+  border: 1px solid #d2cbe1;
+  border-radius: 12px;
+  background: #fbf8ff;
+  color: #514866;
+  font: 14px/1.5 system-ui, sans-serif;
+  text-align: center;
+  pointer-events: auto;
+}
+
+.opening-recovery p { margin: 0; }
+
+.opening-recovery a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 10px;
+  color: #554378;
+  text-underline-offset: 3px;
+}
+
+@container (max-width: 620px) {
+  .intro-copy {
+    top: max(43px, 16%);
+    inset-inline: 3%;
+    font-size: clamp(11.5px, 3.3cqw, 22px);
+    line-height: 1.31;
+  }
+
+  .intro-start {
+    top: auto;
+    bottom: 6%;
+    transform: translateX(-50%);
+    font-size: clamp(17px, 4.75cqw, 29px);
+  }
+}
+
+@container (max-width: 345px) {
+  .intro-copy { line-height: 1.2; }
+  .intro-start { bottom: 3%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .opening .intro-overlay { transition: none; }
+}
+
+/* Independent study: only the page surround changes. */
+body { background: #b7b9d5; }
+body::before {
+  inset: -100px;
+  opacity: 1;
+  mix-blend-mode: normal;
+  background: var(--home-ambient-image, url('小花海_构图草案_v19.png')) center / cover no-repeat;
+  filter: blur(65px) saturate(.72) brightness(.88);
+}
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: #c3c4df26;
+}
+main::before { display: none; }
+main { filter: drop-shadow(0 3px 12px #4b557b26); }
+
+/* Keep the original paper projection; move only the marked word to the right. */
+.board .word:nth-of-type(3) { padding-left: 112px; }
+.home-mascot-retouch,
+#sky-drift {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+}
+.home-mascot-retouch { z-index: 2; }
+#sky-drift { z-index: 0; }
+
+/* The artwork and its foreground controls share the same viewport geometry. */
+.centered-scene-frame {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: min(1585px, 96vw, calc((100dvh - 24px) * 1585 / 992));
+  height: auto;
+  aspect-ratio: 1585 / 992;
+  margin: 0;
+}
+
+.garden-overlay { pointer-events: none; }
+.garden-overlay .garden-functions {
+  left: 3.4%;
+  margin: 0;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  pointer-events: none;
+}
+.garden-functions > * { pointer-events: auto; }
+.garden-overlay :is(.garden-inherited-mascot,.ve-mascot){transition:opacity .45s ease}
+.garden-overlay[data-curtain-phase="closing"] :is(.garden-inherited-mascot,.ve-mascot),
+.garden-overlay[data-curtain-phase="closed"] :is(.garden-inherited-mascot,.ve-mascot),
+.garden-overlay[data-curtain-phase="opening"] :is(.garden-inherited-mascot,.ve-mascot){opacity:0;pointer-events:none}
+.garden-functions [data-scene-volume][open] { z-index: 1; }
+.garden-overlay :is(.garden-inherited-mascot, .ve-mascot) {
+  position: absolute;
+  left: 14.5%;
+  top: 18.5%;
+  right: auto;
+  bottom: auto;
+  width: 30%;
+  height: 64.5%;
+  max-width: none;
+  margin: 0;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+@media (max-width: 700px) {
+  .centered-scene-frame.garden-frame {
+    width: 96vw;
+    height: calc(100dvh - 24px);
+    aspect-ratio: auto;
+    border-radius: 20px;
+  }
+  .garden-overlay :is(.garden-inherited-mascot, .ve-mascot) {
+    left: calc(50% - 60px);
+    top: 12%;
+    width: 120px;
+    height: 24%;
+  }
+  .garden-functions .scene-volume { position: static; }
+}

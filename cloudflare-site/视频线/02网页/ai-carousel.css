@@ -1,0 +1,40 @@
+/* Prototype only; the formal story and saved reading state are untouched. */
+.deck{position:absolute;inset:11% 0 16%;touch-action:pan-y;cursor:grab;outline:none;perspective:1200px}
+.deck:focus-visible{outline:1px solid #fff9;outline-offset:-8px;border-radius:8px}
+.deck.dragging{cursor:grabbing}
+#albumCards{position:absolute;inset:0;pointer-events:none}
+.photo-card{position:absolute;left:50%;top:50%;width:min(66cqw,calc(56cqh * var(--ratio)));height:auto;aspect-ratio:var(--ratio);padding:7px;background:#fcfaf5;box-shadow:0 12px 30px #1e1c3a40;transform-origin:center;transition:transform .6s cubic-bezier(.2,.75,.2,1),opacity .5s;will-change:transform;pointer-events:auto;user-select:none}
+.photo-card img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
+.photo-card .traces{position:absolute;inset:7px;width:calc(100% - 14px);height:calc(100% - 14px)}
+.deck.dragging .photo-card{transition:none}
+.album-controls{position:absolute;bottom:5%;left:50%;translate:-50% 0;display:flex;align-items:center;gap:18px;white-space:nowrap;color:#fbf7fc;font-size:clamp(11px,1vw,16px)}
+.album-controls button{width:34px;height:34px;padding:0;border-radius:50%;border:1px solid #fff8;background:#f6f1f524;color:white;backdrop-filter:blur(5px);font-size:18px}
+.album-controls button:disabled{opacity:.3;cursor:default}
+.gesture{position:absolute;bottom:1%;left:50%;translate:-50% 0;margin:0;color:#eee9f3ae;font-size:10px;pointer-events:none}
+@media(max-width:650px){.photo-card{padding:4px;width:min(70cqw,calc(54cqh * var(--ratio)))}.photo-card .traces{inset:4px;width:calc(100% - 8px);height:calc(100% - 8px)}.deck{inset:12% 0 22%}.album-controls{bottom:7%;gap:12px}.album-controls button{width:26px;height:26px;font-size:15px}.gesture{font-size:8px}.story-panel{padding:16px 20px}.album-label{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.photo-card{transition:none!important}}
+
+.album-controls #albumNext{display:inline-block;margin:0;background:#f6f1f524}
+
+@media(max-width:650px){.album-label{top:10%}}
+.ai-album{position:absolute;inset:0;z-index:1;container-type:size}
+body[data-route=ai] .photo-sheet:not(:has(.observing)){visibility:hidden;pointer-events:none}
+body[data-route=ai] .photo-heading{z-index:4;pointer-events:none}
+.album-controls #albumOpen{width:auto;height:auto;padding:6px 12px;font-size:clamp(10px,.8vw,14px);border-radius:999px}
+.album-controls #albumOpen:not([hidden]){background:#faf7ffa8;border-color:#f1eafb;color:#403650;font-weight:600}
+body.blinds-paused .ai-album{visibility:hidden}
+@media(max-width:650px){.album-controls{gap:8px;bottom:5%}.album-controls #albumOpen{font-size:9px;padding:4px 7px}.ai-album .gesture{bottom:1%}body[data-route=ai] .explore-stage:has(.ai-album:not([hidden])) .photo-heading{top:10%;bottom:auto;left:auto;right:4%}}
+
+@media(max-width:650px){.ai-album .gesture{display:none}.album-controls{bottom:12%}body[data-route=ai] .explore-stage:has(.ai-album:not([hidden])) .photo-heading{top:auto;bottom:1.5%;left:4%;right:auto;font-size:8px;padding:2px 6px}}
+
+/* A shared next-action cue is used for both routes, including object reading. */
+.exploration-guidance{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:8px 0 0;color:#777087;font-size:clamp(11px,.85vw,15px);line-height:1.65}
+.exploration-guidance[hidden],body.materials-open .exploration-guidance{display:none}
+.exploration-guidance button{flex-shrink:0;padding:2px 0;border:0;border-bottom:1px solid #a397b4;border-radius:0;background:transparent;color:#746084;font:inherit;cursor:pointer}
+.exploration-guidance button:focus-visible{outline:2px solid #88709d;outline-offset:4px}
+@media(max-width:650px){.exploration-guidance{gap:8px;margin-top:5px;font-size:10px}}
+
+@media(max-height:740px) and (min-width:1001px){main{padding-top:8px;padding-bottom:8px}}
+
+/* Shared caption budget also applies while an object is open. */
+#explorePanel{height:clamp(150px,10.94vw,210px);min-height:0;overflow:auto;padding-block:clamp(14px,1.05vw,20px)}

@@ -1,0 +1,33 @@
+/* Node two reuses the original frame and text-line choice system. */
+#storyboardStage{position:absolute;top:6.9479%;left:3.5952%;width:92.8096%;height:89.206%;z-index:3;overflow:hidden;background:#efebf3ce;color:#655c74;container-type:size}
+body:is([data-stage=storyboardChoice],[data-stage=storyboardProcess],[data-stage=storyboardResult]) #deskImage{filter:blur(3px) saturate(.8)}
+.storyboard-head{position:absolute;top:7%;left:4%;right:4%;display:flex;justify-content:space-between;align-items:start;gap:10px}
+.storyboard-head h2{margin:0;font-size:clamp(12px,1.2vw,20px);font-weight:400;letter-spacing:.1em}.storyboard-head p{font-size:clamp(9px,.75vw,12px);margin:0;color:#97879e;max-width:50%;line-height:1.6}
+.storyboard-head button{padding:5px 10px;font-size:clamp(9px,.8vw,12px);background:#faf7fcbf;border-radius:3px}
+.storyboard-materials{position:absolute;left:4%;top:27%;width:16%;display:flex;flex-direction:column;gap:10px}.storyboard-materials>span{color:#9a8ba3;font-size:clamp(9px,.75vw,12px);letter-spacing:.1em;margin-bottom:4px}
+.storyboard-materials button{font-size:clamp(9px,.85vw,14px);padding:10px 5px;border:0;border-bottom:1px solid #b7a8c444;border-radius:0;background:transparent;text-align:left;color:#7f6c8f}
+#storyboardBlank,#storyboardCards{position:absolute;left:25%;right:5%;top:28%;bottom:22%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:center}
+#storyboardBlank>div{aspect-ratio:1.35;display:grid;place-content:center;gap:9px;text-align:center;border:1px dashed #b0a2bf8c;background:#faf7fc42;color:#a799b2;font-family:monospace;font-size:clamp(16px,2vw,32px)}#storyboardBlank small{font:400 clamp(8px,.75vw,12px) "Microsoft YaHei",sans-serif}
+#storyboardProcessNote{position:absolute;left:28%;right:8%;top:30%;padding:24px 26px;background:#faf7fc9c;border-left:2px solid #b6a2c5}
+#storyboardProcessTitle{font-size:clamp(12px,1.1vw,18px);letter-spacing:.1em;color:#7e688f}#storyboardProcessNoteText{font-size:clamp(12px,1vw,17px);line-height:1.9;margin:14px 0 0;color:#8a7c95}
+.storyboard-card{display:grid;grid-template-rows:minmax(0,1fr) auto;width:100%;aspect-ratio:1.2;padding:6px;background:#fffaf5e8;border:1px solid #fff;border-radius:2px;box-shadow:0 7px 22px #58446412;text-align:left;color:#786787;transition:translate .25s}
+.storyboard-card:hover{translate:0 -4px}.storyboard-card>span{display:block;font-size:clamp(9px,.85vw,14px);padding:8px 2px 3px}.shot-image{position:relative;overflow:hidden;min-height:0;background:#dedee9}.shot-image img{display:block;width:100%;height:100%;object-fit:contain}.shot-balcony img{object-fit:cover;transform:scale(2.4);transform-origin:90% 63%}
+#storyboardDetail{position:absolute;left:25%;right:5%;top:23%;bottom:13%;display:grid;grid-template-columns:44% minmax(0,1fr);gap:20px;align-items:start}
+#storyboardDetailImage{aspect-ratio:4/3;background:#fff9;padding:5px}#storyboardDetailImage .shot-image{height:100%}
+.storyboard-detail-copy{max-height:100%;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain;padding-right:4px}.storyboard-detail-copy h3{font-size:clamp(12px,1vw,17px);font-weight:500;margin:0 0 12px}.storyboard-detail-copy h4{font-size:clamp(10px,.8vw,13px);color:#9982a7;font-weight:400;margin:12px 0 5px}.storyboard-detail-copy p{font-size:clamp(10px,.85vw,14px);line-height:1.75;margin:0 0 6px;color:#786a85}
+#storyboardStage.has-shot-detail #storyboardCards{display:none}
+.handoff-cues{position:absolute;right:clamp(28px,3.2vw,62px);bottom:clamp(18px,1.55vw,30px);display:flex;gap:20px}
+[data-panel=handoff] .handoff-cues .story-text-link{position:static;padding:4px 0}
+#deskPanel:has([data-panel=storyboardChoice]:not([hidden])) .chapter-header{display:none}
+#deskPanel:has([data-panel=storyboardChoice]:not([hidden])){justify-content:center}
+#deskPanel:has([data-panel=storyboardProcess]:not([hidden])),#deskPanel:has([data-panel=storyboardResult]:not([hidden])),#deskPanel:has([data-panel=production]:not([hidden])){justify-content:center}
+[data-panel=storyboardProcess]>p,[data-panel=storyboardResult]>p,[data-panel=production]>p{margin:0;max-width:93%;font-size:clamp(14px,1.15vw,22px);line-height:1.7}
+[data-panel=storyboardProcess] .story-text-link,[data-panel=storyboardResult] .story-text-link,[data-panel=production] .story-text-link{position:absolute;right:clamp(28px,3.2vw,62px);bottom:clamp(18px,1.55vw,30px);border:0;border-radius:0;background:transparent;padding:4px 0;color:#817a92;font-size:clamp(11px,.75vw,14px)}
+body.materials-open #storyboardStage{visibility:hidden!important}body.materials-open #storyboardStage *{visibility:hidden!important}body.desk-paused #storyboardStage{visibility:hidden}
+@media(max-height:740px) and (min-width:1001px){body:is([data-stage=storyboardChoice],[data-stage=storyboardProcess],[data-stage=storyboardResult],[data-stage=production]) main{padding-top:8px;padding-bottom:8px}}
+@media(max-width:650px){.storyboard-head{top:20%}.storyboard-head h2{font-size:11px}.storyboard-head p{display:none}.storyboard-materials{top:38%;width:17%;gap:4px}.storyboard-materials>span{font-size:8px;margin:0}.storyboard-materials button{font-size:8px;padding:4px 0}.storyboard-head button{font-size:8px;padding:3px 5px}#storyboardBlank,#storyboardCards{top:37%;left:26%;right:4%;bottom:18%;gap:5px}.storyboard-card{padding:3px;aspect-ratio:1.1}.storyboard-card>span{font-size:8px;padding:4px 0 1px}#storyboardProcessNote{top:36%;left:26%;right:5%;padding:10px 12px}#storyboardProcessTitle{font-size:10px}#storyboardProcessNoteText{font-size:9px;line-height:1.65;margin-top:6px}#storyboardDetail{left:25%;right:4%;top:36%;bottom:12%;grid-template-columns:40% minmax(0,1fr);gap:7px}.storyboard-detail-copy h3{font-size:10px;margin:0 0 5px}.storyboard-detail-copy h4{font-size:8px;margin:5px 0 2px}.storyboard-detail-copy p{font-size:9px;line-height:1.5}#storyboardDetailImage{padding:2px}#deskPanel:has([data-panel=storyboardProcess]:not([hidden])),#deskPanel:has([data-panel=storyboardResult]:not([hidden])),#deskPanel:has([data-panel=production]:not([hidden])){padding-bottom:45px}.handoff-cues{gap:16px}}
+@media(prefers-reduced-motion:reduce){.storyboard-card{transition:none}}
+
+.shot-image .shot-clues{position:absolute;inset:0;pointer-events:none}
+
+.shot-balcony img{object-position:right center}

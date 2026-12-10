@@ -1,0 +1,173 @@
+/* The artwork and its foreground controls share the same viewport geometry. */
+.centered-scene-frame {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: min(1585px, 96vw, calc((100dvh - 24px) * 1585 / 992));
+  height: auto;
+  aspect-ratio: 1585 / 992;
+  margin: 0;
+}
+
+.garden-viewport {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: #b7b9d5;
+}
+.garden-viewport > iframe { display: block; width: 100%; height: 100%; border: 0; }
+.garden-viewport[data-ready="false"] { background: transparent; }
+.garden-viewport[data-ready="false"]::backdrop { background: transparent; }
+.garden-viewport[data-ready="false"] > iframe { visibility: hidden; }
+.garden-viewport[data-ready="false"] .garden-functions > :not([data-garden-action="back"]) { display: none; }
+.garden-viewport[data-ready="true"] .garden-opening-status { display: none; }
+.garden-opening-status {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  translate: -50% -50%;
+  margin: 0;
+  padding: 10px 15px;
+  border-radius: 12px;
+  background: #faf7fff2;
+  color: #59516f;
+  box-shadow: 0 3px 12px #4b557b26;
+  pointer-events: none;
+}
+.garden-overlay { pointer-events: none; }
+.garden-overlay .garden-functions {
+  left: 3.4%;
+  margin: 0;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  pointer-events: none;
+}
+.garden-functions > * { pointer-events: auto; }
+.garden-inherited-mascot { transition: opacity .45s ease; }
+.garden-overlay:is([data-curtain-phase="closing"],[data-curtain-phase="closed"],[data-curtain-phase="opening"]) .garden-inherited-mascot { opacity: 0; pointer-events: none; }
+.garden-functions [data-scene-volume][open] { z-index: 1; }
+.garden-actor-slot {
+  position: absolute;
+  left: 14.5%;
+  top: 18.5%;
+  width: 30%;
+  height: 64.5%;
+  pointer-events: none;
+}
+.garden-overlay .garden-inherited-mascot > :is(.ve-mascot,.mascot-companion) {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  translate: -50% -50%;
+  width: auto;
+  /* The layered story sprite has less transparent padding than the garden painting. */
+  height: 93.5% !important;
+  aspect-ratio: 543 / 837;
+  max-width: none;
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .garden-inherited-mascot :is(.text-state-mouth,.video-state-mouth) > g > path {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .garden-inherited-mascot [data-expression="round"] :is(.text-state-mouth,.video-state-mouth) > g > path {
+    scale: calc(1 - .12 * var(--garden-speech, 0)) calc(1 - .63 * var(--garden-speech, 0));
+  }
+  .garden-inherited-mascot [data-expression="flat"] :is(.text-state-mouth,.video-state-mouth) > g > path {
+    scale: calc(1 - .12 * var(--garden-speech, 0)) calc(1 + 1.8 * var(--garden-speech, 0));
+  }
+}
+
+@media (max-width: 700px) and (orientation: portrait) {
+  .centered-scene-frame.garden-frame {
+    width: 96vw;
+    height: calc(100dvh - 24px);
+    aspect-ratio: auto;
+    border-radius: 20px;
+  }
+  .garden-actor-slot {
+    left: calc(50% - 110px);
+    top: 12%;
+    width: 220px;
+    height: 24%;
+  }
+  .garden-functions .scene-volume { position: static; }
+}
+:is(.scene-window, .material-board) .scene-return {
+  position: absolute;
+  z-index: 25;
+  inset: 16.5% 7% auto auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .35em;
+  min-height: clamp(32px, 2.8vw, 44px);
+  padding: .35em .9em;
+  border: 1px solid #fff9;
+  border-radius: 999px;
+  background: #fcfaf5ed;
+  color: #45415f;
+  box-shadow: 0 5px 18px #27254224;
+  font-size: clamp(11px, .88vw, 15px);
+  line-height: 1.15;
+  white-space: nowrap;
+}
+:is(.scene-window, .material-board) .scene-return[hidden] { display: none; }
+:is(.scene-window, .material-board) .scene-return:hover,
+:is(.scene-window, .material-board) .scene-return:focus-visible { background: #fff; }
+#materialsDrawer .scene-return { top: 10.7%; right: 3.66%; }
+
+.experience-page .scene-window .node-time-card,
+body #timeCard.node-time-card { max-width: 90%; white-space: nowrap; }
+
+@media (max-width: 650px), (orientation: landscape) and (max-height: 520px) {
+  .scene-window .scene-return { min-height: 36px; }
+  .experience-page .scene-window .node-time-card,
+  body #timeCard.node-time-card { padding-inline: 8px; }
+  .experience-page .scene-window .node-time-card span,
+  body #timeCard.node-time-card #chapterClock { font-size: clamp(10px, 2.8vw, 12px); letter-spacing: 0; }
+}
+
+#exploreView .scene-window:not(:has(#softView:not([hidden]))) > .scene-return,
+#exploreView .scene-window:has(#fieldDetailBack:not([hidden])) > #softClose,
+body.blinds-paused #exploreView .scene-window > .scene-return,
+body.desk-paused #deskView .scene-window > .scene-return,
+body.materials-open .scene-window > .scene-return,
+body:not([data-stage="storyboardResult"]) #deskView [data-order-action="back"].scene-return,
+body:not([data-stage="storyboardReview"]) #deskView #returnToDiscussion { display: none; }
+
+:is(.experience-page .interaction-panel, #deskPanel, #explorePanel) {
+  --story-caption-body: 21px;
+  --story-caption-prompt: 20px;
+  --story-caption-option: 18px;
+  --story-caption-context: 17px;
+  --story-caption-meta: 16px;
+  --story-caption-meta-color: #615a75;
+  --story-advance-font: 20px;
+}
+.experience-page .interaction-panel :is(p, .choice-label),
+:is(#deskPanel, #explorePanel) :is(p, .choice-label) {
+  text-wrap: balance;
+  text-wrap: pretty;
+}
+.experience-page .interaction-panel .choice-list :is(.choice-key, .choice-label small),
+#deskPanel .choice-list :is(.choice-key, .choice-label small) {
+  font-size: var(--story-caption-meta);
+}
+.experience-page .interaction-panel :is(.subtitle-advance-zone > span, .explore-choice-button, .opening-instruction),
+:is(#deskPanel, #explorePanel) button[data-caption-advance],
+#deskPanel #deskOpening .desk-opening-instruction,
+#explorePanel :is(#finishFieldVisit:not([hidden]), #readingPanel .soft-actions :is(#softNext, #fieldDetailNext, #fieldObservationFinish)) {
+  font-size: var(--story-advance-font);
+  font-weight: 400;
+  line-height: 1.3;
+  color: #514363;
+}
