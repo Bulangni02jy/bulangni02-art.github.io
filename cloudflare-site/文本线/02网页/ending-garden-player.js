@@ -41,7 +41,12 @@
    return;
   }
   if(e.data.type!=='init'||data)return;
-  data=e.data.advice;shown=1;elapsed=0;paused=false;paint();save();
+  data=e.data.advice;
+  const title=$('garden-advice-title');
+  $('garden-advice-title-copy').textContent=data.title||'';
+  title.hidden=!data.title;
+  title.closest('.dialogue').classList.toggle('has-advice-title',!!data.title);
+  shown=1;elapsed=0;paused=false;paint();save();
   const background=document.querySelector('.background');
   function present(){
    if(presented)return;
@@ -72,6 +77,7 @@
  }
  window.GardenPlayer={snapshot:()=>data?{...snapshot(),presented}:null};send('ready');requestAnimationFrame(tick);
  addEventListener('resize',()=>requestAnimationFrame(fitDialogue));
+ document.fonts.ready.then(fitDialogue);
  setTimeout(()=>{if(!data){$('error').hidden=false;}},5000);
 })();
 

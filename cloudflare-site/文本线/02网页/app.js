@@ -1485,7 +1485,7 @@ function renderFinalAnalysis() {
         <div class="final-reading-scroll" tabindex="0" role="region" aria-label="分析正文">${renderFinalReading()}</div>
         <div class="final-page-turn">
           <button class="final-turn-button" data-action="final-tab-overview-next" type="button" ${tracing ? '' : 'hidden'}><span>继续看创作回望</span><span class="turn-arrow" aria-hidden="true">↗</span></button>
-          <button class="final-turn-button final-garden-entry" data-action="final-tab-tips" type="button" aria-label="翻到尾页，听吉祥物的建议" ${tracing ? 'hidden' : ''}><span>听它再说几句</span><span class="turn-arrow" aria-hidden="true">↗</span></button>
+          <button class="final-turn-button final-garden-entry" data-action="final-tab-tips" type="button" ${tracing ? 'hidden' : ''}><span>根据你的选择，听听它给你的建议</span><span class="turn-arrow" aria-hidden="true">↗</span></button>
         </div>
       </section>
     </div>

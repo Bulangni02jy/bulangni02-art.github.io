@@ -81,7 +81,7 @@
   }
   gardenTools.setReady(false);
   garden.showModal();
-  garden.querySelector('iframe').src='../../文本线/02网页/ending-garden.html?line=video&v=20261208-curtain-1500';
+  garden.querySelector('iframe').src='../../文本线/02网页/ending-garden.html?line=video&v=20261210-advice-title-draft';
  }
  function mount(){
   if(root)return;
@@ -100,7 +100,7 @@
      <div class="ve-bubbles" role="region" aria-labelledby="veReadingTitle" tabindex="0"></div>
      <div class="ve-page-turn">
       <button class="ve-turn-button ve-next-overview" type="button">继续看创作回望 <span aria-hidden="true">↗</span></button>
-      <button class="ve-turn-button ve-garden-entry" type="button" aria-haspopup="dialog" aria-label="翻到视频线尾页" hidden>听它再说几句 <span aria-hidden="true">↗</span></button>
+      <button class="ve-turn-button ve-garden-entry" type="button" aria-haspopup="dialog" hidden>根据你的选择，听听它给你的建议 <span aria-hidden="true">↗</span></button>
      </div>
     </div>
    </article></div>

@@ -85,3 +85,39 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .garden-curtain-active .controls{z-index:10}
 .garden-curtain-active #progress{visibility:hidden}
 @media(prefers-reduced-motion:reduce){.dialogue,.garden-finale-copy > .is-visible{transition:none}}
+
+@font-face {
+  font-family: 'Review Pixel';
+  src: url('../../公共资料/首页视觉/review-font/fusion-pixel-12px-proportional-zh_hans.otf.woff2') format('woff2');
+  font-display: swap;
+}
+
+.dialogue.has-advice-title {
+  top: 22%;
+  height: 61%;
+}
+
+#garden-advice-title {
+  display: flex;
+  align-items: baseline;
+  gap: .38em;
+  margin: 0 0 clamp(12px, 1.6cqw, 28px);
+  padding-inline: 4px;
+  color: #454063;
+  font: 400 clamp(16px, 1.8cqw, 30px)/1.35 'Review Pixel', 'Microsoft YaHei', sans-serif;
+  text-wrap: balance;
+}
+
+#garden-advice-title > [aria-hidden] {
+  color: #5f5684;
+  flex: none;
+}
+
+@media (max-width: 700px) and (orientation: portrait) {
+  .dialogue.has-advice-title { top: 35%; height: 52%; }
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .dialogue.has-advice-title { top: 19%; height: 70%; }
+  #garden-advice-title { font-size: clamp(12px, 2.15cqw, 17px); margin-bottom: 5px; }
+}
