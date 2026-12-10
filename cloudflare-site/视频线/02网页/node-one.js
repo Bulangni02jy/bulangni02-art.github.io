@@ -156,7 +156,8 @@
   if(!summing)$(exploring?'exploreView':'deskView').querySelector('.scene-window').append($('timeCard'));
   document.querySelectorAll('[data-panel]').forEach(p=>p.hidden=opening||p.dataset.panel!==stage);
   $('deskOpening').hidden=!opening;
-  if(stage==='desk'&&!deskMoving){
+  if(!deskMoving){
+   $('deskView').classList.toggle('is-opening-closed',opening);
    $('deskShutter').classList.toggle('is-active',opening||deskPaused);
    $('deskView').querySelector('.scene').inert=opening||deskPaused;
    $('deskCord').setAttribute('aria-label',opening?'拉动百叶窗，进入工作室':deskPaused?'拉动百叶窗，继续体验':'拉动百叶窗，暂停体验');
@@ -245,6 +246,7 @@
     assets.status(scene,ready?'':'工作室画面暂未加载成功，请再拉一次重试。');
     if(!ready){deskMoving=false;cord.disabled=false;return;}
    }
+   $('deskView').classList.remove('is-opening-closed');
    $('deskShutter').classList.remove('is-active');
    window.MessageSound?.playBlind(true);
    const finishOpening=()=>{
@@ -281,6 +283,7 @@
   mounted=true;
   if(!restored){state.exploration=window.VideoExploration.snapshot();save();}
   render();
+  $('deskCord').disabled=false;
  }};
 })();
 
