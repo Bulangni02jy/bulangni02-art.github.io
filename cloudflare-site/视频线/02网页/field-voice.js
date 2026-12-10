@@ -11,7 +11,8 @@
   if(media.has(clip))return media.get(clip);
   const audio=new Audio();
   audio.preload='auto';
-  audio.src=new URL('elder-'+clip+'-v02.mp3',base);
+  const file=clip==='marks-line-1'?'elder-marks-line-1-soft-v03.wav':'elder-'+clip+'-v02.mp3';
+  audio.src=new URL(file,base);
   audio.addEventListener('error',()=>media.delete(clip),{once:true});
   for(const event of ['play','pause','ended','error'])audio.addEventListener(event,()=>window.MessageSound?.syncVoiceVolume?.());
   media.set(clip,audio);

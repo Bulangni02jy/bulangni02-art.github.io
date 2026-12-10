@@ -3,15 +3,16 @@
   const canvas=document.createElement('canvas');canvas.className='garden-curtain';canvas.width=1585;canvas.height=992;canvas.setAttribute('aria-hidden','true');garden.append(canvas);
   const c=canvas.getContext('2d');
   const finale=document.querySelector('.garden-finale'),copy=finale.querySelector('.garden-finale-copy');
+  const actions=finale.querySelector('.garden-finale-actions');
   const dialogue=document.querySelector('.dialogue');
   const finished=document.getElementById('finished'),countdown=document.getElementById('garden-countdown');
   const lines=[...copy.children];
   const channel=new URLSearchParams(location.search).get('line')==='video'?'video-ending-garden':'text-ending-garden';
   const reduced=matchMedia('(prefers-reduced-motion:reduce)');
   const readingSeconds=18,countdownSeconds=10;
-  const firstLineDelay=.6,lineInterval=1.5;
+  const firstLineDelay=.6,lineInterval=1.5,afterLastLine=.65;
   let phase='reading',wait=0,progress=0,last=null,ready=false;
-  let finaleElapsed=0,visibleLines=0,countdownValue=0;
+  let finaleElapsed=0,lastLineAt=0,visibleLines=0,countdownValue=0;
   function send(type,details={}){parent.postMessage({channel,type,...details},location.protocol==='file:'?'*':location.origin);}
   function showCountdown(seconds){
     if(countdownValue===seconds)return;
@@ -29,6 +30,7 @@
     showCountdown(0);
     finaleElapsed=0;
     showLines(next==='closed'&&reduced.matches?lines.length:0);
+    actions.hidden=next!=='closed'||!reduced.matches;
     garden.classList.toggle('garden-curtain-active',next!=='reading');
     dialogue.inert=next!=='reading';
     finale.hidden=next!=='closed';
@@ -71,10 +73,13 @@
       }else if(phase==='opening'){
         progress=reduced.matches?0:Math.max(0,progress-dt/2.2);paint(progress);
         if(progress===0){state('reading');dialogue.focus({preventScroll:true});}
-      }else if(phase==='closed'&&visibleLines<lines.length){
+      }else if(phase==='closed'&&actions.hidden){
         finaleElapsed+=dt;
-        if(reduced.matches)showLines(lines.length);
-        else if(finaleElapsed>=firstLineDelay+visibleLines*lineInterval)showLines(visibleLines+1);
+        if(reduced.matches){showLines(lines.length);actions.hidden=false;}
+        else if(visibleLines<lines.length&&finaleElapsed>=firstLineDelay+visibleLines*lineInterval){
+          showLines(visibleLines+1);
+          if(visibleLines===lines.length)lastLineAt=finaleElapsed;
+        }else if(visibleLines===lines.length&&finaleElapsed-lastLineAt>=afterLastLine)actions.hidden=false;
       }
     }
     garden.dataset.curtainWait=wait.toFixed(3);garden.dataset.curtainProgress=progress.toFixed(4);requestAnimationFrame(frame);

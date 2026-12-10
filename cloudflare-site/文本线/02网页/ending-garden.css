@@ -61,6 +61,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
   justify-content: center;
   gap: clamp(12px, 5cqw, 72px);
 }
+.garden-finale-actions[hidden] { display: none; }
 .garden-finale-copy:focus, .dialogue:focus { outline: none; }
 .garden-finale-copy > span { opacity: 0; }
 .garden-finale-copy > .is-visible { opacity: 1; transition: opacity .42s ease-out; }

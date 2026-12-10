@@ -69,7 +69,11 @@
       </g>
     </svg>`;
   scene.append(heading);
+  heading.addEventListener('animationend', event => {
+    if (event.animationName === 'home-life-word-arrive') scene.classList.add('home-subtitle-ready');
+  });
   stylesheet.addEventListener('load', () => { heading.hidden = false; }, { once: true });
+  stylesheet.addEventListener('error', () => { scene.classList.add('home-subtitle-ready'); }, { once: true });
 
   const reflectVisibility = () => {
     heading.classList.toggle('title-backgrounded', document.hidden);

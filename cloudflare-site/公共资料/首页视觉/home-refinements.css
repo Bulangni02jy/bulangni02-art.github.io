@@ -78,7 +78,8 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .scene.opened .home-mascot-invite { animation: home-invite-appear .45s ease-out both; }
+  .scene.opened:not(.home-subtitle-ready) .home-mascot-invite { visibility: hidden; }
+  .scene.opened.home-subtitle-ready .home-mascot-invite { animation: home-invite-appear .45s ease-out both; }
   .scene.opened.paused .home-mascot-invite { animation-play-state: paused; }
   @keyframes home-invite-appear {
     from { opacity: 0; translate: 0 4px; }

@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="home-viewport.css?v=20261201-centered">
 <link rel="stylesheet" href="home-intro.css?v=20261207-local-font">
 <link rel="stylesheet" href="home-ambient-preview.css?v=20261207-fast-open">
-<link rel="stylesheet" href="home-refinements.css?v=20261209-pixel-invite"><link rel="stylesheet" href="scene-frame.css?v=20261201-centered"><style>
+<link rel="stylesheet" href="home-refinements.css?v=20261210-invite-timing"><link rel="stylesheet" href="scene-frame.css?v=20261201-centered"><style>
 .opened :is(.letter-part, .envelope-lip) {
   animation: letter-entry-pulse 4.8s ease-in-out .75s infinite both;
 }
@@ -196,7 +196,7 @@ function finishIntro(){introState='open';introProgress=1;paintCurtain(1);introBu
 function introTick(now){if(introState!=='opening')return;const raw=Math.min(1,(now-introStart)/2600);const u=Math.max(0,(raw-.065)/.935);introProgress=u*u*(3-2*u);paintCurtain(introProgress);if(raw>=1)finishIntro();else requestAnimationFrame(introTick)}
 introButton.onclick=()=>{if(introState!=='closed')return;introState='opening';introButton.disabled=true;scene.classList.add('opening');introStart=performance.now();if(reduced.matches)finishIntro();else requestAnimationFrame(introTick)};
 introCanvas.addEventListener('click',()=>introButton.click());
-function resetIntro(){introState='closed';introProgress=0;scene.classList.remove('opened','opening');introMain.classList.add('intro-wait');lockBehind(true);setIntroPause(true);introButton.disabled=false;replayIntro.disabled=true;paintCurtain(0);introButton.closest('.intro-overlay').hidden=false;document.getElementById('intro-status').textContent='点击「开始体验」，拉开帘幕。'}
+function resetIntro(){introState='closed';introProgress=0;scene.classList.remove('opened','opening','home-subtitle-ready');introMain.classList.add('intro-wait');lockBehind(true);setIntroPause(true);introButton.disabled=false;replayIntro.disabled=true;paintCurtain(0);introButton.closest('.intro-overlay').hidden=false;document.getElementById('intro-status').textContent='点击「开始体验」，拉开帘幕。'}
 replayIntro.onclick=()=>{resetIntro();introButton.focus({preventScroll:true})};
 introMain.classList.add('intro-wait');lockBehind(true);setIntroPause(true);
 const openingRecovery=document.getElementById('opening-recovery');
@@ -221,4 +221,4 @@ Promise.all([introImage.decode(),document.getElementById('base').decode()]).then
 <script src="home-entry-sound.js?v=20261207-commission-music"></script>
 
 <script src="home-mascot-interaction.js?v=20261204"></script>
-<script src="标题动效预览20261206/preview.js?v=20261206-formal-title"></script>
+<script src="标题动效预览20261206/preview.js?v=20261210-subtitle-ready"></script>
