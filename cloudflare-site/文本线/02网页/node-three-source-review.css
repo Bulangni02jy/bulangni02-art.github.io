@@ -1,0 +1,15 @@
+.interaction-panel .clarity-topic-link { display: block; max-width: 100%; margin: .35em 0 0; padding: .35em 0; border: 0; background: transparent; color: #524271; font: 500 clamp(13px, 1.05vw, 18px)/1.5 "Microsoft YaHei", sans-serif; text-align: left; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+.interaction-panel .clarity-topic-link:hover { color: #382854; }
+.interaction-panel .clarity-topic-link:focus-visible { outline: 2px solid #765eae; outline-offset: 3px; }
+.clarity-topic-trial .story-desktop-taskbar .desktop-app > svg { position: absolute; inset: 50% auto auto 50%; transform: translate(-50%, -50%); }
+.clarity-source-note { display: inline; padding: 0; border: 0; border-bottom: 1px solid #aa95bf; background: #ece5f4; color: #514564; font: inherit; text-align: inherit; cursor: pointer; }
+.clarity-source-note.is-reviewed { background: transparent; }
+.clarity-source-active { outline: 1px solid #aa95bf; outline-offset: -1px; }
+@media (max-width: 700px) {
+  .clarity-topic-trial.is-node-three-conflict .story-desktop-taskbar { height: 38px; }
+  .clarity-topic-trial.is-node-three-conflict .story-desktop-taskbar .desktop-app { height: 34px; }
+}
+@media (max-width: 600px) {
+  .clarity-topic-trial .social-topic-window > header { justify-content: flex-start; gap: 8px; }
+  .clarity-topic-trial .social-topic-window > header button { order: -1; }
+}
