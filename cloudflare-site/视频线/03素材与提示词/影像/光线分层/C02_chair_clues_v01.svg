@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1672 940" width="1672" height="940">
+<title>老屋固定线索：六道身高线；阳台接触位置由椅背遮挡</title>
+<!-- C06 closeup -> wide: translate(374.5,276) scale(.5); 509,230 -> 629,391.
+     The one close double line is retained; lower strokes remain progressively lighter. -->
+<g transform="translate(374.5 276) scale(.5)" fill="none" stroke="#88674f" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M510 230.2 L521 230.4 L533 231.1 L545 231.7" stroke-width="1.35" opacity=".40"/>
+ <path d="M510 284.8 L522 284.1 L535 284.4 L546 284.1" stroke-width="1.6" opacity=".43"/>
+ <path d="M510 292.1 L522 291.5 L535 291.8 L545 291" stroke-width="1.3" opacity=".37"/>
+ <path d="M510 409.6 L521 408.7 L534 407.5 L544 406.7" stroke-width="1.8" opacity=".46"/>
+ <path d="M510 497.5 L522 495.8 L534 494.4 L544 493.3" stroke-width="1.0" opacity=".20"/>
+ <path d="M510 606.2 L521 604.4 L531 602.5 L539 601.3" stroke-width="1.1" opacity=".23"/>
+</g>
+</svg>
