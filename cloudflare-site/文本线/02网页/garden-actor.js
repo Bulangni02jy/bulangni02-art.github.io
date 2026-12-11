@@ -1,7 +1,7 @@
 (()=>{
  const $=id=>document.getElementById(id),canvas=$('scene'),ctx=canvas.getContext('2d'),layer=document.createElement('canvas');layer.width=1086;layer.height=1448;
  const gl=location.protocol==='file:'?null:layer.getContext('webgl',{alpha:true,antialias:true,preserveDrawingBuffer:true});let speechEnabled=true;let image=new Image(),bg=new Image(),ready=false,t=0,last=performance.now(),playing=true,still=false,field=false,external=false;
- let touch, touchTime=0;
+ let touch, touchTime=0, fallbackActor;
  const facePoses=[[0,0,1,4],[1,-.17,1,4],[1,.23,.055,0],[1,.10,.055,-6]];
  let faceTarget=facePoses[0],faceValues=[...faceTarget];
  const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -43,21 +43,76 @@
   uear=gl.getUniformLocation(program,'earTouch');
   uface=gl.getUniformLocation(program,'faceTouch');
  }
+ function createFallbackActor(){
+  const surface=document.createElement('canvas');surface.width=543;surface.height=724;
+  const context=surface.getContext('2d',{willReadFrequently:true});
+  context.drawImage(image,0,0,543,724);
+  const original=context.getImageData(0,0,543,724);
+  const smooth=(a,b,v)=>{const f=Math.max(0,Math.min(1,(v-a)/(b-a)));return f*f*(3-2*f);};
+  return (ear,face)=>{
+   context.putImageData(original,0,0);
+   function patch(x,y,w,h,map){
+    const pixels=context.createImageData(w,h);
+    for(let row=0;row<h;row++)for(let col=0;col<w;col++){
+     const [u,v]=map((x+col)*2,(y+row)*2);
+     const source=(Math.max(0,Math.min(723,Math.round(v/2)))*543+Math.max(0,Math.min(542,Math.round(u/2))))*4;
+     const target=(row*w+col)*4;
+     pixels.data[target]=original.data[source];
+     pixels.data[target+1]=original.data[source+1];
+     pixels.data[target+2]=original.data[source+2];
+     pixels.data[target+3]=original.data[source+3];
+    }
+    context.putImageData(pixels,x,y);
+   }
+   if(Math.abs(ear)>.01)patch(80,0,430,182,(x,y)=>{
+    const weight=(1-smooth(250,362,y))*ear;
+    return [x-weight*18,y+weight*(2*smooth(475,680,x)-1)*13];
+   });
+   function squeeze(cx,cy,horizontal,inner,outer,ratio,bend=0){
+    patch(Math.floor((cx-horizontal)/2),Math.floor((cy-outer)/2),horizontal+1,outer+1,(x,y)=>{
+     const width=Math.abs(x-cx),curve=bend*Math.max(0,1-width*width/900);
+     const d=y-cy-curve,a=Math.abs(d),edge=inner*ratio;
+     const mapped=a<edge?a/ratio:inner+(a-edge)*(outer-inner)/(outer-edge);
+     const weight=(1-smooth(horizontal*.55,horizontal,width))*(1-smooth(outer-5,outer,a));
+     return [x,y+(cy+Math.sign(d)*mapped-y)*weight];
+    });
+   }
+   if(face[0]>.01){
+    const eye=1-.94*face[1]*face[0];
+    squeeze(443,598,30,24,42,eye);squeeze(645,588,30,24,42,eye);
+    const mouth=1+(face[2]-1)*face[0];
+    squeeze(548,638,45,23,48,mouth,face[3]*(1-smooth(.09,.24,mouth)));
+   }
+   return surface;
+  };
+ }
  function draw(){
   if(!ready)return;const active=!still&&!reduced;
   ctx.clearRect(0,0,canvas.width,canvas.height);
   const response=active&&touch ? Math.sin(touchTime*4*Math.PI)*(1-touchTime) : 0;
   if(gl){gl.uniform1f(ut,t%13.5);gl.uniform1f(us,active?0:1);gl.uniform1f(utalk,speechEnabled?1:0);gl.uniform1f(uear,touch==='ears'?response:0);gl.uniform4fv(uface,faceValues);gl.drawArrays(gl.TRIANGLES,0,6);}
   ctx.save();ctx.translate(543,1350);const breath=active?Math.sin(t*2*Math.PI/4.8):0;
-  const rock=touch==='belly'?-.14*response:!gl&&touch==='ears'?-.035*response:0;
+  const rock=touch==='belly'?-.14*response:0;
   ctx.rotate((active?.010*Math.sin(t*2*Math.PI/6.5):0)+rock);
-  ctx.scale(1-.0015*breath,1+.004*breath);ctx.drawImage(gl?layer:image,-543,-1350);ctx.restore();
+  const ear=touch==='ears'?response:0;
+  const sprite=gl?layer:(Math.abs(ear)>.01||faceValues[0]>.01)?fallbackActor(ear,faceValues):image;
+  ctx.scale(1-.0015*breath,1+.004*breath);ctx.drawImage(sprite,-543,-1350,1086,1448);ctx.restore();
  }
  function tick(now){const dt=Math.min(.06,(now-last)/1000);last=now;if(ready&&playing&&!canvas.parentElement.hidden&&!external&&!document.hidden&&!still){t+=dt;if(touch){touchTime+=dt;if(touchTime>=1)touch=null;}faceValues=faceValues.map((value,index)=>value+(faceTarget[index]-value)*(reduced?1:1-Math.exp(-dt*22)));draw();}requestAnimationFrame(tick);}
  const faceControl=window.MascotInteraction?.attachGarden(canvas.parentElement,
   part=>{if(ready&&playing){touch=part;touchTime=0;}},
-  gl?level=>{faceTarget=facePoses[level];}:null);
+  level=>{faceTarget=facePoses[level];});
  window.GardenActor={setPaused(value){playing=!value;},restart(){t=0;touch=null;faceControl?.reset();faceValues=[...faceTarget];last=performance.now();draw();},setSpeaking(value){speechEnabled=value;},snapshot:()=>({ready,t,playing,speechEnabled,webgl:!!gl})};
  window.ContinuousMascot={seek(value){external=true;t=value;draw();},resume(){external=false;playing=true;last=performance.now();},snapshot:()=>({ready,t,playing,still,webgl:!!gl,error:gl?gl.getError():0})};
- image.onload=()=>{if(gl)gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image);ready=true;canvas.parentElement.classList.add('live');draw();};image.src=window.ContinuousMascotSource||canvas.parentElement.querySelector('.actor-static').src;requestAnimationFrame(tick);
+ image.onload=()=>{if(gl)gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image);else fallbackActor=createFallbackActor();ready=true;canvas.parentElement.classList.add('live');draw();};const loadSprite=()=>{image.src=window.ContinuousMascotSource||canvas.parentElement.querySelector('.actor-static').src;};
+ if(location.protocol==='file:'&&!window.ContinuousMascotSource){
+  // Local-file images taint a canvas when it reads pixels. Use the same
+  // texture as an inline URL for direct file access only.
+  const source=document.createElement('script');
+  source.src=new URL('garden-actor-file-source.js',document.currentScript.src);
+  source.onload=loadSprite;
+  document.head.append(source);
+ }else loadSprite();
+ requestAnimationFrame(tick);
 })();
+

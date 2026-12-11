@@ -5,7 +5,7 @@ window.TextGarden=(()=>{
  function mount(){
   if(root||state.view!=='text'||state.storyStep!=='final')return;
   root=document.createElement('section');root.id='textGarden';root.className='garden-viewport';root.setAttribute('aria-label','花田中的写作建议');root.style.zIndex='9000';
-  iframe=document.createElement('iframe');iframe.title='吉祥物的生活建议';iframe.src='ending-garden.html?v=20261210-advice-title-draft';
+  iframe=document.createElement('iframe');iframe.title='吉祥物的生活建议';iframe.src='ending-garden.html?v=20261211-touch-fallback';
   const go=action=>{
    close();
    document.querySelector(`.final-review-footer [data-action="${action}"]`)?.click();
@@ -26,3 +26,4 @@ window.TextGarden=(()=>{
  function open(){previousTab=state.finalTab==='tips'?'overview':state.finalTab;Object.assign(progress(),{open:true,returnTab:previousTab,count:1,elapsed:0,paused:false});TextPerception.save();mount();}
  sync();return {open,close,sync};
 })();
+

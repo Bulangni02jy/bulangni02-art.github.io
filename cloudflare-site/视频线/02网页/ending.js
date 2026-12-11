@@ -81,7 +81,7 @@
   }
   gardenTools.setReady(false);
   garden.showModal();
-  garden.querySelector('iframe').src='../../文本线/02网页/ending-garden.html?line=video&v=20261210-advice-title-draft';
+  garden.querySelector('iframe').src='../../文本线/02网页/ending-garden.html?line=video&v=20261211-touch-fallback';
  }
  function mount(){
   if(root)return;
@@ -192,3 +192,4 @@
  }
  window.VideoEnding={render};
 })();
+
