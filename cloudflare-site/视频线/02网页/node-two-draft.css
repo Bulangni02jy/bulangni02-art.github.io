@@ -35,3 +35,11 @@
  .idea-source-reference{flex:1;min-height:0;grid-template-rows:minmax(0,1fr) auto}
  .idea-source-reference svg{height:100%;min-height:0;max-height:none}
 }
+.pw-simple .pw-single-shot.is-personal-idea {
+  background: #e3ddec;
+  border-color: #89779e;
+  outline: 1.5px solid #a394b5;
+  outline-offset: 0;
+  border-radius: 2px;
+}
+

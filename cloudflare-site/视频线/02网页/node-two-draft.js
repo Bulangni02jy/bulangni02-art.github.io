@@ -48,7 +48,7 @@
   const body=node('div','pw-body'),timeline=node('section','pw-timeline'),pictures=node('div','pw-track pw-pictures'),voices=node('div','pw-track pw-voices');
   groups.forEach((indices,segment)=>{
    const card=node('div','pw-clip');card.dataset.processSegment=segment;const strip=node('div','pw-strip');
-   indices.forEach((n,k)=>{const frame=frames[n];if(!frame)return;if(k){const arrow=node('span','pw-cut','→');arrow.setAttribute('aria-label','接着切到');strip.append(arrow);}const shot=node('span','pw-single-shot');shot.append(image(frame),node('small','pw-shot-number','镜头'+(n+1)+' · '+frame.title));strip.append(shot);});
+   indices.forEach((n,k)=>{const frame=frames[n];if(!frame)return;if(k){const arrow=node('span','pw-cut','→');arrow.setAttribute('aria-label','接着切到');strip.append(arrow);}const shot=node('span',frame.personalIdea?'pw-single-shot is-personal-idea':'pw-single-shot');shot.append(image(frame),node('small','pw-shot-number','镜头'+(n+1)+' · '+frame.title));strip.append(shot);});
    card.append(strip,node('span','pw-clip-title',String(segment+1).padStart(2,'0')+' '+labels[segment]));pictures.append(card);
    const sound=node('div','pw-voice');sound.dataset.segmentLabel=labels[segment];
    for(const n of indices){const f=frames[n];if(!f)continue;const part=node('div','pw-voice-part');part.append(window.VideoSpeakerIcons.render(node('small'),f.speaker||'声音安排'),node('p','',f.speaker?'“'+f.line+'”':f.line));sound.append(part);}
@@ -61,3 +61,4 @@
  }
  window.VideoStoryboardProcess={render,pendingIdea,applyIdea};
 })();
+
